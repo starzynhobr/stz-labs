@@ -272,21 +272,21 @@
   },
   "game_xml": {
     "title": "STZ XML Translator",
-    "description": "A ferramenta definitiva para modders e times de localização. Traduza arquivos XML de jogos com múltiplos provedores de IA, glossário inteligente e Tag Presets para acelerar seu fluxo de trabalho.",
+    "description": "A ferramenta para modders e times de localização. Crie um projeto com a pasta do jogo, traduza os XMLs com IA ou tradução automática e teste o resultado no próprio jogo.",
     "btn_github": "Acessar GitHub",
     "showcase": {
       "themes_kicker": "Visual",
-      "themes_title": "Interface com Múltiplos Temas",
-      "themes_desc": "Temas claro, escuro ou seguindo o Windows, com três cores de destaque. A interface está disponível em inglês, português, espanhol, francês e japonês.",
-      "tagpresets_kicker": "Fluxo de Trabalho",
-      "tagpresets_title": "Tag Presets para Sessões Rápidas",
-      "tagpresets_desc": "Salve combinações de Parent Tag + Target Tag com nome e arquivo vinculado. Aplique com um clique para retomar qualquer tipo de XML do jogo sem reconfigurar.",
-      "settings_kicker": "Configurações",
-      "settings_title": "Drawer de Configurações e Presets",
-      "settings_desc": "O painel lateral centraliza backup de tradução (JSON/CSV), importação de Tag Presets e seleção do tema de interface em um único lugar.",
+      "themes_title": "Revise com conforto",
+      "themes_desc": "Temas claro, escuro ou seguindo o Windows, com cores de destaque. Histórico de cada entrada, busca no projeto e a interface em inglês, português, espanhol, francês e japonês.",
       "glossary_kicker": "Terminologia",
       "glossary_title": "Glossário para Nomes Consistentes",
-      "glossary_desc": "Cadastre termos fixos — nomes de personagens, locais, itens — que não devem ser traduzidos automaticamente, garantindo consistência em todos os arquivos do projeto."
+      "glossary_desc": "Cadastre termos fixos — nomes de personagens, locais, itens — que não devem ser traduzidos automaticamente, garantindo consistência em todos os arquivos do projeto.",
+      "projects_kicker": "Projetos",
+      "projects_title": "Um projeto por jogo",
+      "projects_desc": "Escolha a pasta do jogo em qualquer nível: o app acha os XMLs e o executável, mostra o progresso de cada arquivo e traduz o projeto inteiro de uma vez. Aplique ao jogo com backup e restaure quando quiser.",
+      "fields_kicker": "Seleção inteligente",
+      "fields_title": "Só o que é texto",
+      "fields_desc": "O app já marca os campos de texto de cada XML. IDs, números e caminhos ficam de fora, para o jogo continuar funcionando. Ajuste e carregue com um clique."
     }
   },
   "lyrics": {

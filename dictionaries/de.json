@@ -273,21 +273,21 @@
   },
   "game_xml": {
     "title": "STZ XML Translator",
-    "description": "Das definitive Tool für Modder und Lokalisierungsteams. Übersetzen Sie Spiel-XML-Dateien mit mehreren KI-Anbietern, intelligentem Glossar und Tag Presets.",
+    "description": "Das Werkzeug für Modder und Lokalisierungsteams. Lege ein Projekt mit dem Spielordner an, übersetze die XMLs mit KI oder maschineller Übersetzung und teste das Ergebnis direkt im Spiel.",
     "btn_github": "Auf GitHub ansehen",
     "showcase": {
-      "themes_kicker": "Visuell",
-      "themes_title": "Adaptive Multi-Theme-Oberfläche",
-      "themes_desc": "Helles, dunkles oder Windows-Systemdesign mit drei Akzentfarben. Die Oberfläche ist auf Englisch, Portugiesisch, Spanisch, Französisch und Japanisch verfügbar.",
-      "tagpresets_kicker": "Workflow",
-      "tagpresets_title": "Tag Presets für schnelle Sitzungen",
-      "tagpresets_desc": "Speichern Sie Parent Tag + Target Tag-Kombinationen mit Name und verknüpfter Datei. Mit einem Klick anwenden, um jeden XML-Typ ohne Neukonfiguration fortzusetzen.",
-      "settings_kicker": "Einstellungen",
-      "settings_title": "Einstellungs-Drawer & Presets",
-      "settings_desc": "Das Seitenpanel zentralisiert Übersetzungs-Backup (JSON/CSV), Tag Preset-Import und Auswahl des Interface-Themes an einem Ort.",
+      "themes_kicker": "Optik",
+      "themes_title": "Bequem prüfen",
+      "themes_desc": "Helles, dunkles oder Windows-Design mit Akzentfarben. Verlauf für jeden Eintrag, Suche im ganzen Projekt und die Oberfläche auf Englisch, Portugiesisch, Spanisch, Französisch und Japanisch.",
       "glossary_kicker": "Terminologie",
       "glossary_title": "Glossar für konsistente Namen",
-      "glossary_desc": "Registrieren Sie feste Begriffe — Charakternamen, Orte, Gegenstände — die nicht automatisch übersetzt werden sollen, um Konsistenz in allen Projektdateien zu gewährleisten."
+      "glossary_desc": "Registrieren Sie feste Begriffe — Charakternamen, Orte, Gegenstände — die nicht automatisch übersetzt werden sollen, um Konsistenz in allen Projektdateien zu gewährleisten.",
+      "projects_kicker": "Projekte",
+      "projects_title": "Ein Projekt pro Spiel",
+      "projects_desc": "Wähle den Spielordner auf beliebiger Ebene: Die App findet die XMLs und die ausführbare Datei, zeigt den Fortschritt jeder Datei und übersetzt das ganze Projekt auf einmal. Übernimm es mit Backup ins Spiel und stelle jederzeit wieder her.",
+      "fields_kicker": "Intelligente Auswahl",
+      "fields_title": "Nur was Text ist",
+      "fields_desc": "Die App markiert die Textfelder jeder XML. IDs, Zahlen und Pfade bleiben außen vor, damit das Spiel weiter funktioniert. Anpassen und mit einem Klick laden."
     }
   },
   "lyrics": {

@@ -242,7 +242,7 @@ export const projects = [
         slug: 'stz-xml-translator',
         layoutType: 'bento',
         priority: 2,
-        maturity: 'maintenance',
+        maturity: 'stable',
         repoName: 'STZ-XML-Translator',
         titleKey: 'game_xml.title',
         descriptionKey: 'cards.xml_desc',
@@ -266,35 +266,35 @@ export const projects = [
             meta: {
                 title: 'STZ XML Translator | STZ LABS',
                 description:
-                    'Ferramenta desktop para tradução de arquivos XML de jogos com suporte a múltiplos provedores de IA, glossário inteligente e tag presets.',
-                ogDescription: 'Traduza XMLs de jogos com IA, glossário e múltiplos provedores — tudo no desktop.',
+                    'Ferramenta desktop para traduzir os XMLs de jogos em projetos: escolhe os campos de texto sozinha, traduz com IA e testa a tradução no próprio jogo.',
+                ogDescription: 'Traduza os XMLs de um jogo inteiro com IA e teste no próprio jogo, sem quebrar nada.',
             },
             // Capturas exibidas pela página própria; os demais textos ficam no componente.
             showcase: [
                 {
+                    image: '/images/projects/stz-xml-translator/v170/project-files.png',
+                    alt: 'STZ XML Translator project with its game files',
+                    kickerKey: 'game_xml.showcase.projects_kicker',
+                    titleKey: 'game_xml.showcase.projects_title',
+                    descriptionKey: 'game_xml.showcase.projects_desc',
+                    align: 'image-left',
+                },
+                {
+                    image: '/images/projects/stz-xml-translator/v170/field-selection.png',
+                    alt: 'STZ XML Translator suggested text fields',
+                    kickerKey: 'game_xml.showcase.fields_kicker',
+                    titleKey: 'game_xml.showcase.fields_title',
+                    descriptionKey: 'game_xml.showcase.fields_desc',
+                    align: 'image-right',
+                },
+                {
                     stackImages: [
-                        { src: '/images/projects/stz-xml-translator/v160/workspace-dark.png', alt: 'STZ XML Translator dark theme' },
-                        { src: '/images/projects/stz-xml-translator/v160/workspace-light.png', alt: 'STZ XML Translator light theme' },
+                        { src: '/images/projects/stz-xml-translator/v170/workspace-dark.png', alt: 'STZ XML Translator dark theme' },
+                        { src: '/images/projects/stz-xml-translator/v170/workspace-light.png', alt: 'STZ XML Translator light theme' },
                     ],
                     kickerKey: 'game_xml.showcase.themes_kicker',
                     titleKey: 'game_xml.showcase.themes_title',
                     descriptionKey: 'game_xml.showcase.themes_desc',
-                    align: 'image-left',
-                },
-                {
-                    image: '/images/projects/stz-xml-translator/v160/xml-fields.png',
-                    alt: 'STZ XML Translator tag presets workflow',
-                    kickerKey: 'game_xml.showcase.tagpresets_kicker',
-                    titleKey: 'game_xml.showcase.tagpresets_title',
-                    descriptionKey: 'game_xml.showcase.tagpresets_desc',
-                    align: 'image-right',
-                },
-                {
-                    image: '/images/projects/stz-xml-translator/v160/settings.png',
-                    alt: 'STZ XML Translator settings drawer',
-                    kickerKey: 'game_xml.showcase.settings_kicker',
-                    titleKey: 'game_xml.showcase.settings_title',
-                    descriptionKey: 'game_xml.showcase.settings_desc',
                     align: 'image-left',
                 },
                 {
