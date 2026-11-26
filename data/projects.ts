@@ -24,21 +24,26 @@ export const projects = [
                 githubUrl: 'https://github.com/starzynhobr/gf-ui-editor',
                 githubLabelKey: 'gf_ui_editor.github_link',
             },
-            showcase: ['texts', 'texts_tab', 'layers', 'editor', 'atlas', 'start'].map((screen) => ({
+            showcase: ['editor', 'texts', 'texts_tab', 'atlas', 'source', 'search', 'layers', 'resolutions', 'themes', 'start', 'whats_new'].map((screen) => ({
                 image: '/images/projects/gf-ui-editor/' + ({
+                    editor: 'elementos-inspector.png',
                     texts: 'textos-do-jogo.png',
                     texts_tab: 'aba-textos.png',
-                    layers: 'camadas-hud.png',
-                    editor: 'elementos-inspector.png',
                     atlas: 'atlas-dds.png',
+                    source: 'codigo-xml.png',
+                    search: 'busca-ctrl-k.png',
+                    layers: 'camadas-hud.png',
+                    resolutions: 'varias-resolucoes.png',
+                    themes: 'temas.png',
                     start: 'tela-inicial.png',
+                    whats_new: 'novidades.png',
                 }[screen]),
                 alt: 'STZ GF UI',
                 kickerKey: 'gf_ui_editor.showcase.' + screen + '_kicker',
                 titleKey: 'gf_ui_editor.showcase.' + screen + '_title',
                 descriptionKey: 'gf_ui_editor.showcase.' + screen + '_description',
             })),
-            features: ['visual', 'texts', 'layers', 'backup', 'languages', 'fast'].map((feature) => ({
+            features: ['new_ui', 'visual', 'texts', 'layers', 'themes', 'reload', 'resolutions', 'backup', 'languages'].map((feature) => ({
                 titleKey: 'gf_ui_editor.features.' + feature + '_title',
                 descriptionKey: 'gf_ui_editor.features.' + feature + '_description',
             })),
