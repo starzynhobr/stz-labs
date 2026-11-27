@@ -33,7 +33,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
     const { locale, slug } = await params;
-    return buildProjectMetadata(slug, locale);
+    const metadata = buildProjectMetadata(slug, locale);
+    // Página de projeto descontinuado continua no ar para links antigos, mas fora da busca.
+    return getProjectBySlug(slug)?.discontinued ? { ...metadata, robots: { index: false, follow: true } } : metadata;
 }
 
 export const revalidate = 3600;
@@ -46,7 +48,7 @@ export default async function ProjectDetailPage({ params }) {
         notFound();
     }
 
-    const release = project.releaseAssetPattern
+    const release = project.releaseAssetPattern && !project.discontinued
         ? await findRelease({
             repoName: project.repoName,
             tagPrefix: project.releaseTagPrefix,
@@ -98,7 +100,7 @@ export default async function ProjectDetailPage({ params }) {
 
     const { hero, gallery, showcase, features, specs, videos, installGuide } = project.detail;
     // Passa pela página de agradecimento, que entrega o arquivo e só então pede apoio.
-    const downloadUrl = release?.downloadUrl || project.downloadHref;
+    const downloadUrl = project.discontinued ? null : release?.downloadUrl || project.downloadHref;
     const downloadHref = downloadUrl ? downloadPath(locale, project.slug) : null;
     const heroGalleryItem = gallery?.find((item) => item.variant === 'hero') || gallery?.[0] || null;
     const extraGalleryItems = heroGalleryItem ? gallery.filter((item) => item.src !== heroGalleryItem.src) : [];
@@ -116,9 +118,17 @@ export default async function ProjectDetailPage({ params }) {
                     ))}
                 </div>
                 
+                {project.discontinued && (
+                    <div role="note" className="max-w-2xl mx-auto mb-8 rounded-xl border border-amber-500/30 bg-amber-500/10 px-5 py-4 text-left">
+                        <TranslatedText as="p" className="text-sm font-semibold text-amber-300 mb-1" i18nKey="common.discontinued.title" />
+                        <TranslatedText as="p" className="text-sm text-[var(--text-secondary)] leading-relaxed" i18nKey="common.discontinued.description" />
+                    </div>
+                )}
+
                 <TranslatedText as="h1" className="text-4xl md:text-6xl font-bold tracking-tighter text-[var(--text-heading)] mb-6" i18nKey={hero.titleKey} />
                 <TranslatedText as="p" className="text-base md:text-xl text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto mb-10" i18nKey={hero.descriptionKey} />
 
+                {!project.discontinued && (
                 <div className="flex flex-wrap items-center justify-center gap-4">
                     {hero.actionLinks?.length ? (
                         hero.actionLinks.map((link, idx) => (
@@ -184,6 +194,7 @@ export default async function ProjectDetailPage({ params }) {
                         </Button>
                     )}
                 </div>
+                )}
             </section>
 
             {heroGalleryItem && (

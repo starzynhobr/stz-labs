@@ -30,6 +30,8 @@ export const viewport = {
 
 export const revalidate = 3600;
 
+const discontinuedSlugs = new Set(projects.filter((project) => project.discontinued).map((project) => project.slug));
+
 /** Última entrega de cada projeto: várias releases seguidas de um só não tomam a home. */
 const latestPerProject = (entries, limit) => {
     const seen = new Set();
@@ -41,7 +43,7 @@ export default async function Home({ params }) {
     if (!isLocale(locale)) notFound();
 
     // Ordenar os projetos de acordo com a prioridade selecionada manualmente
-    const sortedProjects = [...projects].sort((a, b) => (a.priority || 99) - (b.priority || 99));
+    const sortedProjects = projects.filter((project) => !project.discontinued).sort((a, b) => (a.priority || 99) - (b.priority || 99));
     const [releases, stats, changelog] = await Promise.all([
         resolveProjectReleases(sortedProjects),
         resolveProjectStats(sortedProjects),
@@ -67,7 +69,7 @@ export default async function Home({ params }) {
                 {/* Legacy Components that will be refactored eventually - wrapped nicely */}
                 <div className="mt-24 max-w-4xl mx-auto space-y-16">
                     <Philosophy />
-                    <StatusTimeline entries={latestPerProject(changelog, 5)} />
+                    <StatusTimeline entries={latestPerProject(changelog.filter((entry) => !discontinuedSlugs.has(entry.slug)), 5)} />
                 </div>
             </div>
         </main>

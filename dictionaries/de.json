@@ -48,6 +48,10 @@
       "beta": "[BETA]",
       "alpha": "[ALPHA]",
       "experimental": "[EXP.]"
+    },
+    "discontinued": {
+      "title": "Projekt eingestellt",
+      "description": "GF Farmer ist vorerst pausiert: keine neuen Versionen und keine Downloads. Diese Seite bleibt als Archiv online."
     }
   },
   "sections": {

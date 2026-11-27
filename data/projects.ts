@@ -74,6 +74,8 @@ export const projects = [
     },
     {
         slug: 'gf-farmer',
+        // Descontinuado: some das listas, do sitemap e do download; a página fica com um aviso.
+        discontinued: true,
         repoName: 'gf-dashboard',
         releaseAssetPattern: '^GF_Farmer_Setup_v.*\\.exe$',
         downloadHref: 'https://github.com/starzynhobr/gf-dashboard/releases/download/v0.1.2/GF_Farmer_Setup_v0.1.2.exe',

@@ -26,7 +26,7 @@ export default function sitemap() {
 
     const projectRoutes = LOCALES.flatMap((locale) => (
         projects
-            .filter((project) => project.slug && project.detail)
+            .filter((project) => project.slug && project.detail && !project.discontinued)
             .map((project) => ({
                 url: `${baseUrl}/${locale}/projects/${project.slug}`,
                 lastModified,

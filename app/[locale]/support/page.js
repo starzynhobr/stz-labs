@@ -22,7 +22,7 @@ export async function generateMetadata({ params }) {
 }
 
 const supportProjects = projects.filter(
-    (project) => project.slug && project.titleKey && project.descriptionKey
+    (project) => project.slug && project.titleKey && project.descriptionKey && !project.discontinued
 );
 
 export default async function SupportPage({ params }) {

@@ -21,7 +21,7 @@ export default async function DownloadPage({ params, searchParams }) {
     if (!isLocale(locale)) notFound();
 
     const project = projects.find((item) => item.slug === app);
-    if (!project) notFound();
+    if (!project || project.discontinued) notFound();
 
     const release = project.releaseAssetPattern
         ? await findRelease({
