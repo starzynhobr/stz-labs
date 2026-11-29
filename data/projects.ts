@@ -84,7 +84,7 @@ export const projects = [
         maturity: 'stable',
         titleKey: 'gf_suite.title',
         descriptionKey: 'gf_suite.card_description',
-        badgeLabel: 'v0.1.0',
+        badgeLabel: 'v0.1.1',
         badgeVariant: 'stable',
         tags: [{ label: 'Grand Fantasia Violet' }, { labelKey: 'common.tags.windows' }, { labelKey: 'common.tags.tools' }],
         detailLabelKey: 'cards.btn_details',
