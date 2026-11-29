@@ -6,6 +6,7 @@ import TranslatedText from '../../../components/TranslatedText';
 import { Button } from '../../../components/ui/Button';
 import { projects } from '../../../data/projects';
 import { findRelease } from '../../../lib/github';
+import { resolveDownloadUrl } from '../../../lib/downloadPath';
 import { isLocale } from '../../../lib/i18n';
 import { KOFI_URL, MERCADO_PAGO_LINKS } from '../../../lib/support';
 
@@ -31,7 +32,7 @@ export default async function DownloadPage({ params, searchParams }) {
         }).catch(() => null)
         : null;
 
-    const downloadUrl = release?.downloadUrl || project.downloadHref;
+    const downloadUrl = resolveDownloadUrl(project, release);
     if (!downloadUrl) notFound();
 
     return (

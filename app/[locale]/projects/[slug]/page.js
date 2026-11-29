@@ -18,7 +18,7 @@ import { JsonLd, buildSoftwareApplicationLd } from '../../../../lib/structuredDa
 import { findPluginVersions, findRelease, findRepoStats } from '../../../../lib/github';
 import { buildProjectMetadata } from '../../../../lib/pageMetadata';
 import { LOCALES, isLocale } from '../../../../lib/i18n';
-import { downloadPath } from '../../../../lib/downloadPath';
+import { downloadPath, resolveDownloadUrl } from '../../../../lib/downloadPath';
 
 const getProjectBySlug = (slug) => projects.find((project) => project.slug === slug);
 
@@ -101,7 +101,7 @@ export default async function ProjectDetailPage({ params }) {
 
     const { hero, gallery, showcase, features, specs, videos, installGuide } = project.detail;
     // Passa pela página de agradecimento, que entrega o arquivo e só então pede apoio.
-    const downloadUrl = project.discontinued ? null : release?.downloadUrl || project.downloadHref;
+    const downloadUrl = project.discontinued ? null : resolveDownloadUrl(project, release);
     const downloadHref = downloadUrl ? downloadPath(locale, project.slug) : null;
     const heroGalleryItem = gallery?.find((item) => item.variant === 'hero') || gallery?.[0] || null;
     const extraGalleryItems = heroGalleryItem ? gallery.filter((item) => item.src !== heroGalleryItem.src) : [];
