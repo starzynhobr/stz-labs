@@ -13,6 +13,7 @@ import SuiteProjectPage from '../../../../components/SuiteProjectPage';
 import DownloaderProjectPage from '../../../../components/DownloaderProjectPage';
 import XmlTranslatorProjectPage from '../../../../components/XmlTranslatorProjectPage';
 import PdfSuiteProjectPage from '../../../../components/PdfSuiteProjectPage';
+import GfCraftDemo from '../../../../components/GfCraftDemo';
 import { JsonLd, buildSoftwareApplicationLd } from '../../../../lib/structuredData';
 import { findPluginVersions, findRelease, findRepoStats } from '../../../../lib/github';
 import { buildProjectMetadata } from '../../../../lib/pageMetadata';
@@ -203,6 +204,22 @@ export default async function ProjectDetailPage({ params }) {
                         heroItem={heroGalleryItem}
                         items={extraGalleryItems}
                     />
+                </section>
+            )}
+
+            {project.detail.craftDemo && (
+                <section className="container max-w-6xl mx-auto px-6 mb-24 relative z-10">
+                    <div className="flex items-center gap-4 mb-4">
+                        <div className="h-px bg-gradient-to-r from-transparent via-[var(--border-subtle)] to-transparent flex-1" />
+                        <TranslatedText
+                            as="h2"
+                            className="text-xs font-mono uppercase tracking-[0.3em] text-[var(--accent)] font-bold px-4"
+                            i18nKey={project.detail.craftDemo.titleKey}
+                        />
+                        <div className="h-px bg-gradient-to-r from-transparent via-[var(--border-subtle)] to-transparent flex-1" />
+                    </div>
+                    <TranslatedText as="p" className="text-sm text-[var(--text-secondary)] text-center max-w-2xl mx-auto mb-8" i18nKey={project.detail.craftDemo.descriptionKey} />
+                    <GfCraftDemo />
                 </section>
             )}
 

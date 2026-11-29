@@ -1,0 +1,266 @@
+{
+ "17596": {
+  "q": 7,
+  "names": {
+   "pt": "Elmo Rugido Terremoto do Rei da Batalha",
+   "en": "Battle King Earthquake Roar Helmet",
+   "es": "Casco de Rugido Telúrico de Rey del Combate",
+   "fr": "Casque du Tremblement de terre"
+  },
+  "recipe": [
+   [
+    26658,
+    1
+   ],
+   [
+    25623,
+    1
+   ],
+   [
+    17712,
+    75
+   ]
+  ]
+ },
+ "17601": {
+  "q": 7,
+  "names": {
+   "pt": "Elmo Hino da Honra Triunfante",
+   "en": "Honor Triumphant Hymn Helmet",
+   "es": "Casco de Himno del Honor Triunfante",
+   "fr": "Casque de l'Hymne de l'Honneur et du Triomphe"
+  },
+  "recipe": [
+   [
+    26663,
+    1
+   ],
+   [
+    25628,
+    1
+   ],
+   [
+    17712,
+    75
+   ]
+  ]
+ },
+ "26658": {
+  "q": 6,
+  "names": {
+   "pt": "Capacete Titã Furioso",
+   "en": "Furious Titan Helmet",
+   "es": "Casco de titán furioso",
+   "fr": "Casque de Titan furieux"
+  },
+  "recipe": [
+   [
+    25623,
+    1
+   ],
+   [
+    39727,
+    1
+   ],
+   [
+    26326,
+    75
+   ]
+  ]
+ },
+ "26663": {
+  "q": 6,
+  "names": {
+   "pt": "Capacete Templário Resoluto",
+   "en": "Resolute Templar Helmet",
+   "es": "Casco Caballero Sagrado Determinado",
+   "fr": "Casque du Templier Résolu"
+  },
+  "recipe": [
+   [
+    25628,
+    1
+   ],
+   [
+    39732,
+    1
+   ],
+   [
+    26326,
+    75
+   ]
+  ]
+ },
+ "25623": {
+  "q": 5,
+  "names": {
+   "pt": "Elmo de Berserker Orgulhoso",
+   "en": "Proud Berserker Helm",
+   "es": "Casco Berserker Orgulloso",
+   "fr": "Casque du Sanguinaire Kenpachi"
+  },
+  "recipe": [
+   [
+    39727,
+    1
+   ],
+   [
+    25621,
+    10
+   ],
+   [
+    25622,
+    30
+   ]
+  ]
+ },
+ "25628": {
+  "q": 5,
+  "names": {
+   "pt": "Elmo Canção Templária",
+   "en": "Templar's Song Helm",
+   "es": "Casco Canción Templaria",
+   "fr": "Casque du Vertueux de Parsifal"
+  },
+  "recipe": [
+   [
+    39732,
+    1
+   ],
+   [
+    25621,
+    10
+   ],
+   [
+    25622,
+    30
+   ]
+  ]
+ },
+ "39727": {
+  "q": 4,
+  "names": {
+   "pt": "Elmo Fogo Fanático",
+   "en": "Fanatical Fire Helmet",
+   "es": "Casco Fuego Fanático",
+   "fr": "Casque du Feu Fanatique"
+  },
+  "recipe": [
+   [
+    39238,
+    7
+   ],
+   [
+    39379,
+    2
+   ],
+   [
+    39261,
+    27
+   ]
+  ]
+ },
+ "39732": {
+  "q": 4,
+  "names": {
+   "pt": "Elmo Asas Divinas",
+   "en": "Divine Wings Helmet",
+   "es": "Casco Alas Divinas",
+   "fr": "Casque aux Ailes Divines"
+  },
+  "recipe": [
+   [
+    39238,
+    7
+   ],
+   [
+    39377,
+    2
+   ],
+   [
+    39261,
+    27
+   ]
+  ]
+ },
+ "39238": {
+  "q": 2,
+  "names": {
+   "pt": "Essência Divina",
+   "en": "Divine Essence",
+   "es": "Esencia Divina",
+   "fr": "Essence Divine"
+  },
+  "recipe": null
+ },
+ "39379": {
+  "q": 4,
+  "names": {
+   "pt": "Sangue da Fênix",
+   "en": "Phoenix Blood",
+   "es": "Sangre de Fénix",
+   "fr": "Sang de Phénix"
+  },
+  "recipe": null
+ },
+ "39377": {
+  "q": 4,
+  "names": {
+   "pt": "Essência de Lágrima de Demônio",
+   "en": "Demon Tear Essence",
+   "es": "Esencia de lágrimas de demonio",
+   "fr": "Essence de larme de démon"
+  },
+  "recipe": null
+ },
+ "39261": {
+  "q": 4,
+  "names": {
+   "pt": "Poder da Paraíso Profundo",
+   "en": "Deep Heaven Power",
+   "es": "Poder del Cielo Profundo",
+   "fr": "Pouvoir Céleste de Saphaël"
+  },
+  "recipe": null
+ },
+ "25621": {
+  "q": 5,
+  "names": {
+   "pt": "Símbolo da Devoção",
+   "en": "Symbol of Devotion",
+   "es": "Símbolo de Devoción",
+   "fr": "Symbole d'Honnêteté"
+  },
+  "recipe": null
+ },
+ "25622": {
+  "q": 5,
+  "names": {
+   "pt": "Cristal Cintilante de Saphael",
+   "en": "Saphael's Sparkling Crystal",
+   "es": "Cristal Brillante de Safael",
+   "fr": "Cristal Scintillant de Saphaël"
+  },
+  "recipe": null
+ },
+ "26326": {
+  "q": 6,
+  "names": {
+   "pt": "Electro Líquido",
+   "en": "Liquid Electrum",
+   "es": "Electrodo Líquido",
+   "fr": "Électrum Liquide"
+  },
+  "recipe": null
+ },
+ "17712": {
+  "q": 7,
+  "names": {
+   "pt": "Gema de Fogo Suja",
+   "en": "Unclean Fire Gem",
+   "es": "Gema Ígnea Impura",
+   "fr": "Gemme de feu impure"
+  },
+  "recipe": null
+ }
+}

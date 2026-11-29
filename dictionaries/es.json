@@ -694,5 +694,75 @@
       "update_step2": "En la ventana Actualización disponible, mira las novedades y haz clic en Descargar e instalar.",
       "update_step3": "Termina el instalador. Tus proyectos y ajustes siguen donde estaban."
     }
+  },
+  "gf_suite": {
+    "title": "STZ GF Suite",
+    "card_description": "Calculadora de crafteo de Grand Fantasia Violet: elige el equipo y mira la receta completa y todos los materiales.",
+    "description": "Elige los equipos que quieres fabricar y mira la receta completa hasta los materiales base, con cuánto falta de cada uno y el orden de fabricación. No necesita el juego instalado: objetos, recetas e iconos vienen incluidos y se actualizan solos.",
+    "github_link": "Ver en GitHub",
+    "demo": {
+      "title": "Pruébalo aquí",
+      "description": "Una vista previa de Crafter Collection con recetas e iconos reales del juego. Elige un casco, cambia la cantidad y mira el árbol y los materiales.",
+      "pick": "Equipos",
+      "hint": "En la app eliges entre todos los objetos fabricables, con filtros por clase, nivel, parte y calidad.",
+      "recipe": "Receta completa",
+      "totals": "Materiales totales",
+      "empty": "Elige un casco a la izquierda."
+    },
+    "showcase": {
+      "collection_kicker": "Crafter Collection",
+      "collection_title": "Del catálogo a la receta completa",
+      "collection_description": "Arma tu lista con los iconos del juego, mira todo el árbol y los materiales sumados, con lo que tienes y lo que falta.",
+      "tooltip_kicker": "Tooltip del juego",
+      "tooltip_title": "Pasa el ratón por cualquier objeto",
+      "tooltip_description": "Nombre en el color de su calidad, atributos, nivel, clases, descripción y en cuántas recetas se usa, como en el juego.",
+      "themes_kicker": "Temas e idiomas",
+      "themes_title": "A tu manera",
+      "themes_description": "Cinco temas (Oscuro, Claro, Violeta, Rosa y Rojo y negro) y objetos en portugués, inglés, español y francés.",
+      "settings_kicker": "Ajustes",
+      "settings_title": "Canal estable o beta",
+      "settings_description": "Recibe las betas para ver novedades antes. La suite busca actualizaciones sola y se actualiza con un clic.",
+      "about_kicker": "Comunidad",
+      "about_title": "Quién ayudó a construirla",
+      "about_description": "Las ideas y pruebas de la comunidad aparecen dentro de la app, por persona y por versión."
+    },
+    "features": {
+      "tree_title": "Receta completa",
+      "tree_description": "Cada intermedio abre su propia receta, hasta los materiales base. Los objetos con más de una receta te dejan elegir cuál.",
+      "totals_title": "Materiales totales",
+      "totals_description": "Todo lo que elegiste sumado, con lo que tienes, lo que falta y una lista para copiar.",
+      "owned_title": "Ya lo tengo / lo voy a comprar",
+      "owned_description": "¿Ya tienes un intermedio? Indícalo y su árbol sale de la cuenta. ¿Lo vas a comprar? Márcalo como material.",
+      "filters_title": "Filtros del juego",
+      "filters_description": "Clase, nivel, parte y calidad, leídos de los archivos del juego, con búsqueda por nombre o ID.",
+      "offline_title": "Sin necesitar el juego",
+      "offline_description": "Los datos vienen en un paquete incluido y se actualizan solos cuando el juego cambia.",
+      "languages_title": "4 idiomas",
+      "languages_description": "Interfaz y objetos en portugués, inglés, español y francés.",
+      "themes_title": "5 temas",
+      "themes_description": "Oscuro, Claro, Violeta, Rosa y Rojo y negro.",
+      "updates_title": "Actualización automática",
+      "updates_description": "Canal estable o beta, con las novedades de cada versión antes de instalar.",
+      "more_title": "Más herramientas en camino",
+      "more_description": "La suite está hecha para crecer: las herramientas nuevas llegan sin cambiar lo que ya funciona."
+    },
+    "guide": {
+      "download_title": "Descargar",
+      "req_windows": "Windows 10 u 11",
+      "req_game": "No necesita el juego instalado",
+      "req_python": "No hace falta instalar Python",
+      "smartscreen_title": "¿Windows avisó que la app no es reconocida?",
+      "smartscreen_description": "Es SmartScreen, que aparece con instaladores sin firma digital. Haz clic en Más información y luego en Ejecutar de todas formas.",
+      "update_title": "Cómo actualizar",
+      "update_step1": "Abre la suite: busca actualizaciones sola. Para comprobar al momento, usa el engranaje → Buscar actualizaciones.",
+      "update_step2": "En la ventana de la nueva versión, mira las novedades y haz clic en Actualizar ahora.",
+      "update_step3": "La suite se vuelve a abrir actualizada, con tu lista y ajustes donde estaban."
+    },
+    "specs": {
+      "version": "Versión",
+      "platform": "Plataforma",
+      "compatibility": "Compatibilidad",
+      "languages": "Idiomas"
+    }
   }
 }

@@ -692,5 +692,75 @@
       "update_step2": "Im Fenster Update verfügbar die Neuerungen ansehen und auf Herunterladen und installieren klicken.",
       "update_step3": "Installer abschließen. Deine Projekte und Einstellungen bleiben erhalten."
     }
+  },
+  "gf_suite": {
+    "title": "STZ GF Suite",
+    "card_description": "Crafting-Rechner für Grand Fantasia Violet: Ausrüstung wählen und das ganze Rezept samt allen Materialien sehen.",
+    "description": "Wähle die Ausrüstung, die du herstellen willst, und sieh das komplette Rezept bis zu den Grundmaterialien, wie viel jeweils fehlt und die Herstellungsreihenfolge. Das Spiel muss nicht installiert sein: Gegenstände, Rezepte und Symbole sind enthalten und aktualisieren sich selbst.",
+    "github_link": "Auf GitHub ansehen",
+    "demo": {
+      "title": "Hier ausprobieren",
+      "description": "Eine Vorschau der Crafter Collection mit echten Rezepten und Symbolen aus dem Spiel. Wähle einen Helm, ändere die Menge und sieh Baum und Materialien.",
+      "pick": "Ausrüstung",
+      "hint": "In der App wählst du aus allen herstellbaren Gegenständen, mit Filtern nach Klasse, Stufe, Slot und Qualität.",
+      "recipe": "Komplettes Rezept",
+      "totals": "Materialien gesamt",
+      "empty": "Wähle links einen Helm."
+    },
+    "showcase": {
+      "collection_kicker": "Crafter Collection",
+      "collection_title": "Vom Katalog zum kompletten Rezept",
+      "collection_description": "Stelle deine Liste mit den Symbolen des Spiels zusammen und sieh den ganzen Baum und die summierten Materialien – was du hast und was fehlt.",
+      "tooltip_kicker": "Spiel-Tooltip",
+      "tooltip_title": "Fahre über einen Gegenstand",
+      "tooltip_description": "Name in der Farbe seiner Qualität, Werte, Stufe, Klassen, Beschreibung und in wie vielen Rezepten er vorkommt – wie im Spiel.",
+      "themes_kicker": "Themes und Sprachen",
+      "themes_title": "Ganz nach deinem Geschmack",
+      "themes_description": "Fünf Themes (Dunkel, Hell, Violett, Rosa und Rot-Schwarz); Gegenstände auf Portugiesisch, Englisch, Spanisch und Französisch.",
+      "settings_kicker": "Einstellungen",
+      "settings_title": "Stabiler oder Beta-Kanal",
+      "settings_description": "Erhalte Betas, um Neues früher zu sehen. Die Suite sucht selbst nach Updates und aktualisiert sich mit einem Klick.",
+      "about_kicker": "Community",
+      "about_title": "Wer mitgeholfen hat",
+      "about_description": "Ideen und Tests aus der Community erscheinen in der App, nach Person und nach Version."
+    },
+    "features": {
+      "tree_title": "Komplettes Rezept",
+      "tree_description": "Jedes Zwischenprodukt öffnet sein eigenes Rezept bis zu den Grundmaterialien. Bei mehreren Rezepten wählst du eines aus.",
+      "totals_title": "Materialien gesamt",
+      "totals_description": "Alles Gewählte summiert, mit dem, was du hast, was fehlt, und einer Liste zum Kopieren.",
+      "owned_title": "Habe ich / kaufe ich",
+      "owned_description": "Zwischenprodukt schon fertig? Eintragen, und sein Baum fällt aus der Rechnung. Kaufst du es? Als Material markieren.",
+      "filters_title": "Spielfilter",
+      "filters_description": "Klasse, Stufe, Slot und Qualität aus den Spieldateien, mit Suche nach Name oder ID.",
+      "offline_title": "Ohne Spiel",
+      "offline_description": "Die Daten kommen in einem eingebauten Paket und aktualisieren sich selbst, wenn sich das Spiel ändert.",
+      "languages_title": "4 Sprachen",
+      "languages_description": "Oberfläche und Gegenstände auf Portugiesisch, Englisch, Spanisch und Französisch.",
+      "themes_title": "5 Themes",
+      "themes_description": "Dunkel, Hell, Violett, Rosa und Rot-Schwarz.",
+      "updates_title": "Automatische Updates",
+      "updates_description": "Stabiler oder Beta-Kanal, mit den Neuerungen jeder Version vor der Installation.",
+      "more_title": "Weitere Tools folgen",
+      "more_description": "Die Suite ist zum Wachsen gebaut: Neue Tools kommen dazu, ohne Bestehendes zu ändern."
+    },
+    "guide": {
+      "download_title": "Herunterladen",
+      "req_windows": "Windows 10 oder 11",
+      "req_game": "Das Spiel muss nicht installiert sein",
+      "req_python": "Keine Python-Installation nötig",
+      "smartscreen_title": "Windows meldet, die App sei unbekannt?",
+      "smartscreen_description": "Das ist SmartScreen, das bei Installern ohne digitale Signatur erscheint. Klicke auf Weitere Informationen und dann auf Trotzdem ausführen.",
+      "update_title": "So aktualisierst du",
+      "update_step1": "Öffne die Suite: Sie sucht selbst nach Updates. Zum sofortigen Prüfen: Zahnrad → Nach Updates suchen.",
+      "update_step2": "Sieh im Fenster der neuen Version die Neuerungen an und klicke auf Jetzt aktualisieren.",
+      "update_step3": "Die Suite startet aktualisiert neu, mit deiner Liste und deinen Einstellungen."
+    },
+    "specs": {
+      "version": "Version",
+      "platform": "Plattform",
+      "compatibility": "Kompatibilität",
+      "languages": "Sprachen"
+    }
   }
 }

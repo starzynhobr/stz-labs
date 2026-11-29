@@ -690,5 +690,75 @@
       "update_step2": "Dans la fenêtre Mise à jour disponible, lisez les nouveautés et cliquez sur Télécharger et installer.",
       "update_step3": "Terminez l'installateur. Vos projets et réglages restent en place."
     }
+  },
+  "gf_suite": {
+    "title": "STZ GF Suite",
+    "card_description": "Calculateur de craft pour Grand Fantasia Violet : choisissez l'équipement et voyez la recette complète et tous les matériaux.",
+    "description": "Choisissez les équipements à fabriquer et voyez la recette complète jusqu'aux matériaux de base, avec ce qui manque et l'ordre de fabrication. Pas besoin du jeu installé : objets, recettes et icônes sont inclus et se mettent à jour tout seuls.",
+    "github_link": "Voir sur GitHub",
+    "demo": {
+      "title": "Essayez ici",
+      "description": "Un aperçu de Crafter Collection avec de vraies recettes et icônes du jeu. Choisissez un casque, changez la quantité et voyez l'arbre et les matériaux.",
+      "pick": "Équipements",
+      "hint": "Dans l'app, vous choisissez parmi tous les objets fabricables, avec des filtres par classe, niveau, emplacement et qualité.",
+      "recipe": "Recette complète",
+      "totals": "Matériaux au total",
+      "empty": "Choisissez un casque à gauche."
+    },
+    "showcase": {
+      "collection_kicker": "Crafter Collection",
+      "collection_title": "Du catalogue à la recette complète",
+      "collection_description": "Composez votre liste avec les icônes du jeu, voyez tout l'arbre et les matériaux additionnés, avec ce que vous avez et ce qui manque.",
+      "tooltip_kicker": "Infobulle du jeu",
+      "tooltip_title": "Survolez n'importe quel objet",
+      "tooltip_description": "Nom dans la couleur de sa qualité, statistiques, niveau, classes, description et le nombre de recettes qui l'utilisent, comme dans le jeu.",
+      "themes_kicker": "Thèmes et langues",
+      "themes_title": "À votre façon",
+      "themes_description": "Cinq thèmes (Sombre, Clair, Violet, Rose et Rouge et noir) et objets en portugais, anglais, espagnol et français.",
+      "settings_kicker": "Réglages",
+      "settings_title": "Canal stable ou bêta",
+      "settings_description": "Recevez les bêtas pour voir les nouveautés en premier. La suite cherche les mises à jour toute seule et se met à jour en un clic.",
+      "about_kicker": "Communauté",
+      "about_title": "Ils ont aidé à la construire",
+      "about_description": "Les idées et tests de la communauté apparaissent dans l'app, par personne et par version."
+    },
+    "features": {
+      "tree_title": "Recette complète",
+      "tree_description": "Chaque intermédiaire ouvre sa propre recette, jusqu'aux matériaux de base. Les objets à plusieurs recettes vous laissent choisir.",
+      "totals_title": "Matériaux au total",
+      "totals_description": "Tout ce que vous avez choisi, additionné, avec ce que vous avez, ce qui manque et une liste à copier.",
+      "owned_title": "Je l'ai / je vais l'acheter",
+      "owned_description": "Un intermédiaire déjà fabriqué ? Indiquez-le et son arbre sort du calcul. Vous l'achetez ? Marquez-le comme matériau.",
+      "filters_title": "Filtres du jeu",
+      "filters_description": "Classe, niveau, emplacement et qualité, lus dans les fichiers du jeu, avec recherche par nom ou ID.",
+      "offline_title": "Sans le jeu",
+      "offline_description": "Les données sont livrées dans un pack intégré et se mettent à jour toutes seules quand le jeu change.",
+      "languages_title": "4 langues",
+      "languages_description": "Interface et objets en portugais, anglais, espagnol et français.",
+      "themes_title": "5 thèmes",
+      "themes_description": "Sombre, Clair, Violet, Rose et Rouge et noir.",
+      "updates_title": "Mises à jour automatiques",
+      "updates_description": "Canal stable ou bêta, avec les nouveautés de chaque version avant d'installer.",
+      "more_title": "D'autres outils arrivent",
+      "more_description": "La suite est faite pour grandir : les nouveaux outils arrivent sans changer ce qui marche déjà."
+    },
+    "guide": {
+      "download_title": "Télécharger",
+      "req_windows": "Windows 10 ou 11",
+      "req_game": "Le jeu n'a pas besoin d'être installé",
+      "req_python": "Pas besoin d'installer Python",
+      "smartscreen_title": "Windows dit que l'app n'est pas reconnue ?",
+      "smartscreen_description": "C'est SmartScreen, affiché pour les installateurs sans signature numérique. Cliquez sur Informations complémentaires puis sur Exécuter quand même.",
+      "update_title": "Comment mettre à jour",
+      "update_step1": "Ouvrez la suite : elle cherche les mises à jour toute seule. Pour vérifier tout de suite, utilisez l'engrenage → Chercher les mises à jour.",
+      "update_step2": "Dans la fenêtre de la nouvelle version, voyez les nouveautés et cliquez sur Mettre à jour.",
+      "update_step3": "La suite se rouvre à jour, avec votre liste et vos réglages là où ils étaient."
+    },
+    "specs": {
+      "version": "Version",
+      "platform": "Plateforme",
+      "compatibility": "Compatibilité",
+      "languages": "Langues"
+    }
   }
 }

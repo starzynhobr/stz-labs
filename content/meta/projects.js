@@ -3,6 +3,38 @@
  * Título começa pelo termo de busca; o nome do produto e a marca vêm depois.
  */
 export const projectMeta = {
+    'gf-suite': {
+    "pt": {
+        "title": "Calculadora de Craft para Grand Fantasia Violet — STZ GF Suite | STZ Labs",
+        "description": "Calculadora de craft do Grand Fantasia Violet: escolha os equipamentos e veja a receita inteira e o total de materiais.",
+        "ogDescription": "Calculadora de craft do Grand Fantasia Violet: escolha os equipamentos e veja a receita inteira e o total de materiais."
+    },
+    "en": {
+        "title": "Grand Fantasia Violet Craft Calculator — STZ GF Suite | STZ Labs",
+        "description": "Craft calculator for Grand Fantasia Violet: pick the gear and see the whole recipe and every material you need.",
+        "ogDescription": "Craft calculator for Grand Fantasia Violet: pick the gear and see the whole recipe and every material you need."
+    },
+    "es": {
+        "title": "Calculadora de Crafteo para Grand Fantasia Violet — STZ GF Suite | STZ Labs",
+        "description": "Calculadora de crafteo de Grand Fantasia Violet: elige el equipo y mira la receta completa y todos los materiales.",
+        "ogDescription": "Calculadora de crafteo de Grand Fantasia Violet: elige el equipo y mira la receta completa y todos los materiales."
+    },
+    "fr": {
+        "title": "Calculateur de Craft pour Grand Fantasia Violet — STZ GF Suite | STZ Labs",
+        "description": "Calculateur de craft pour Grand Fantasia Violet : choisissez l'équipement et voyez la recette complète et tous les matériaux.",
+        "ogDescription": "Calculateur de craft pour Grand Fantasia Violet : choisissez l'équipement et voyez la recette complète et tous les matériaux."
+    },
+    "de": {
+        "title": "Crafting-Rechner für Grand Fantasia Violet — STZ GF Suite | STZ Labs",
+        "description": "Crafting-Rechner für Grand Fantasia Violet: Ausrüstung wählen und das ganze Rezept samt allen Materialien sehen.",
+        "ogDescription": "Crafting-Rechner für Grand Fantasia Violet: Ausrüstung wählen und das ganze Rezept samt allen Materialien sehen."
+    },
+    "it": {
+        "title": "Calcolatore di Crafting per Grand Fantasia Violet — STZ GF Suite | STZ Labs",
+        "description": "Calcolatore di crafting per Grand Fantasia Violet: scegli l'equipaggiamento e vedi la ricetta completa e tutti i materiali.",
+        "ogDescription": "Calcolatore di crafting per Grand Fantasia Violet: scegli l'equipaggiamento e vedi la ricetta completa e tutti i materiali."
+    }
+    },
     'gf-ui-editor': {
     "pt": {
         "title": "Editor de Interfaces para Grand Fantasia Violet — STZ GF UI | STZ Labs",

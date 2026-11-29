@@ -692,5 +692,75 @@
       "update_step2": "In the Update available window, read what's new and click Download and install.",
       "update_step3": "Finish the installer. Your projects and settings stay where they were."
     }
+  },
+  "gf_suite": {
+    "title": "STZ GF Suite",
+    "card_description": "Craft calculator for Grand Fantasia Violet: pick the gear and see the whole recipe and every material you need.",
+    "description": "Pick the equipment you want to craft and see the full recipe down to the base materials, with how much of each is missing and the crafting order. No game install needed: items, recipes and icons are built in and update by themselves.",
+    "github_link": "View on GitHub",
+    "demo": {
+      "title": "Try it here",
+      "description": "A preview of Crafter Collection with real recipes and icons from the game. Pick a helmet, change the quantity and see the tree and materials.",
+      "pick": "Equipment",
+      "hint": "In the app you choose from every craftable item, with filters by class, level, slot and quality.",
+      "recipe": "Full recipe",
+      "totals": "Total materials",
+      "empty": "Pick a helmet on the left."
+    },
+    "showcase": {
+      "collection_kicker": "Crafter Collection",
+      "collection_title": "From catalog to full recipe",
+      "collection_description": "Build your list with the game's icons, see the whole tree and the summed materials, with what you have and what's missing.",
+      "tooltip_kicker": "Game tooltip",
+      "tooltip_title": "Hover any item",
+      "tooltip_description": "Name in its quality color, stats, level, classes, description and how many recipes use it, just like the game.",
+      "themes_kicker": "Themes and languages",
+      "themes_title": "Your way",
+      "themes_description": "Five themes (Dark, Light, Violet, Pink and Red & black) and items in Portuguese, English, Spanish and French.",
+      "settings_kicker": "Settings",
+      "settings_title": "Stable or beta channel",
+      "settings_description": "Opt into betas to get new features first. The suite checks for updates on its own and updates with one click.",
+      "about_kicker": "Community",
+      "about_title": "Who helped build it",
+      "about_description": "Ideas and testing from the community show up inside the app, by person and by version."
+    },
+    "features": {
+      "tree_title": "Full recipe",
+      "tree_description": "Every intermediate opens its own recipe, down to the base materials. Items with more than one recipe let you pick which.",
+      "totals_title": "Total materials",
+      "totals_description": "Everything you picked, summed, with what you have, what's missing and a list to copy.",
+      "owned_title": "Have it / will buy it",
+      "owned_description": "Already crafted an intermediate? Enter it and its tree drops out. Buying it? Mark it as a material.",
+      "filters_title": "Game filters",
+      "filters_description": "Class, level, slot and quality, read from the game files, with search by name or ID.",
+      "offline_title": "No game needed",
+      "offline_description": "The data ships in a built-in pack and updates by itself when the game changes.",
+      "languages_title": "4 languages",
+      "languages_description": "Interface and items in Portuguese, English, Spanish and French.",
+      "themes_title": "5 themes",
+      "themes_description": "Dark, Light, Violet, Pink and Red & black.",
+      "updates_title": "Automatic updates",
+      "updates_description": "Stable or beta channel, with what's new in each version before installing.",
+      "more_title": "More tools coming",
+      "more_description": "The suite is built to grow: new tools join without changing what already works."
+    },
+    "guide": {
+      "download_title": "Download",
+      "req_windows": "Windows 10 or 11",
+      "req_game": "The game doesn't need to be installed",
+      "req_python": "No Python install needed",
+      "smartscreen_title": "Did Windows say the app isn't recognized?",
+      "smartscreen_description": "That's SmartScreen, shown for installers without a digital signature. Click More info and then Run anyway.",
+      "update_title": "How to update",
+      "update_step1": "Open the suite: it checks for updates by itself. To check right away, use the gear → Check for updates.",
+      "update_step2": "In the new version window, see what's new and click Update now.",
+      "update_step3": "The suite reopens updated, with your list and settings where they were."
+    },
+    "specs": {
+      "version": "Version",
+      "platform": "Platform",
+      "compatibility": "Compatibility",
+      "languages": "Languages"
+    }
   }
 }
