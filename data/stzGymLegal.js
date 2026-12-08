@@ -1,10 +1,13 @@
 /**
  * STZ Gym — política de privacidade, termos de uso e exclusão de conta.
- * O app existe em PT e EN; os demais idiomas do site mostram a versão em inglês.
+ * Idiomas: pt, en, es, de, fr; os demais idiomas do site mostram a versão em inglês.
  * Ao mudar o que o app coleta ou apaga, atualize aqui e em `updated`.
  */
 
 import { GYM_SLUG } from './stzGym';
+import es from './stzGymLegal.es';
+import de from './stzGymLegal.de';
+import fr from './stzGymLegal.fr';
 
 export const GYM_CONTACT_EMAIL = 'contato@stzlabs.com';
 
@@ -97,21 +100,25 @@ const pt = {
                 link: 'deleteAccount',
             },
             {
-                title: 'Bases legais (LGPD)',
+                title: 'Bases legais (LGPD e GDPR)',
                 items: [
                     'Execução do contrato: conta, sincronização, progressão competitiva, recursos sociais e compras, que são o próprio serviço que você usa.',
                     'Consentimento: Health Connect e notificações, pedidos no aparelho e revogáveis a qualquer momento.',
                     'Legítimo interesse: relatórios de falha, estatísticas de uso e prevenção de fraude e trapaça no ranking.',
                     'Obrigação legal: registros de compra exigidos por lei.',
+                    'Dados de saúde: treinos, peso corporal e resumos de frequência cardíaca podem ser dados de saúde. Só os tratamos com o seu consentimento explícito (LGPD art. 11; GDPR art. 9(2)(a)), dado quando você escolhe registrá-los ou conectar o Health Connect. Você pode revogá-lo a qualquer momento apagando os dados ou a conta.',
                 ],
             },
             {
                 title: 'Transferência internacional',
-                paragraphs: ['Google, Supabase e RevenueCat podem armazenar e processar os dados em servidores fora do Brasil, como nos Estados Unidos. Essas empresas adotam cláusulas contratuais e medidas de segurança próprias para proteger os dados, e a transferência acontece só para operar os serviços descritos acima.'],
+                paragraphs: [
+                    'Google, Supabase e RevenueCat podem armazenar e processar os dados em servidores fora do Brasil, como nos Estados Unidos. Essas empresas adotam cláusulas contratuais e medidas de segurança próprias para proteger os dados, e a transferência acontece só para operar os serviços descritos acima.',
+                    'Para quem está no Espaço Econômico Europeu, no Reino Unido ou na Suíça, essas transferências se apoiam em decisões de adequação (como o EU–US Data Privacy Framework) ou nas Cláusulas Contratuais Padrão da Comissão Europeia usadas por esses fornecedores.',
+                ],
             },
             {
                 title: 'Seus direitos',
-                paragraphs: ['Pela LGPD (art. 18) você pode pedir, a qualquer momento:'],
+                paragraphs: ['Pela LGPD (art. 18), pela GDPR europeia e britânica (arts. 15–22) e por leis parecidas onde você mora, você pode pedir, a qualquer momento:'],
                 items: [
                     'Confirmação de que tratamos seus dados e acesso a eles.',
                     'Correção de dados incompletos, inexatos ou desatualizados.',
@@ -119,8 +126,10 @@ const pt = {
                     'Portabilidade dos dados a outro fornecedor.',
                     'Eliminação dos dados e informação sobre com quem eles são compartilhados.',
                     'Revogação do consentimento e informação sobre as consequências de não consentir.',
+                    'Limitação do tratamento e oposição ao tratamento baseado em legítimo interesse.',
+                    'Não ficar sujeito a decisões tomadas só por tratamento automatizado com efeitos jurídicos ou igualmente relevantes (o app não toma nenhuma).',
                 ],
-                paragraphsAfter: ['Envie o pedido para {email}. Respondemos em até 15 dias. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).'],
+                paragraphsAfter: ['Envie o pedido para {email}. Respondemos em até 15 dias. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD) ou à autoridade de proteção de dados do país onde você mora.'],
             },
             {
                 title: 'Crianças',
@@ -325,21 +334,25 @@ const en = {
                 link: 'deleteAccount',
             },
             {
-                title: 'Legal bases (LGPD)',
+                title: 'Legal bases (LGPD and GDPR)',
                 items: [
                     'Performance of contract: account, sync, competitive progression, social features and purchases, which are the service you use.',
                     'Consent: Health Connect and notifications, requested on the device and revocable at any time.',
                     'Legitimate interest: crash reports, usage statistics and preventing fraud and ranking cheats.',
                     'Legal obligation: purchase records required by law.',
+                    'Health data: workouts, body weight and heart-rate summaries may count as health data. We process them only with your explicit consent (GDPR art. 9(2)(a); LGPD art. 11), which you give when you choose to log them or connect Health Connect. You can withdraw it at any time by deleting the data or your account.',
                 ],
             },
             {
                 title: 'International transfer',
-                paragraphs: ['Google, Supabase and RevenueCat may store and process data on servers outside Brazil, such as in the United States. These companies use contractual clauses and their own security measures to protect the data, and the transfer only happens to run the services described above.'],
+                paragraphs: [
+                    'Google, Supabase and RevenueCat may store and process data on servers outside Brazil, such as in the United States. These companies use contractual clauses and their own security measures to protect the data, and the transfer only happens to run the services described above.',
+                    'If you are in the European Economic Area, the UK or Switzerland, these transfers rely on adequacy decisions (such as the EU–US Data Privacy Framework) or the European Commission\'s Standard Contractual Clauses used by these providers.',
+                ],
             },
             {
                 title: 'Your rights',
-                paragraphs: ['Under Brazil\'s LGPD (art. 18) and similar laws where you live, you can ask at any time for:'],
+                paragraphs: ['Under Brazil\'s LGPD (art. 18), the EU and UK GDPR (arts. 15–22) and similar laws where you live, you can ask at any time for:'],
                 items: [
                     'Confirmation that we process your data, and access to it.',
                     'Correction of incomplete, inaccurate or outdated data.',
@@ -347,8 +360,10 @@ const en = {
                     'Portability of the data to another provider.',
                     'Deletion of the data and information on who it is shared with.',
                     'Withdrawal of consent and information on the consequences of not consenting.',
+                    'Restriction of processing, and objection to processing based on legitimate interest.',
+                    'Not to be subject to decisions based solely on automated processing with legal or similarly significant effects (the app makes none).',
                 ],
-                paragraphsAfter: ['Send your request to {email}. We reply within 15 days. You can also complain to Brazil\'s data protection authority (ANPD) or the authority where you live.'],
+                paragraphsAfter: ['Send your request to {email}. We reply within 15 days. You can also complain to Brazil\'s data protection authority (ANPD) or the authority where you live (in the EU, your national data protection authority).'],
             },
             {
                 title: 'Children',
@@ -471,4 +486,6 @@ const en = {
     },
 };
 
-export const getGymLegal = (locale) => (locale === 'pt' ? pt : en);
+const byLocale = { pt, es, de, fr };
+
+export const getGymLegal = (locale) => byLocale[locale] || en;
