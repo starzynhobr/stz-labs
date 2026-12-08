@@ -3,7 +3,7 @@
 import { useLanguage } from '../../context/LanguageContext';
 import Link from 'next/link';
 import { getGymPageCopy } from '../../data/stzGym';
-import { getGymLegal, gymLegalPath } from '../../data/stzGymLegal';
+import { GYM_LEGAL_PAGES, getGymLegal, gymLegalPath } from '../../data/stzGymLegal';
 import GymDemo from './GymDemo';
 import GymFeedback from './GymFeedback';
 import ComingSoonBadge from './ComingSoonBadge';
@@ -52,7 +52,7 @@ export default function GymProjectPage() {
                 </div>
                 <GymFeedback text={text} locale={lang} />
                 <nav className="mt-12 flex flex-wrap justify-center gap-6 text-sm">
-                    {['privacy', 'deleteAccount'].map((page) => (
+                    {GYM_LEGAL_PAGES.map((page) => (
                         <Link key={page} className="text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]" href={gymLegalPath(lang, page)}>
                             {legal.nav[page]}
                         </Link>

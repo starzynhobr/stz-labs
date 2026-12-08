@@ -1,5 +1,5 @@
 /**
- * STZ Gym — política de privacidade e exclusão de conta.
+ * STZ Gym — política de privacidade, termos de uso e exclusão de conta.
  * O app existe em PT e EN; os demais idiomas do site mostram a versão em inglês.
  * Ao mudar o que o app coleta ou apaga, atualize aqui e em `updated`.
  */
@@ -8,12 +8,15 @@ import { GYM_SLUG } from './stzGym';
 
 export const GYM_CONTACT_EMAIL = 'contato@stzlabs.com';
 
-const LEGAL_PATHS = { privacy: 'privacy', deleteAccount: 'delete-account' };
+const LEGAL_PATHS = { privacy: 'privacy', terms: 'terms', deleteAccount: 'delete-account' };
+
+/** Order of the legal links shown on the project page and at the bottom of each legal page. */
+export const GYM_LEGAL_PAGES = ['privacy', 'terms', 'deleteAccount'];
 
 export const gymLegalPath = (locale, page) => `/${locale}/projects/${GYM_SLUG}/${LEGAL_PATHS[page]}`;
 
 const pt = {
-    nav: { privacy: 'Política de privacidade', deleteAccount: 'Excluir conta' },
+    nav: { privacy: 'Política de privacidade', terms: 'Termos de uso', deleteAccount: 'Excluir conta' },
     updatedLabel: 'Atualizado em',
     updated: '8 de dezembro de 2026',
     privacy: {
@@ -94,8 +97,112 @@ const pt = {
                 link: 'deleteAccount',
             },
             {
+                title: 'Bases legais (LGPD)',
+                items: [
+                    'Execução do contrato: conta, sincronização, progressão competitiva, recursos sociais e compras, que são o próprio serviço que você usa.',
+                    'Consentimento: Health Connect e notificações, pedidos no aparelho e revogáveis a qualquer momento.',
+                    'Legítimo interesse: relatórios de falha, estatísticas de uso e prevenção de fraude e trapaça no ranking.',
+                    'Obrigação legal: registros de compra exigidos por lei.',
+                ],
+            },
+            {
+                title: 'Transferência internacional',
+                paragraphs: ['Google, Supabase e RevenueCat podem armazenar e processar os dados em servidores fora do Brasil, como nos Estados Unidos. Essas empresas adotam cláusulas contratuais e medidas de segurança próprias para proteger os dados, e a transferência acontece só para operar os serviços descritos acima.'],
+            },
+            {
+                title: 'Seus direitos',
+                paragraphs: ['Pela LGPD (art. 18) você pode pedir, a qualquer momento:'],
+                items: [
+                    'Confirmação de que tratamos seus dados e acesso a eles.',
+                    'Correção de dados incompletos, inexatos ou desatualizados.',
+                    'Anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desconformidade com a lei.',
+                    'Portabilidade dos dados a outro fornecedor.',
+                    'Eliminação dos dados e informação sobre com quem eles são compartilhados.',
+                    'Revogação do consentimento e informação sobre as consequências de não consentir.',
+                ],
+                paragraphsAfter: ['Envie o pedido para {email}. Respondemos em até 15 dias. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).'],
+            },
+            {
+                title: 'Crianças',
+                paragraphs: ['O STZ Gym não é destinado a menores de 13 anos e não coletamos dados deles de propósito. Se você souber de uma conta de criança, escreva para {email} e nós a excluímos.'],
+            },
+            {
                 title: 'Contato',
-                paragraphs: ['Dúvidas ou pedidos sobre seus dados: {email}.'],
+                paragraphs: ['Dúvidas ou pedidos sobre seus dados: {email}. O controlador dos dados é a STZ LABS, operada por StarzynhoBR (pessoa física, Brasil).'],
+            },
+        ],
+    },
+    terms: {
+        title: 'STZ Gym — Termos de Uso',
+        description: 'Regras de uso do STZ Gym: conta, conduta, itens virtuais, assinatura e responsabilidades.',
+        intro: 'Estes termos valem para quem usa o STZ Gym, app da STZ LABS. Ao usar o app você concorda com eles e com a Política de privacidade.',
+        sections: [
+            {
+                title: 'Quem pode usar',
+                paragraphs: ['Você precisa ter pelo menos 13 anos. Menores de 18 anos devem usar o app com a autorização de um responsável, inclusive para fazer compras.'],
+            },
+            {
+                title: 'Saúde e treino',
+                paragraphs: ['O STZ Gym organiza treinos, nutrição e progresso, mas não é aconselhamento médico, nutricional ou de educação física. Consulte um profissional antes de começar ou mudar um treino ou dieta, respeite seus limites e pare se sentir dor ou mal-estar. Cálculos como calorias, cargas sugeridas e metas são estimativas.'],
+            },
+            {
+                title: 'Sua conta',
+                items: [
+                    'Você é responsável pela sua conta Google e pelo que é feito nela.',
+                    'O @usuário, o nome de exibição e o nome de guilda não podem ser ofensivos, se passar por outra pessoa ou usar nomes reservados. Podemos recusar, trocar ou remover nomes que quebrem essa regra.',
+                    'Uma pessoa, uma conta: contas extras para ganhar recompensas, presentes ou vantagem no ranking não são permitidas.',
+                ],
+            },
+            {
+                title: 'Conduta',
+                paragraphs: ['Rank, liga, guildas e eventos dependem de treinos reais. Não é permitido:'],
+                items: [
+                    'Registrar treinos ou corridas que não aconteceram ou inflar séries, cargas e distâncias.',
+                    'Usar bots, scripts, apps modificados ou falhas do sistema para ganhar moedas, gemas, XP ou posição.',
+                    'Assediar, ameaçar ou ofender outros usuários, ou enviar conteúdo ilegal ou impróprio na Comunidade.',
+                ],
+                paragraphsAfter: ['Você pode denunciar nomes e guildas pelo app. Analisamos as denúncias e podemos corrigir resultados, retirar recompensas, suspender ou encerrar contas que quebrem estas regras.'],
+            },
+            {
+                title: 'Moedas, gemas e itens virtuais',
+                items: [
+                    'Moedas, gemas, temas, bordas, títulos e outros itens são uma licença de uso dentro do app. Não têm valor em dinheiro, não podem ser trocados por dinheiro e não podem ser transferidos para outra conta.',
+                    'Gemas compradas são processadas pela Google Play. Se uma compra for reembolsada ou estornada, as gemas correspondentes são removidas.',
+                    'Saldos ou itens recebidos por erro, falha ou trapaça podem ser corrigidos.',
+                    'Preços, recompensas e o equilíbrio do jogo podem mudar para manter a competição justa.',
+                ],
+            },
+            {
+                title: 'Assinatura STZ Pro',
+                paragraphs: ['O STZ Pro é uma assinatura vendida pela Google Play, com renovação automática no fim de cada período até você cancelar. Preço e período aparecem na loja antes da compra. Você cancela em Google Play > Pagamentos e assinaturas, e o Pro continua até o fim do período já pago. Reembolsos seguem as regras da Google Play e o Código de Defesa do Consumidor.'],
+            },
+            {
+                title: 'Conteúdo e propriedade',
+                paragraphs: ['O app, suas artes, nomes e marcas pertencem à STZ LABS. Os dados de treino que você registra continuam seus. Sugestões que você envia na Comunidade podem ser usadas para melhorar o app, sem obrigação de pagamento.'],
+            },
+            {
+                title: 'Disponibilidade',
+                paragraphs: ['Fazemos o possível para o app funcionar bem, mas ele pode ter falhas, pausas para manutenção ou recursos que mudam ou deixam de existir. Os dados do modo convidado ficam só no aparelho; conecte uma conta para tê-los sincronizados.'],
+            },
+            {
+                title: 'Responsabilidade',
+                paragraphs: ['Na medida permitida pela lei, a STZ LABS não responde por lesões decorrentes de treinos, por perda de dados guardados só no aparelho ou por danos indiretos do uso do app. Nada nestes termos limita os direitos que o Código de Defesa do Consumidor garante a você.'],
+            },
+            {
+                title: 'Encerramento',
+                paragraphs: ['Você pode parar de usar o app e excluir sua conta quando quiser. Podemos suspender ou encerrar contas que violem estes termos; em casos graves, sem aviso prévio.'],
+                link: 'deleteAccount',
+            },
+            {
+                title: 'Mudanças e lei aplicável',
+                paragraphs: [
+                    'Podemos atualizar estes termos. Mudanças importantes são avisadas no app ou nesta página, com a nova data acima. Continuar usando o app depois disso significa aceitar a nova versão.',
+                    'Estes termos seguem a lei brasileira. Fica eleito o foro do seu domicílio.',
+                ],
+            },
+            {
+                title: 'Contato',
+                paragraphs: ['Dúvidas sobre estes termos: {email}.'],
             },
         ],
     },
@@ -137,7 +244,7 @@ const pt = {
 };
 
 const en = {
-    nav: { privacy: 'Privacy policy', deleteAccount: 'Delete account' },
+    nav: { privacy: 'Privacy policy', terms: 'Terms of use', deleteAccount: 'Delete account' },
     updatedLabel: 'Last updated',
     updated: 'December 8, 2026',
     privacy: {
@@ -218,8 +325,112 @@ const en = {
                 link: 'deleteAccount',
             },
             {
+                title: 'Legal bases (LGPD)',
+                items: [
+                    'Performance of contract: account, sync, competitive progression, social features and purchases, which are the service you use.',
+                    'Consent: Health Connect and notifications, requested on the device and revocable at any time.',
+                    'Legitimate interest: crash reports, usage statistics and preventing fraud and ranking cheats.',
+                    'Legal obligation: purchase records required by law.',
+                ],
+            },
+            {
+                title: 'International transfer',
+                paragraphs: ['Google, Supabase and RevenueCat may store and process data on servers outside Brazil, such as in the United States. These companies use contractual clauses and their own security measures to protect the data, and the transfer only happens to run the services described above.'],
+            },
+            {
+                title: 'Your rights',
+                paragraphs: ['Under Brazil\'s LGPD (art. 18) and similar laws where you live, you can ask at any time for:'],
+                items: [
+                    'Confirmation that we process your data, and access to it.',
+                    'Correction of incomplete, inaccurate or outdated data.',
+                    'Anonymization, blocking or deletion of unnecessary data or data processed unlawfully.',
+                    'Portability of the data to another provider.',
+                    'Deletion of the data and information on who it is shared with.',
+                    'Withdrawal of consent and information on the consequences of not consenting.',
+                ],
+                paragraphsAfter: ['Send your request to {email}. We reply within 15 days. You can also complain to Brazil\'s data protection authority (ANPD) or the authority where you live.'],
+            },
+            {
+                title: 'Children',
+                paragraphs: ['STZ Gym is not meant for children under 13 and we do not knowingly collect their data. If you know of a child\'s account, write to {email} and we will delete it.'],
+            },
+            {
                 title: 'Contact',
-                paragraphs: ['Questions or requests about your data: {email}.'],
+                paragraphs: ['Questions or requests about your data: {email}. The data controller is STZ LABS, operated by StarzynhoBR (individual, Brazil).'],
+            },
+        ],
+    },
+    terms: {
+        title: 'STZ Gym — Terms of Use',
+        description: 'Rules for using STZ Gym: account, conduct, virtual items, subscription and responsibilities.',
+        intro: 'These terms apply to everyone who uses STZ Gym, an app by STZ LABS. By using the app you agree to them and to the Privacy policy.',
+        sections: [
+            {
+                title: 'Who can use it',
+                paragraphs: ['You must be at least 13 years old. If you are under 18, use the app with a parent or guardian\'s permission, including for purchases.'],
+            },
+            {
+                title: 'Health and training',
+                paragraphs: ['STZ Gym organizes workouts, nutrition and progress, but it is not medical, nutritional or fitness advice. Talk to a professional before starting or changing a workout or diet, respect your limits and stop if you feel pain or unwell. Figures such as calories, suggested loads and goals are estimates.'],
+            },
+            {
+                title: 'Your account',
+                items: [
+                    'You are responsible for your Google account and for what is done with it.',
+                    'Your @username, display name and guild name cannot be offensive, impersonate someone else or use reserved names. We may refuse, change or remove names that break this rule.',
+                    'One person, one account: extra accounts to earn rewards, gifts or a ranking edge are not allowed.',
+                ],
+            },
+            {
+                title: 'Conduct',
+                paragraphs: ['Rank, league, guilds and events depend on real workouts. You may not:'],
+                items: [
+                    'Log workouts or runs that did not happen, or inflate sets, loads and distances.',
+                    'Use bots, scripts, modified apps or system bugs to earn coins, gems, XP or position.',
+                    'Harass, threaten or insult other users, or post illegal or inappropriate content in the Community.',
+                ],
+                paragraphsAfter: ['You can report names and guilds in the app. We review reports and may correct results, take back rewards, or suspend or close accounts that break these rules.'],
+            },
+            {
+                title: 'Coins, gems and virtual items',
+                items: [
+                    'Coins, gems, themes, borders, titles and other items are a license to use inside the app. They have no cash value, cannot be exchanged for money and cannot be moved to another account.',
+                    'Purchased gems are processed by Google Play. If a purchase is refunded or charged back, the matching gems are removed.',
+                    'Balances or items received through errors, bugs or cheating may be corrected.',
+                    'Prices, rewards and game balance may change to keep the competition fair.',
+                ],
+            },
+            {
+                title: 'STZ Pro subscription',
+                paragraphs: ['STZ Pro is a subscription sold through Google Play that renews automatically at the end of each period until you cancel. The price and period are shown in the store before you buy. Cancel in Google Play > Payments & subscriptions; Pro stays active until the end of the period already paid. Refunds follow Google Play rules and the consumer law that applies to you.'],
+            },
+            {
+                title: 'Content and ownership',
+                paragraphs: ['The app, its art, names and brands belong to STZ LABS. The workout data you log remains yours. Suggestions you send in the Community may be used to improve the app, with no obligation to pay.'],
+            },
+            {
+                title: 'Availability',
+                paragraphs: ['We do our best to keep the app working well, but it may have bugs, maintenance pauses, or features that change or are removed. Guest mode data stays only on the device; connect an account to keep it synced.'],
+            },
+            {
+                title: 'Liability',
+                paragraphs: ['To the extent permitted by law, STZ LABS is not liable for injuries from workouts, for loss of data kept only on the device, or for indirect damages from using the app. Nothing in these terms limits the rights consumer law gives you.'],
+            },
+            {
+                title: 'Termination',
+                paragraphs: ['You can stop using the app and delete your account whenever you want. We may suspend or close accounts that violate these terms; in serious cases, without prior notice.'],
+                link: 'deleteAccount',
+            },
+            {
+                title: 'Changes and governing law',
+                paragraphs: [
+                    'We may update these terms. Important changes are announced in the app or on this page, with the new date above. Continuing to use the app after that means you accept the new version.',
+                    'These terms are governed by Brazilian law, without prejudice to the mandatory consumer protections of the country where you live.',
+                ],
+            },
+            {
+                title: 'Contact',
+                paragraphs: ['Questions about these terms: {email}.'],
             },
         ],
     },

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { GYM_CONTACT_EMAIL, getGymLegal, gymLegalPath } from '../../data/stzGymLegal';
+import { GYM_CONTACT_EMAIL, GYM_LEGAL_PAGES, getGymLegal, gymLegalPath } from '../../data/stzGymLegal';
 import { GYM_SLUG } from '../../data/stzGym';
 
 const cardClass = 'rounded-[var(--radius-card)] border [border-color:var(--border-subtle)] bg-[var(--surface-primary)] p-8 shadow-[var(--shadow)]';
@@ -20,13 +20,12 @@ function WithEmail({ text }) {
 }
 
 /**
- * Server-rendered legal page of STZ Gym (privacy or account deletion), so the
+ * Server-rendered legal page of STZ Gym (privacy, terms or account deletion), so the
  * Play Console and crawlers read the full text without running JavaScript.
  */
 export default function GymLegalPage({ locale, page }) {
     const legal = getGymLegal(locale);
     const content = legal[page];
-    const other = page === 'privacy' ? 'deleteAccount' : 'privacy';
 
     return (
         <main className="relative min-h-screen overflow-hidden bg-transparent pb-24 pt-32">
@@ -56,6 +55,11 @@ export default function GymLegalPage({ locale, page }) {
                                     ))}
                                 </List>
                             )}
+                            {section.paragraphsAfter?.map((paragraph) => (
+                                <p key={paragraph} className="mt-4 text-[15px] leading-relaxed text-[var(--text-secondary)]">
+                                    <WithEmail text={paragraph} />
+                                </p>
+                            ))}
                             {section.link && (
                                 <Link className="mt-4 inline-block text-sm text-[var(--accent)] underline-offset-4 hover:underline" href={gymLegalPath(locale, section.link)}>
                                     {legal.nav[section.link]} →
@@ -69,9 +73,11 @@ export default function GymLegalPage({ locale, page }) {
                     <Link className="text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]" href={`/${locale}/projects/${GYM_SLUG}`}>
                         STZ Gym
                     </Link>
-                    <Link className="text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]" href={gymLegalPath(locale, other)}>
-                        {legal.nav[other]}
-                    </Link>
+                    {GYM_LEGAL_PAGES.filter((other) => other !== page).map((other) => (
+                        <Link key={other} className="text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]" href={gymLegalPath(locale, other)}>
+                            {legal.nav[other]}
+                        </Link>
+                    ))}
                 </nav>
             </section>
         </main>

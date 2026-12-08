@@ -13,6 +13,8 @@ const GYM_LEGAL_PAGES = {
     '/gym/privacidade': 'privacy',
     '/gym/delete-account': 'delete-account',
     '/gym/excluir-conta': 'delete-account',
+    '/gym/terms': 'terms',
+    '/gym/termos': 'terms',
 };
 const PROJECT_PATH = /^(?:\/([a-z]{2}))?\/projects\/([^/]+)\/?$/;
 
