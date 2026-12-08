@@ -1,11 +1,15 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.stzlabs.gym",
       "sha256_cert_fingerprints": [
-        "73:10:0E:1D:D5:D7:1E:B5:16:22:11:D5:C0:42:01:B3:95:C7:53:57:9A:AD:14:9B:C5:69:A4:30:7C:97:9E:0F"
+        "73:10:0E:1D:D5:D7:1E:B5:16:22:11:D5:C0:42:01:B3:95:C7:53:57:9A:AD:14:9B:C5:69:A4:30:7C:97:9E:0F",
+        "71:12:C8:BA:4D:81:ED:14:B3:E3:10:47:C7:C3:A2:04:78:34:A8:7D:B1:4D:A2:7D:61:DA:D5:5A:5B:44:0A:3B",
+        "04:9E:4C:74:38:B0:D3:8F:8B:75:8C:19:3B:6D:41:CB:BA:77:C9:92:20:D0:EA:D3:B1:A9:A9:C9:AD:34:55:B5"
       ]
     }
   }
