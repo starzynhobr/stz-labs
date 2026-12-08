@@ -15,50 +15,62 @@ export const gymLegalPath = (locale, page) => `/${locale}/projects/${GYM_SLUG}/$
 const pt = {
     nav: { privacy: 'Política de privacidade', deleteAccount: 'Excluir conta' },
     updatedLabel: 'Atualizado em',
-    updated: '19 de outubro de 2026',
+    updated: '8 de dezembro de 2026',
     privacy: {
         title: 'STZ Gym — Política de Privacidade',
         description: 'Quais dados o STZ Gym usa, onde ficam e como apagá-los.',
         intro: 'O STZ Gym é um app de treino, nutrição e progressão gamificada desenvolvido pela STZ LABS. Esta página explica quais dados o app usa, para quê, onde eles ficam e como você pode apagá-los.',
         sections: [
             {
-                title: 'Dados que ficam só no seu aparelho',
-                paragraphs: ['A maior parte do app funciona localmente. Ficam no banco de dados do aparelho:'],
+                title: 'Sem conta (convidado)',
+                paragraphs: ['Você pode usar o app sem entrar com o Google. Nesse modo os seus dados ficam só no aparelho, o app cria um identificador anônimo e os recursos online (liga, amigos, guilda, compras) pedem para conectar uma conta.'],
+            },
+            {
+                title: 'Dados que você registra no app',
+                paragraphs: ['Ficam no banco de dados do aparelho e, se você entrar com o Google, também numa cópia sincronizada no nosso servidor (Supabase), para você recuperar tudo ao trocar de celular:'],
                 items: [
-                    'Seu perfil físico: data de nascimento, altura, peso, sexo (opcional) e objetivo.',
-                    'Plano de treino, treinos feitos, séries, cargas, repetições e corridas registradas.',
-                    'Nutrição: rotina de refeições, refeições marcadas, água e preferências alimentares.',
+                    'Perfil físico: data de nascimento, altura, peso e histórico de peso, sexo (opcional) e objetivo.',
+                    'Treinos: fichas, treinos feitos, séries, cargas, repetições, recordes, conquistas e metas.',
+                    'Corridas: data, duração, distância, ritmo, calorias e elevação. O trajeto e os locais que você marca como sensíveis (como casa e trabalho) ficam só no aparelho e nunca são enviados.',
+                    'Nutrição: perfil, rotina de refeições, refeições marcadas, água e preferências alimentares.',
                     'Preferências do app: tema, idioma, lembretes e configurações.',
                 ],
             },
             {
-                title: 'Dados enviados aos nossos servidores',
-                paragraphs: ['Quando você usa recursos online, alguns dados saem do aparelho:'],
+                title: 'Dados usados pelos recursos online',
+                paragraphs: ['Com uma conta Google conectada:'],
                 items: [
-                    'Conta: ao entrar com o Google, recebemos pelo Firebase Authentication um identificador da conta, seu e-mail e seu nome. Sem login, o app cria um identificador anônimo.',
-                    'Backup na nuvem (Google Cloud Firestore): com login, uma cópia do seu perfil (nome, peso e altura), preferências, plano atual, metas, progresso (nível, XP e sequência) e nutrição (perfil, rotina e registro do dia), para restaurar em outro aparelho.',
-                    'Progressão competitiva (Supabase): os treinos concluídos (exercícios, séries e horários) são enviados para calcular poder, rank, liga, moedas e gemas no servidor, que é quem valida o progresso.',
-                    'Perfil público: nome de exibição, @usuário, nível, título, rank, borda de avatar e posição na liga ficam visíveis para outros usuários na liga, na lista de amigos e no cartão de jogador.',
-                    'Amigos: pedidos de amizade, amizades e bloqueios.',
+                    'Conta: o Firebase Authentication nos passa um identificador da conta, seu e-mail e seu nome.',
+                    'Progressão competitiva: os treinos e corridas concluídos (exercícios, séries, horários, duração e distância) são enviados para o servidor calcular e validar poder, rank, liga, nível, sequência, missões, moedas e gemas. Guardamos também o fuso horário do aparelho para fechar os dias na hora certa.',
+                    'Perfil público: nome de exibição, @usuário, nível, título, rank, liga, guilda, borda, capa e destaques da carta ficam visíveis para outros usuários. Em Privacidade você escolhe quem vê os detalhes.',
+                    'Social: pedidos de amizade, amizades e bloqueios; guildas, pactos, desafios privados, grupos do boss e raids de que você participa; o feed de atividades com amigos.',
+                    'Comunidade: sugestões, relatos de bug e apoios que você envia, e denúncias de nomes ou guildas (junto com uma cópia do conteúdo denunciado, para análise).',
+                    'Notificações push: o token do aparelho no Firebase Cloud Messaging, para avisos sociais e de presentes. Você pode desligar em Configurações.',
                 ],
             },
             {
-                title: 'Health Connect (corridas)',
+                title: 'Health Connect',
                 paragraphs: [
-                    'Se você permitir, o app lê do Health Connect, no Android, suas sessões de exercício de corrida e os dados delas: distância, passos, velocidade, calorias gastas, ganho de elevação e o trajeto. O app só lê; nunca grava no Health Connect.',
-                    'Esses dados servem só para mostrar suas corridas no app e montar o card de compartilhamento que você escolher gerar. O resumo de cada corrida (distância, duração e ritmo) fica no aparelho; o trajeto é carregado na hora e mantido só na memória, e você pode ocultar os trechos perto de locais que marcar como sensíveis (como casa e trabalho), que também ficam só no aparelho. Nada disso é enviado aos nossos servidores, usado para publicidade ou compartilhado com terceiros. Você pode revogar o acesso a qualquer momento nas configurações do Health Connect.',
+                    'Se você permitir, o app lê do Health Connect, no Android, suas sessões de exercício e os dados delas: distância, passos, velocidade, calorias, ganho de elevação, trajeto e frequência cardíaca.',
+                    'Corridas importadas entram no histórico do app e no card de compartilhamento. Da frequência cardíaca, só um resumo da sessão (número de leituras, média, máxima, cobertura e o app de origem) é enviado ao servidor para conceder o selo Verificado; as leituras em si não saem do aparelho.',
+                    'Se você ativar a opção, o app grava no Health Connect os treinos feitos no STZ Gym (tipo, início e fim). Nada vindo do Health Connect é usado para publicidade ou vendido. Você pode revogar o acesso a qualquer momento nas configurações do Health Connect.',
                 ],
+            },
+            {
+                title: 'Compras',
+                paragraphs: ['Assinatura STZ Pro e pacotes de gemas são vendidos pela Google Play. O pagamento é feito pelo Google; nós não recebemos dados de cartão. O RevenueCat recebe o recibo da compra ligado ao identificador da sua conta e nos avisa para liberar o Pro ou creditar as gemas.'],
             },
             {
                 title: 'Diagnóstico e estatísticas de uso',
-                paragraphs: ['Usamos o Firebase Crashlytics para receber relatórios de falhas (dados técnicos do aparelho e do erro) e o Google Analytics for Firebase para estatísticas de uso do app (eventos como treino concluído ou conquista desbloqueada, com um identificador da instalação). Esses dados servem para corrigir erros e melhorar o app.'],
+                paragraphs: ['Usamos o Firebase Crashlytics para receber relatórios de falhas (dados técnicos do aparelho e do erro) e o Google Analytics for Firebase para estatísticas de uso (eventos como treino concluído, com um identificador da instalação). O app não usa o identificador de publicidade.'],
             },
             {
                 title: 'Permissões do aparelho',
                 items: [
                     'Câmera: só para ler QR codes de amigos e de treinos compartilhados. As imagens não são salvas nem enviadas.',
                     'Fotos: só quando você escolhe uma imagem para o card de compartilhamento de corrida. A imagem não é enviada aos nossos servidores.',
-                    'Notificações: lembretes de treino, água e refeições, agendados no próprio aparelho.',
+                    'Notificações: lembretes de treino, água e refeições agendados no aparelho, e avisos push.',
+                    'Health Connect: como descrito acima, só com a sua permissão.',
                 ],
             },
             {
@@ -71,13 +83,13 @@ const pt = {
             },
             {
                 title: 'Com quem os dados são processados',
-                paragraphs: ['Os dados online são processados pelo Google (Firebase Authentication, Cloud Firestore, Crashlytics e Analytics) e pelo Supabase, que hospedam a infraestrutura do app. Eles só tratam os dados para operar esses serviços.'],
+                paragraphs: ['Os dados online são processados pelo Google (Firebase Authentication, Cloud Messaging, Crashlytics, Analytics e Google Play), pelo Supabase (banco de dados e servidor do app) e pelo RevenueCat (compras). Eles só tratam os dados para operar esses serviços.'],
             },
             {
                 title: 'Retenção e exclusão',
                 paragraphs: [
-                    'Os dados do servidor ficam guardados enquanto sua conta existir. Ao excluir a conta, apagamos sua conta, o backup na nuvem e todos os seus dados de progressão, liga, amigos e compras. Os dados locais são apagados do aparelho.',
-                    'Relatórios de falha e estatísticas de uso não ficam ligados ao seu e-mail e são mantidos pelo Google conforme a retenção do Firebase.',
+                    'Os dados do servidor ficam guardados enquanto sua conta existir. Ao excluir a conta, apagamos a conta de login, a cópia sincronizada, toda a progressão, liga, amigos, guilda, compras e o cliente no RevenueCat. Os dados locais são apagados do aparelho.',
+                    'Registros de compra que a lei obriga a guardar ficam com o Google Play. Relatórios de falha e estatísticas de uso não ficam ligados ao seu e-mail e são mantidos pelo Google conforme a retenção do Firebase.',
                 ],
                 link: 'deleteAccount',
             },
@@ -98,7 +110,7 @@ const pt = {
                 items: [
                     'Abra o STZ Gym e entre na aba Perfil.',
                     'Toque no ícone de engrenagem (Configurações).',
-                    'Na seção Conta, toque em Excluir conta.',
+                    'No fim da tela, toque em Excluir conta.',
                     'Digite EXCLUIR para confirmar. Se for pedido, entre de novo com o Google.',
                 ],
             },
@@ -110,14 +122,15 @@ const pt = {
                 title: 'O que é apagado',
                 items: [
                     'Sua conta de login (Firebase Authentication).',
-                    'O backup na nuvem (Cloud Firestore).',
-                    'Treinos enviados, poder, rank, atributos, liga e histórico de temporadas, moedas, gemas, compras, missões, @usuário, perfil público, amigos e bloqueios (Supabase).',
+                    'A cópia sincronizada dos seus dados (treinos, corridas, nutrição, peso, metas e preferências).',
+                    'Treinos e corridas enviados, poder, rank, atributos, liga e histórico de temporadas, moedas, gemas, compras, passe, missões, presentes, @usuário, perfil público, amigos, bloqueios, guilda, pactos, desafios, sugestões e tokens de notificação (Supabase).',
+                    'Seu cliente no RevenueCat.',
                     'Os dados locais do app no aparelho em que você fez a exclusão.',
                 ],
             },
             {
                 title: 'O que pode ser mantido',
-                paragraphs: ['Relatórios de falha e estatísticas de uso não ficam ligados ao seu e-mail e são mantidos pelo Google conforme a retenção do Firebase. Os dados locais de outros aparelhos em que você usou o app só somem ao desinstalar o app neles. Fora isso, nada ligado à sua conta fica guardado.'],
+                paragraphs: ['Registros de compra que a lei obriga a guardar ficam com o Google Play. Relatórios de falha e estatísticas de uso não ficam ligados ao seu e-mail e são mantidos pelo Google conforme a retenção do Firebase. Os dados locais de outros aparelhos em que você usou o app só somem ao desinstalar o app neles. Fora isso, nada ligado à sua conta fica guardado.'],
             },
         ],
     },
@@ -126,50 +139,62 @@ const pt = {
 const en = {
     nav: { privacy: 'Privacy policy', deleteAccount: 'Delete account' },
     updatedLabel: 'Last updated',
-    updated: 'October 19, 2026',
+    updated: 'December 8, 2026',
     privacy: {
         title: 'STZ Gym — Privacy Policy',
         description: 'What data STZ Gym uses, where it is kept and how to delete it.',
         intro: 'STZ Gym is a workout, nutrition and gamified progression app made by STZ LABS. This page explains what data the app uses, why, where it is kept and how you can delete it.',
         sections: [
             {
-                title: 'Data that stays on your device',
-                paragraphs: ['Most of the app works locally. These are kept in the database on your device:'],
+                title: 'Without an account (guest)',
+                paragraphs: ['You can use the app without signing in with Google. In this mode your data stays on the device, the app creates an anonymous identifier and online features (league, friends, guild, purchases) ask you to connect an account.'],
+            },
+            {
+                title: 'Data you log in the app',
+                paragraphs: ['Kept in the database on your device and, if you sign in with Google, also in a synced copy on our server (Supabase), so you get everything back when you change phones:'],
                 items: [
-                    'Your body profile: birth date, height, weight, sex (optional) and goal.',
-                    'Training plan, completed workouts, sets, loads, reps and logged runs.',
-                    'Nutrition: meal routine, checked meals, water and food preferences.',
+                    'Body profile: birth date, height, weight and weight history, sex (optional) and goal.',
+                    'Workouts: plans, completed workouts, sets, loads, reps, records, achievements and goals.',
+                    'Runs: date, duration, distance, pace, calories and elevation. The route and the places you mark as sensitive (such as home and work) stay on the device and are never sent.',
+                    'Nutrition: profile, meal routine, checked meals, water and food preferences.',
                     'App preferences: theme, language, reminders and settings.',
                 ],
             },
             {
-                title: 'Data sent to our servers',
-                paragraphs: ['When you use online features, some data leaves your device:'],
+                title: 'Data used by online features',
+                paragraphs: ['With a Google account connected:'],
                 items: [
-                    'Account: when you sign in with Google, Firebase Authentication gives us an account identifier, your email and your name. Without signing in, the app creates an anonymous identifier.',
-                    'Cloud backup (Google Cloud Firestore): when signed in, a copy of your profile (name, weight and height), preferences, current plan, goals, progress (level, XP and streak) and nutrition (profile, routine and daily log), so you can restore it on another device.',
-                    'Competitive progression (Supabase): completed workouts (exercises, sets and times) are sent so the server, which validates progress, can compute power, rank, league, coins and gems.',
-                    'Public profile: display name, @username, level, title, rank, avatar border and league position are visible to other users in the league, the friends list and the player card.',
-                    'Friends: friend requests, friendships and blocks.',
+                    'Account: Firebase Authentication gives us an account identifier, your email and your name.',
+                    'Competitive progression: completed workouts and runs (exercises, sets, times, duration and distance) are sent so the server can compute and validate power, rank, league, level, streak, missions, coins and gems. We also keep the device time zone to close days at the right time.',
+                    'Public profile: display name, @username, level, title, rank, league, guild, border, cover and card highlights are visible to other users. In Privacy you choose who sees the details.',
+                    'Social: friend requests, friendships and blocks; the guilds, pacts, private challenges, boss parties and raids you join; the activity feed with friends.',
+                    'Community: suggestions, bug reports and votes you send, and reports of names or guilds (with a copy of the reported content, for review).',
+                    'Push notifications: the device token in Firebase Cloud Messaging, for social and gift alerts. You can turn them off in Settings.',
                 ],
             },
             {
-                title: 'Health Connect (runs)',
+                title: 'Health Connect',
                 paragraphs: [
-                    'If you allow it, the app reads from Health Connect on Android your running exercise sessions and their data: distance, steps, speed, calories burned, elevation gained and the route. The app only reads; it never writes to Health Connect.',
-                    'This data is only used to show your runs in the app and to build the share card you choose to create. Each run summary (distance, duration and pace) stays on the device; the route is loaded on demand and kept only in memory, and you can hide the parts near places you mark as sensitive (such as home and work), which also stay on the device. None of it is sent to our servers, used for advertising or shared with third parties. You can revoke access at any time in the Health Connect settings.',
+                    'If you allow it, the app reads from Health Connect on Android your exercise sessions and their data: distance, steps, speed, calories, elevation gained, route and heart rate.',
+                    'Imported runs go to the app history and the share card. From heart rate, only a session summary (number of readings, average, maximum, coverage and the source app) is sent to the server to grant the Verified seal; the readings themselves never leave the device.',
+                    'If you turn the option on, the app writes the workouts done in STZ Gym (type, start and end) to Health Connect. Nothing from Health Connect is used for advertising or sold. You can revoke access at any time in the Health Connect settings.',
                 ],
+            },
+            {
+                title: 'Purchases',
+                paragraphs: ['The STZ Pro subscription and gem packs are sold through Google Play. Payment is handled by Google; we never receive card data. RevenueCat receives the purchase receipt linked to your account identifier and tells us to unlock Pro or credit the gems.'],
             },
             {
                 title: 'Diagnostics and usage statistics',
-                paragraphs: ['We use Firebase Crashlytics to receive crash reports (technical device and error data) and Google Analytics for Firebase for app usage statistics (events such as a completed workout or an unlocked achievement, with an installation identifier). This data is used to fix bugs and improve the app.'],
+                paragraphs: ['We use Firebase Crashlytics to receive crash reports (technical device and error data) and Google Analytics for Firebase for usage statistics (events such as a completed workout, with an installation identifier). The app does not use the advertising ID.'],
             },
             {
                 title: 'Device permissions',
                 items: [
                     'Camera: only to read QR codes from friends and shared workouts. Images are not saved or sent.',
                     'Photos: only when you pick an image for the run share card. The image is not sent to our servers.',
-                    'Notifications: workout, water and meal reminders, scheduled on the device itself.',
+                    'Notifications: workout, water and meal reminders scheduled on the device, and push alerts.',
+                    'Health Connect: as described above, only with your permission.',
                 ],
             },
             {
@@ -182,13 +207,13 @@ const en = {
             },
             {
                 title: 'Who processes the data',
-                paragraphs: ['Online data is processed by Google (Firebase Authentication, Cloud Firestore, Crashlytics and Analytics) and by Supabase, which host the app infrastructure. They only handle the data to run these services.'],
+                paragraphs: ['Online data is processed by Google (Firebase Authentication, Cloud Messaging, Crashlytics, Analytics and Google Play), by Supabase (the app database and server) and by RevenueCat (purchases). They only handle the data to run these services.'],
             },
             {
                 title: 'Retention and deletion',
                 paragraphs: [
-                    'Server data is kept while your account exists. When you delete your account, we delete the account, the cloud backup and all your progression, league, friends and purchase data. Local data is erased from the device.',
-                    'Crash reports and usage statistics are not linked to your email and are kept by Google according to Firebase retention.',
+                    'Server data is kept while your account exists. When you delete your account, we delete the sign-in account, the synced copy, all progression, league, friends, guild and purchase data, and the RevenueCat customer. Local data is erased from the device.',
+                    'Purchase records that the law requires to keep stay with Google Play. Crash reports and usage statistics are not linked to your email and are kept by Google according to Firebase retention.',
                 ],
                 link: 'deleteAccount',
             },
@@ -209,7 +234,7 @@ const en = {
                 items: [
                     'Open STZ Gym and go to the Profile tab.',
                     'Tap the gear icon (Settings).',
-                    'In the Account section, tap Delete account.',
+                    'At the bottom of the screen, tap Delete account.',
                     'Type DELETE to confirm. If asked, sign in with Google again.',
                 ],
             },
@@ -221,14 +246,15 @@ const en = {
                 title: 'What is deleted',
                 items: [
                     'Your sign-in account (Firebase Authentication).',
-                    'The cloud backup (Cloud Firestore).',
-                    'Sent workouts, power, rank, attributes, league and season history, coins, gems, purchases, missions, @username, public profile, friends and blocks (Supabase).',
+                    'The synced copy of your data (workouts, runs, nutrition, weight, goals and preferences).',
+                    'Sent workouts and runs, power, rank, attributes, league and season history, coins, gems, purchases, pass, missions, gifts, @username, public profile, friends, blocks, guild, pacts, challenges, suggestions and notification tokens (Supabase).',
+                    'Your RevenueCat customer.',
                     'The app data on the device where you deleted the account.',
                 ],
             },
             {
                 title: 'What may be kept',
-                paragraphs: ['Crash reports and usage statistics are not linked to your email and are kept by Google according to Firebase retention. Local data on other devices where you used the app is only removed when you uninstall the app there. Nothing else linked to your account is kept.'],
+                paragraphs: ['Purchase records that the law requires to keep stay with Google Play. Crash reports and usage statistics are not linked to your email and are kept by Google according to Firebase retention. Local data on other devices where you used the app is only removed when you uninstall the app there. Nothing else linked to your account is kept.'],
             },
         ],
     },
