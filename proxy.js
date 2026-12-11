@@ -16,6 +16,9 @@ const GYM_LEGAL_PAGES = {
     '/gym/terms': 'terms',
     '/gym/termos': 'terms',
 };
+/** Edge Function que conclui o vínculo da conta do Discord (Supabase). */
+const DISCORD_CALLBACK =
+    'https://tgzzfpkxvgogturglikl.supabase.co/functions/v1/discord-link/callback';
 const PROJECT_PATH = /^(?:\/([a-z]{2}))?\/projects\/([^/]+)\/?$/;
 
 const pickLocale = (header) => {
@@ -45,6 +48,15 @@ export function proxy(request) {
                 308
             );
         }
+    }
+
+    // Retorno do login do Discord (vincular conta do STZ Gym): o endereço que
+    // aparece para o usuário na tela "Autorizar" é o do site; o código segue
+    // intacto para a Edge Function, que troca o código pelo usuário.
+    if (pathname === '/gym/discord/callback') {
+        const target = new URL(DISCORD_CALLBACK);
+        target.search = request.nextUrl.search;
+        return NextResponse.redirect(target, 302);
     }
 
     // Convites do STZ Gym (stzlabs.com/gym/u/<usuario>): com o app instalado o
