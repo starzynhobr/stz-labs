@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { DEFAULT_LOCALE, isLocale } from './lib/i18n';
+import { GYM_LINK_KINDS, parseGymLinkId } from './data/stzGymLinks';
 
 /** Caminhos que existiam antes do prefixo de idioma. */
 const LEGACY_PREFIXES = ['/privacy', '/terms', '/support', '/projects'];
@@ -20,6 +21,8 @@ const GYM_LEGAL_PAGES = {
 const DISCORD_CALLBACK =
     'https://tgzzfpkxvgogturglikl.supabase.co/functions/v1/discord-link/callback';
 const PROJECT_PATH = /^(?:\/([a-z]{2}))?\/projects\/([^/]+)\/?$/;
+/** Links que o app compartilha: /gym/<u|c|f|p|t>/<id>. */
+const GYM_SHARE_LINK = /^\/gym\/([a-z])\/([^/]+)\/?$/;
 
 const pickLocale = (header) => {
     const accepted = (header || '')
@@ -59,9 +62,25 @@ export function proxy(request) {
         return NextResponse.redirect(target, 302);
     }
 
-    // Convites do STZ Gym (stzlabs.com/gym/u/<usuario>): com o app instalado o
-    // Android abre o app direto (App Links); sem ele, a pessoa cai na página
-    // do app no idioma do navegador.
+    // Links do STZ Gym (amigo, desafio, ficha, personal): com o app instalado o
+    // Android abre o app direto (App Links); sem ele, a pessoa vê a página do
+    // próprio link no idioma do navegador. O rewrite mantém a URL compartilhada,
+    // que é a mesma que o app reconhece. Id malformado segue para a página geral.
+    const shareLink = GYM_SHARE_LINK.exec(pathname);
+    if (shareLink && GYM_LINK_KINDS[shareLink[1]]) {
+        const [, segment, raw] = shareLink;
+        const id = parseGymLinkId(segment, raw);
+        if (id) {
+            const locale = pickLocale(request.headers.get('accept-language'));
+            const response = NextResponse.rewrite(
+                new URL(`/${locale}/projects/stz-gym/link/${segment}/${encodeURIComponent(id)}`, request.url)
+            );
+            response.headers.set('Vary', 'Accept-Language');
+            return response;
+        }
+    }
+
+    // Demais endereços /gym/*: a página do app no idioma do navegador.
     if (pathname === '/gym' || pathname.startsWith('/gym/')) {
         const locale = pickLocale(request.headers.get('accept-language'));
         // Endereços curtos das páginas legais (Play Console, ficha da loja).
