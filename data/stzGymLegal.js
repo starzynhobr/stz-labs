@@ -21,7 +21,7 @@ export const gymLegalPath = (locale, page) => `/${locale}/projects/${GYM_SLUG}/$
 const pt = {
     nav: { privacy: 'Política de privacidade', terms: 'Termos de uso', deleteAccount: 'Excluir conta' },
     updatedLabel: 'Atualizado em',
-    updated: '8 de dezembro de 2026',
+    updated: '20 de dezembro de 2026',
     privacy: {
         title: 'STZ Gym — Política de Privacidade',
         description: 'Quais dados o STZ Gym usa, onde ficam e como apagá-los.',
@@ -46,7 +46,7 @@ const pt = {
                 title: 'Dados usados pelos recursos online',
                 paragraphs: ['Com uma conta Google conectada:'],
                 items: [
-                    'Conta: o Firebase Authentication nos passa um identificador da conta, seu e-mail e seu nome.',
+                    'Conta: o Firebase Authentication nos passa um identificador da conta, seu e-mail e seu nome. No cadastro, o app sugere o seu primeiro nome como nome de exibição e @usuário; você pode trocar antes de confirmar.',
                     'Progressão competitiva: os treinos e corridas concluídos (exercícios, séries, horários, duração e distância) são enviados para o servidor calcular e validar poder, rank, liga, nível, sequência, missões, moedas e gemas. Guardamos também o fuso horário do aparelho para fechar os dias na hora certa.',
                     'Perfil público: nome de exibição, @usuário, nível, título, rank, liga, guilda, borda, capa e destaques da carta ficam visíveis para outros usuários. Em Privacidade você escolhe quem vê os detalhes.',
                     'Social: pedidos de amizade, amizades e bloqueios; guildas, pactos, desafios privados, grupos do boss e raids de que você participa; o feed de atividades com amigos.',
@@ -158,7 +158,7 @@ const pt = {
                 title: 'Sua conta',
                 items: [
                     'Você é responsável pela sua conta Google e pelo que é feito nela.',
-                    'O @usuário, o nome de exibição e o nome de guilda não podem ser ofensivos, se passar por outra pessoa ou usar nomes reservados. Podemos recusar, trocar ou remover nomes que quebrem essa regra.',
+                    'O @usuário, o nome de exibição e o nome de guilda não podem ser ofensivos, se passar por outra pessoa ou usar nomes reservados. Podemos recusar, trocar ou remover nomes que quebrem essa regra. Você pode alterar o @usuário uma única vez; depois disso, só por pedido ao suporte, sujeito a análise.',
                     'Uma pessoa, uma conta: contas extras para ganhar recompensas, presentes ou vantagem no ranking não são permitidas.',
                 ],
             },
@@ -255,7 +255,7 @@ const pt = {
 const en = {
     nav: { privacy: 'Privacy policy', terms: 'Terms of use', deleteAccount: 'Delete account' },
     updatedLabel: 'Last updated',
-    updated: 'December 8, 2026',
+    updated: 'December 20, 2026',
     privacy: {
         title: 'STZ Gym — Privacy Policy',
         description: 'What data STZ Gym uses, where it is kept and how to delete it.',
@@ -280,7 +280,7 @@ const en = {
                 title: 'Data used by online features',
                 paragraphs: ['With a Google account connected:'],
                 items: [
-                    'Account: Firebase Authentication gives us an account identifier, your email and your name.',
+                    'Account: Firebase Authentication gives us an account identifier, your email and your name. At sign-up, the app suggests your first name as display name and @username; you can change them before confirming.',
                     'Competitive progression: completed workouts and runs (exercises, sets, times, duration and distance) are sent so the server can compute and validate power, rank, league, level, streak, missions, coins and gems. We also keep the device time zone to close days at the right time.',
                     'Public profile: display name, @username, level, title, rank, league, guild, border, cover and card highlights are visible to other users. In Privacy you choose who sees the details.',
                     'Social: friend requests, friendships and blocks; the guilds, pacts, private challenges, boss parties and raids you join; the activity feed with friends.',
@@ -392,7 +392,7 @@ const en = {
                 title: 'Your account',
                 items: [
                     'You are responsible for your Google account and for what is done with it.',
-                    'Your @username, display name and guild name cannot be offensive, impersonate someone else or use reserved names. We may refuse, change or remove names that break this rule.',
+                    'Your @username, display name and guild name cannot be offensive, impersonate someone else or use reserved names. We may refuse, change or remove names that break this rule. You can change your @username only once; after that, only by asking support, subject to review.',
                     'One person, one account: extra accounts to earn rewards, gifts or a ranking edge are not allowed.',
                 ],
             },
