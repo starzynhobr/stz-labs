@@ -1,4 +1,4 @@
-export const projects = [
+const allProjects = [
     {
         slug: 'gf-ui-editor',
         repoName: 'gf-ui-editor',
@@ -74,6 +74,7 @@ export const projects = [
     },
     {
         slug: 'gf-suite',
+        hidden: true,
         repoName: 'gf-suite',
         releaseAssetPattern: '^GF-Suite-Setup\\.exe$',
         downloadHref: 'https://github.com/starzynhobr/gf-suite/releases/latest/download/GF-Suite-Setup.exe',
@@ -1056,3 +1057,6 @@ export const projects = [
         },
     },
 ];
+
+/** `hidden: true` tira o projeto do site inteiro (home, página, download, changelog e sitemap) sem apagar o conteúdo. */
+export const projects = allProjects.filter((project) => !project.hidden);
