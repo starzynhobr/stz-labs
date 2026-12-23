@@ -14,6 +14,7 @@ const context = vm.createContext({
         GITHUB_RELEASES_WEBHOOK_SECRET: SECRET,
         DISCORD_RELEASES_STZ_DOWNLOADER_WEBHOOK_URL: 'https://ptb.discord.com/api/webhooks/123/test-token',
     } },
+    console: { error() {} },
     fetch: async (url, options) => {
         requests.push({ url: String(url), payload: JSON.parse(options.body) });
         return { ok: discordOk };
@@ -27,13 +28,15 @@ await source.evaluate();
 const { getReleaseRepo, verifySignature, formatNotes, handleReleaseHook } = source.namespace;
 
 const sign = (body) => `sha256=${crypto.createHmac('sha256', SECRET).update(body).digest('hex')}`;
+const refreshed = [];
+let refresh = (repo) => refreshed.push(repo);
 const hook = (payload, { event = 'release', signature } = {}) => {
     const body = JSON.stringify(payload);
     return handleReleaseHook(new Request('https://stzlabs.com/api/release-hook', {
         method: 'POST',
         headers: { 'x-github-event': event, 'x-hub-signature-256': signature ?? sign(body) },
         body,
-    }));
+    }), { refresh });
 };
 const release = {
     tag_name: 'v0.2.3', html_url: 'https://github.com/starzynhobr/stz-downloader/releases/tag/v0.2.3',
@@ -79,5 +82,19 @@ assert.deepEqual(requests[0].payload.allowed_mentions, { parse: [] });
 
 discordOk = false;
 assert.equal((await hook(published)).status, 502);
+
+// Páginas do site: qualquer mudança numa release nossa expira o cache, mesmo sem card no Discord.
+discordOk = true;
+refreshed.length = 0;
+await hook(published, { signature: 'sha256=bad' });
+await hook({}, { event: 'ping' });
+await hook({ ...published, release: { ...release, draft: true } });
+await hook({ ...published, repository: { full_name: 'other/stz-downloader' } });
+assert.deepEqual(refreshed, []);
+await hook({ ...published, action: 'deleted' });
+await hook({ ...published, repository: { full_name: 'starzynhobr/gf-ui-editor' } });
+assert.deepEqual(refreshed, ['starzynhobr/stz-downloader', 'starzynhobr/gf-ui-editor']);
+refresh = () => { throw new Error('cache'); };
+assert.equal((await hook(published)).status, 200);
 
 console.log('release-hook: ok');

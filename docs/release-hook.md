@@ -2,6 +2,8 @@
 
 `POST /api/release-hook` recebe o webhook `release` do GitHub e publica a release publicada no canal de patch-notes da ferramenta, como card "STZ Labs". Rascunhos e pré-releases são ignorados.
 
+O mesmo aviso expira o cache das páginas que mostram a versão (projeto, download, changelog). As consultas ao GitHub em `lib/github.js` levam a etiqueta `github:<repositório>`; sem o webhook, elas se renovam a cada hora.
+
 ## Variáveis (Vercel)
 
 | Variável | Uso |
