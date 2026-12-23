@@ -275,3 +275,62 @@
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: none; }
 }
+
+/* STZ Gym na home: entrada única de ~4 s (digita, dá uma volta na borda, chama o botão). */
+.gym-lap { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .gym-type-char {
+        position: relative;
+        opacity: 0;
+        animation: gym-type 1ms linear var(--type-delay) forwards;
+    }
+    .gym-type-char::after {
+        content: "";
+        position: absolute;
+        right: -0.09em;
+        bottom: 0.02em;
+        width: 0.055em;
+        height: 0.8em;
+        background: var(--accent);
+        opacity: 0;
+        animation: gym-caret var(--type-step) step-end var(--type-delay);
+    }
+    .gym-type-last::after { animation: gym-caret-blink 640ms step-end var(--type-delay) 3; }
+
+    .gym-lap {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        opacity: 0;
+        animation: gym-lap-fade 2800ms linear 300ms;
+    }
+    .gym-lap rect {
+        width: 100%;
+        height: 100%;
+        rx: var(--radius-card);
+        fill: none;
+        animation: gym-lap 2800ms cubic-bezier(.45, .05, .35, 1) 300ms both;
+    }
+    /* Três traços com a mesma ponta: o rastro some aos poucos. */
+    .gym-lap-tail { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 20 80; stroke-opacity: .3; }
+    .gym-lap-mid { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 0 8 12 80; stroke-opacity: .7; }
+    .gym-lap-head { stroke: #7DE9FF; stroke-width: 3; stroke-dasharray: 0 16 4 80; filter: drop-shadow(0 0 6px #00D9FF); }
+
+    .gym-cta-call { animation: gym-cta-call 1100ms ease-out 1900ms 2; }
+}
+
+@keyframes gym-type { to { opacity: 1; } }
+@keyframes gym-caret { from { opacity: 1; } to { opacity: 0; } }
+@keyframes gym-caret-blink { 0% { opacity: 1; } 55%, 100% { opacity: 0; } }
+@keyframes gym-lap { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+@keyframes gym-lap-fade { 0%, 100% { opacity: 0; } 12%, 80% { opacity: 1; } }
+@keyframes gym-cta-call {
+    0% { box-shadow: 0 0 0 0 var(--accent); transform: scale(1); }
+    25% { transform: scale(1.05); }
+    100% { box-shadow: 0 0 0 16px transparent; transform: scale(1); }
+}
