@@ -89,7 +89,7 @@ const pt = {
     openApp: 'Já tenho o app: abrir',
     stepsTitle: 'Como abrir',
     codeLabel: 'Código',
-    closedTest: 'O STZ Gym está em teste fechado. Por enquanto, só quem está na lista de testadores consegue instalar pela Play.',
+    closedTest: 'O STZ Gym está em teste fechado. Para instalar pela Play, entre antes na fase de testes.',
     about: 'Conhecer o STZ Gym',
     installStep: 'Instale o STZ Gym pela Google Play e entre com a sua conta.',
     friend: {
@@ -139,7 +139,7 @@ const en = {
     openApp: 'I have the app: open it',
     stepsTitle: 'How to open it',
     codeLabel: 'Code',
-    closedTest: 'STZ Gym is in a closed test. For now, only people on the tester list can install it from Google Play.',
+    closedTest: 'STZ Gym is in a closed test. To install it from Google Play, join the test first.',
     about: 'About STZ Gym',
     installStep: 'Install STZ Gym from Google Play and sign in.',
     friend: {
@@ -189,7 +189,7 @@ const es = {
     openApp: 'Ya tengo la app: abrir',
     stepsTitle: 'Cómo abrirlo',
     codeLabel: 'Código',
-    closedTest: 'STZ Gym está en prueba cerrada. Por ahora, solo quien está en la lista de testers puede instalarla desde Google Play.',
+    closedTest: 'STZ Gym está en prueba cerrada. Para instalarla desde Google Play, únete antes a la fase de pruebas.',
     about: 'Conocer STZ Gym',
     installStep: 'Instala STZ Gym desde Google Play e inicia sesión.',
     friend: {
@@ -239,7 +239,7 @@ const fr = {
     openApp: 'J’ai déjà l’app : ouvrir',
     stepsTitle: 'Comment l’ouvrir',
     codeLabel: 'Code',
-    closedTest: 'STZ Gym est en test fermé. Pour l’instant, seules les personnes inscrites comme testeurs peuvent l’installer depuis Google Play.',
+    closedTest: 'STZ Gym est en test fermé. Pour l’installer depuis Google Play, rejoignez d’abord la phase de test.',
     about: 'Découvrir STZ Gym',
     installStep: 'Installez STZ Gym depuis Google Play et connectez-vous.',
     friend: {
@@ -289,7 +289,7 @@ const de = {
     openApp: 'Ich habe die App: öffnen',
     stepsTitle: 'So öffnest du den Link',
     codeLabel: 'Code',
-    closedTest: 'STZ Gym ist im geschlossenen Test. Vorerst können nur Personen auf der Testerliste die App bei Google Play installieren.',
+    closedTest: 'STZ Gym ist im geschlossenen Test. Um die App bei Google Play zu installieren, nimm zuerst an der Testphase teil.',
     about: 'STZ Gym entdecken',
     installStep: 'Installiere STZ Gym bei Google Play und melde dich an.',
     friend: {
@@ -339,7 +339,7 @@ const it = {
     openApp: 'Ho già l’app: apri',
     stepsTitle: 'Come aprirlo',
     codeLabel: 'Codice',
-    closedTest: 'STZ Gym è in test chiuso. Per ora solo chi è nella lista dei tester può installarla da Google Play.',
+    closedTest: 'STZ Gym è in test chiuso. Per installarla da Google Play, entra prima nella fase di test.',
     about: 'Scopri STZ Gym',
     installStep: 'Installa STZ Gym da Google Play e accedi.',
     friend: {

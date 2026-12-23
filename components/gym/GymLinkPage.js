@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { GYM_SLUG } from '../../data/stzGym';
+import { GYM_TEST_ANCHOR, getGymBetaCopy } from '../../data/stzGymBeta';
 import {
     GYM_CLOSED_TEST,
     GYM_LINK_KINDS,
@@ -57,7 +58,11 @@ export default function GymLinkPage({ locale, segment, id }) {
                 </div>
 
                 {GYM_CLOSED_TEST && (
-                    <p className="mx-auto mt-4 max-w-md text-xs leading-relaxed text-[var(--text-muted)]">{copy.closedTest}</p>
+                    <p className="mx-auto mt-4 max-w-md text-xs leading-relaxed text-[var(--text-muted)]">{copy.closedTest}{' '}
+                        <Link className="font-semibold text-[var(--accent)] underline-offset-4 hover:underline" href={`/${locale}/projects/${GYM_SLUG}#${GYM_TEST_ANCHOR}`}>
+                            {getGymBetaCopy(locale).linkJoin}
+                        </Link>
+                    </p>
                 )}
             </section>
 

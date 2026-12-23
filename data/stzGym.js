@@ -1,5 +1,5 @@
 /**
- * STZ Gym — dados da prévia interativa (coming soon).
+ * STZ Gym — dados da prévia interativa.
  * Paletas espelham lib/core/theme/app_colors.dart do app Flutter.
  */
 
@@ -176,18 +176,11 @@ export const getGymAppCopy = (locale) => appCopy[locale] || appCopy.en;
 /** Textos da página e do destaque na home. */
 const pageCopy = {
     pt: {
-        badge: 'Em breve', status: 'Em desenvolvimento · ainda não disponível para download', kicker: 'App de academia • Android',
+        badge: 'Em fase de testes', kicker: 'App de academia • Android',
         title: 'STZ Gym',
         tagline: 'Treino, hidratação, nutrição e corrida num app que transforma constância em progresso — com níveis, missões e temas para desbloquear.',
-        cta: 'Ver prévia interativa', spotlightNote: 'Teste a prévia direto no navegador.',
         tryIt: 'Registre água e missões, ganhe moedas e gaste na loja do app.',
         themes: 'Temas do app', reset: 'Reiniciar demo',
-        features: [
-            { title: 'Treino do dia', text: 'Seu plano semanal organizado, com o treino de hoje a um toque.' },
-            { title: 'Metas diárias', text: 'Hidratação, refeições e macros acompanhados sem planilha.' },
-            { title: 'Gamificação', text: 'Moedas, sequência, níveis e conquistas para manter o ritmo.' },
-            { title: 'Temas desbloqueáveis', text: 'Troque a cara do app com temas liberados pelo seu progresso.' },
-        ],
         feedbackTitle: 'Ajude a moldar o STZ Gym', feedbackText: 'Sem cadastro. Um clique já ajuda.',
         like: 'Quero esse app', liked: 'Valeu!',
         pollTitle: 'O que mais te interessa?',
@@ -199,18 +192,11 @@ const pageCopy = {
         phoneLabel: 'Prévia interativa do app STZ Gym',
     },
     en: {
-        badge: 'Coming soon', status: 'In development · not yet available for download', kicker: 'Gym app • Android',
+        badge: 'In testing', kicker: 'Gym app • Android',
         title: 'STZ Gym',
         tagline: 'Workouts, hydration, nutrition and running in one app that turns consistency into progress — with levels, missions and unlockable themes.',
-        cta: 'Try the interactive preview', spotlightNote: 'Try the preview right in your browser.',
         tryIt: 'Log water and missions, earn coins and spend them in the app store.',
         themes: 'App themes', reset: 'Reset demo',
-        features: [
-            { title: "Today's workout", text: "Your weekly plan, organized, with today's session one tap away." },
-            { title: 'Daily goals', text: 'Hydration, meals and macros tracked without spreadsheets.' },
-            { title: 'Gamification', text: 'Coins, streaks, levels and achievements to keep you going.' },
-            { title: 'Unlockable themes', text: 'Change the look of the app with themes earned through progress.' },
-        ],
         feedbackTitle: 'Help shape STZ Gym', feedbackText: 'No sign-up. One click already helps.',
         like: 'I want this app', liked: 'Thanks!',
         pollTitle: 'What interests you most?',
@@ -222,18 +208,11 @@ const pageCopy = {
         phoneLabel: 'STZ Gym app interactive preview',
     },
     es: {
-        badge: 'Próximamente', status: 'En desarrollo · aún no disponible para descargar', kicker: 'App de gimnasio • Android',
+        badge: 'En fase de pruebas', kicker: 'App de gimnasio • Android',
         title: 'STZ Gym',
         tagline: 'Entrenamiento, hidratación, nutrición y carrera en una app que convierte la constancia en progreso, con niveles, misiones y temas desbloqueables.',
-        cta: 'Ver vista previa interactiva', spotlightNote: 'Pruébala directamente en el navegador.',
         tryIt: 'Registra agua y misiones, gana monedas y gástalas en la tienda.',
         themes: 'Temas de la app', reset: 'Reiniciar demo',
-        features: [
-            { title: 'Entrenamiento del día', text: 'Tu plan semanal organizado, con el entrenamiento de hoy a un toque.' },
-            { title: 'Metas diarias', text: 'Hidratación, comidas y macros sin hojas de cálculo.' },
-            { title: 'Gamificación', text: 'Monedas, rachas, niveles y logros para mantener el ritmo.' },
-            { title: 'Temas desbloqueables', text: 'Cambia el aspecto de la app con temas que ganas con tu progreso.' },
-        ],
         feedbackTitle: 'Ayuda a dar forma a STZ Gym', feedbackText: 'Sin registro. Un clic ya ayuda.',
         like: 'Quiero esta app', liked: '¡Gracias!',
         pollTitle: '¿Qué te interesa más?',
@@ -245,18 +224,11 @@ const pageCopy = {
         phoneLabel: 'Vista previa interactiva de la app STZ Gym',
     },
     fr: {
-        badge: 'Bientôt', status: 'En développement · pas encore disponible au téléchargement', kicker: 'App de musculation • Android',
+        badge: 'En phase de test', kicker: 'App de musculation • Android',
         title: 'STZ Gym',
         tagline: 'Entraînement, hydratation, nutrition et course dans une app qui transforme la régularité en progrès, avec niveaux, missions et thèmes à débloquer.',
-        cta: 'Voir l’aperçu interactif', spotlightNote: 'Essayez l’aperçu directement dans le navigateur.',
         tryIt: 'Notez eau et missions, gagnez des pièces et dépensez-les en boutique.',
         themes: 'Thèmes de l’app', reset: 'Réinitialiser la démo',
-        features: [
-            { title: 'Séance du jour', text: 'Votre plan hebdomadaire organisé, la séance du jour à portée de doigt.' },
-            { title: 'Objectifs quotidiens', text: 'Hydratation, repas et macros suivis sans tableur.' },
-            { title: 'Gamification', text: 'Pièces, séries, niveaux et succès pour garder le rythme.' },
-            { title: 'Thèmes à débloquer', text: 'Changez le look de l’app avec des thèmes gagnés en progressant.' },
-        ],
         feedbackTitle: 'Aidez à façonner STZ Gym', feedbackText: 'Sans inscription. Un clic aide déjà.',
         like: 'Je veux cette app', liked: 'Merci !',
         pollTitle: 'Qu’est-ce qui vous intéresse le plus ?',
@@ -268,18 +240,11 @@ const pageCopy = {
         phoneLabel: 'Aperçu interactif de l’app STZ Gym',
     },
     de: {
-        badge: 'Demnächst', status: 'In Entwicklung · noch nicht zum Download verfügbar', kicker: 'Fitness-App • Android',
+        badge: 'In der Testphase', kicker: 'Fitness-App • Android',
         title: 'STZ Gym',
         tagline: 'Training, Trinken, Ernährung und Laufen in einer App, die Beständigkeit in Fortschritt verwandelt – mit Levels, Missionen und freischaltbaren Themes.',
-        cta: 'Interaktive Vorschau ansehen', spotlightNote: 'Probiere die Vorschau direkt im Browser.',
         tryIt: 'Trage Wasser und Missionen ein, sammle Münzen und gib sie im Shop aus.',
         themes: 'App-Themes', reset: 'Demo zurücksetzen',
-        features: [
-            { title: 'Training des Tages', text: 'Dein Wochenplan, übersichtlich, das heutige Training nur einen Tipp entfernt.' },
-            { title: 'Tagesziele', text: 'Trinken, Mahlzeiten und Makros ohne Tabellen im Blick.' },
-            { title: 'Gamification', text: 'Münzen, Serien, Levels und Erfolge, die dich dranbleiben lassen.' },
-            { title: 'Freischaltbare Themes', text: 'Ändere den Look der App mit Themes, die du dir erarbeitest.' },
-        ],
         feedbackTitle: 'Gestalte STZ Gym mit', feedbackText: 'Ohne Anmeldung. Ein Klick hilft schon.',
         like: 'Ich will diese App', liked: 'Danke!',
         pollTitle: 'Was interessiert dich am meisten?',
@@ -291,18 +256,11 @@ const pageCopy = {
         phoneLabel: 'Interaktive Vorschau der STZ Gym App',
     },
     it: {
-        badge: 'Prossimamente', status: 'In sviluppo · non ancora disponibile per il download', kicker: 'App per la palestra • Android',
+        badge: 'In fase di test', kicker: 'App per la palestra • Android',
         title: 'STZ Gym',
         tagline: 'Allenamento, idratazione, nutrizione e corsa in un’app che trasforma la costanza in progresso, con livelli, missioni e temi da sbloccare.',
-        cta: 'Prova l’anteprima interattiva', spotlightNote: 'Provala direttamente nel browser.',
         tryIt: 'Registra acqua e missioni, guadagna monete e spendile nel negozio.',
         themes: 'Temi dell’app', reset: 'Reimposta demo',
-        features: [
-            { title: 'Allenamento del giorno', text: 'Il tuo piano settimanale organizzato, con l’allenamento di oggi a un tocco.' },
-            { title: 'Obiettivi giornalieri', text: 'Idratazione, pasti e macro senza fogli di calcolo.' },
-            { title: 'Gamification', text: 'Monete, serie, livelli e traguardi per mantenere il ritmo.' },
-            { title: 'Temi sbloccabili', text: 'Cambia l’aspetto dell’app con temi guadagnati progredendo.' },
-        ],
         feedbackTitle: 'Aiuta a dare forma a STZ Gym', feedbackText: 'Senza registrazione. Un clic aiuta già.',
         like: 'Voglio questa app', liked: 'Grazie!',
         pollTitle: 'Cosa ti interessa di più?',
