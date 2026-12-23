@@ -13,16 +13,18 @@ const allProjects = [
         descriptionKey: 'gf_ui_editor.card_description',
         badgeLabel: 'v0.9.1',
         badgeVariant: 'beta',
-        tags: [{ label: 'Grand Fantasia Violet' }, { labelKey: 'common.tags.windows' }, { labelKey: 'common.tags.tools' }],
+        tags: [{ label: 'Grand Fantasia' }, { labelKey: 'common.tags.windows' }, { labelKey: 'common.tags.tools' }],
         detailLabelKey: 'cards.btn_details',
         detail: {
-            meta: { title: 'STZ GF UI | STZ LABS', description: 'Editor visual de interfaces XML do Grand Fantasia Violet.' },
+            customPage: 'gf-ui', // sem esta linha volta a página genérica
+            meta: { title: 'STZ GF UI | STZ LABS', description: 'Editor visual de interfaces XML do Grand Fantasia.' },
             hero: {
-                tags: ['Grand Fantasia Violet', 'Windows', 'XML / DDS'],
+                tags: ['Grand Fantasia', 'Windows', 'XML / DDS'],
                 titleKey: 'gf_ui_editor.title',
                 descriptionKey: 'gf_ui_editor.description',
                 githubUrl: 'https://github.com/starzynhobr/gf-ui-editor',
                 githubLabelKey: 'gf_ui_editor.github_link',
+                catalogLabelKey: 'gf_ui_editor.catalog_link',
             },
             showcase: ['editor', 'texts', 'texts_tab', 'atlas', 'source', 'search', 'layers', 'resolutions', 'themes', 'start', 'whats_new'].map((screen) => ({
                 image: '/images/projects/gf-ui-editor/' + ({

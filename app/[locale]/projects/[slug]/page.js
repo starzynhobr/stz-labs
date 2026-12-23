@@ -9,6 +9,7 @@ import TranslatedText from '../../../../components/TranslatedText';
 import { projects } from '../../../../data/projects';
 import { Button } from '../../../../components/ui/Button';
 import { Badge } from '../../../../components/ui/Badge';
+import GfUiProjectPage from '../../../../components/GfUiProjectPage';
 import SuiteProjectPage from '../../../../components/SuiteProjectPage';
 import DownloaderProjectPage from '../../../../components/DownloaderProjectPage';
 import XmlTranslatorProjectPage from '../../../../components/XmlTranslatorProjectPage';
@@ -18,6 +19,7 @@ import { JsonLd, buildSoftwareApplicationLd } from '../../../../lib/structuredDa
 import { findPluginVersions, findRelease, findRepoStats } from '../../../../lib/github';
 import { buildProjectMetadata } from '../../../../lib/pageMetadata';
 import { LOCALES, isLocale } from '../../../../lib/i18n';
+import { loadUis } from '../../../../lib/uiCatalog';
 import { downloadPath, resolveDownloadUrl } from '../../../../lib/downloadPath';
 
 const getProjectBySlug = (slug) => projects.find((project) => project.slug === slug);
@@ -86,6 +88,17 @@ export default async function ProjectDetailPage({ params }) {
             <>
                 <JsonLd data={structuredData} />
                 <XmlTranslatorProjectPage initialRelease={release} showcase={project.detail.showcase} />
+            </>
+        );
+    }
+
+    if (project.detail.customPage === 'gf-ui') {
+        const uis = await loadUis().catch(() => []);
+
+        return (
+            <>
+                <JsonLd data={structuredData} />
+                <GfUiProjectPage project={project} release={release} uis={uis.slice(0, 3)} locale={locale} />
             </>
         );
     }
@@ -191,6 +204,14 @@ export default async function ProjectDetailPage({ params }) {
                                     <line x1="12" y1="15" x2="12" y2="3" />
                                 </svg>
                                 <TranslatedText as="span" i18nKey="cards.btn_download" />
+                            </Link>
+                        </Button>
+                    )}
+
+                    {hero.catalogLabelKey && (
+                        <Button asChild variant="secondary" size="default" className="px-8">
+                            <Link href={`/${locale}/projects/${project.slug}/catalog`}>
+                                <TranslatedText as="span" i18nKey={hero.catalogLabelKey} />
                             </Link>
                         </Button>
                     )}

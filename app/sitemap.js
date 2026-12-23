@@ -3,6 +3,7 @@ import { projects } from '../data/projects';
 import { MOUSE_LOCALES, MOUSE_TOOLS, hubPath, toolPath } from '../lib/mouseTools';
 import { loadChangelog } from '../lib/changelog';
 import { GYM_TOOLS, gymToolLanguages, gymToolPath } from '../lib/gymTools';
+import { CATALOG_PATH, loadUis } from '../lib/uiCatalog';
 import { DEFAULT_LOCALE, HTML_LANG, LOCALES } from '../lib/i18n';
 
 export const baseUrl = 'https://stzlabs.com';
@@ -81,6 +82,19 @@ export default async function sitemap() {
         alternates: { languages: gymToolLanguages(tool) },
     })));
 
+    const uis = await loadUis().catch(() => []);
+    const newest = uis.reduce((max, { date }) => (date > max ? date : max), '');
+    const catalogRoutes = LOCALES.flatMap((locale) => [
+        { path: CATALOG_PATH, date: newest, priority: 0.8 },
+        ...uis.map(({ slug, date }) => ({ path: `${CATALOG_PATH}/${slug}`, date, priority: 0.5 })),
+    ].map(({ path, date, priority }) => ({
+        url: `${baseUrl}/${locale}${path}`,
+        lastModified: date.slice(0, 10) || undefined,
+        changeFrequency: 'weekly',
+        priority,
+        alternates: { languages: siteLanguages(path) },
+    })));
+
     return [
         ...LOCALES.flatMap((locale) => (
             staticRoutes.map(({ path, priority, changeFrequency }) => ({
@@ -94,5 +108,6 @@ export default async function sitemap() {
         ...mouseRoutes,
         ...gymToolRoutes,
         ...projectRoutes,
+        ...catalogRoutes,
     ];
 }

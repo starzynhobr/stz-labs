@@ -607,9 +607,10 @@
   },
   "gf_ui_editor": {
     "title": "STZ GF UI",
-    "card_description": "Modifiez visuellement les interfaces XML de Grand Fantasia Violet avec canvas, propriétés et atlas DDS.",
+    "card_description": "Modifiez visuellement les interfaces XML de Grand Fantasia avec canvas, propriétés et atlas DDS.",
     "description": "Ouvrez un XML du jeu, sélectionnez les éléments sur le canvas ou dans la liste et ajustez positions, dimensions et régions de texture. Vérifiez les modifications avant de sauvegarder et conservez une copie de l’original. La version 0.8.0 (bêta) apporte une nouvelle interface ; la classique reste disponible. Le jeu et ses fichiers ne sont pas inclus.",
     "github_link": "Voir sur GitHub",
+    "catalog_link": "Voir le catalogue d’UI",
     "showcase": {
       "editor_kicker": "Modifier les interfaces",
       "editor_title": "Canvas et propriétés",

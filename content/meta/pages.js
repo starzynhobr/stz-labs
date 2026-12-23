@@ -84,6 +84,32 @@ export const pageMeta = {
         },
     },
 
+    uiCatalog: {
+        pt: {
+            title: 'UIs para Grand Fantasia — Catálogo da Comunidade | STZ Labs',
+            description: 'UIs feitas por jogadores de Grand Fantasia: temas escuros, claros e coloridos. Veja como ficam no jogo e instale pelo STZ GF UI.',
+        },
+        en: {
+            title: 'Grand Fantasia UIs — Community Catalog | STZ Labs',
+            description: 'UIs made by Grand Fantasia players: dark, light and colorful themes. See how they look in game and install them with STZ GF UI.',
+        },
+        es: {
+            title: 'UIs para Grand Fantasia — Catálogo de la Comunidad | STZ Labs',
+            description: 'UIs hechas por jugadores de Grand Fantasia: temas oscuros, claros y de colores. Mira cómo quedan en el juego e instálalas con STZ GF UI.',
+        },
+        fr: {
+            title: 'UI pour Grand Fantasia — Catalogue de la communauté | STZ Labs',
+            description: 'Des UI créées par des joueurs de Grand Fantasia : thèmes sombres, clairs et colorés. Découvrez-les en jeu et installez-les avec STZ GF UI.',
+        },
+        de: {
+            title: 'UIs für Grand Fantasia — Community-Katalog | STZ Labs',
+            description: 'UIs von Spielern für Grand Fantasia: dunkle, helle und farbige Themes. Sieh sie dir im Spiel an und installiere sie mit STZ GF UI.',
+        },
+        it: {
+            title: 'UI per Grand Fantasia — Catalogo della community | STZ Labs',
+            description: 'UI create dai giocatori di Grand Fantasia: temi scuri, chiari e colorati. Guarda come appaiono nel gioco e installale con STZ GF UI.',
+        },
+    },
     changelog: {
         pt: {
             title: 'Histórico de Versões e Novidades — Ferramentas STZ | STZ Labs',

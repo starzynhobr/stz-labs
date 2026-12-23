@@ -37,6 +37,11 @@ const nextConfig: NextConfig = {
   // Não anunciar a stack para quem varre a internet atrás de versões conhecidas.
   poweredByHeader: false,
 
+  // Capas do catálogo de UIs: passam pelo otimizador, então o navegador só fala com este domínio.
+  images: {
+    remotePatterns: [{ protocol: 'https', hostname: 'catalog.stzlabs.com', pathname: '/v1/files/**' }],
+  },
+
   async headers() {
     return [
       {
