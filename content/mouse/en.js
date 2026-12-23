@@ -73,9 +73,9 @@ export const tools = {
     },
 
     'double-click': {
-        title: 'Mouse Double Click Test — Detect Unintended Double Clicks | STZ Labs',
-        description: 'Find out whether your mouse is double clicking on its own. The test measures the gap between clicks and flags repeats below the human threshold.',
-        h1: 'Unintended double click test',
+        title: 'Double Click Test — Check if Your Mouse Double Clicks | STZ Labs',
+        description: 'Free online double click test. Click slowly and see at once if your mouse registers two clicks instead of one, with the gap in milliseconds. No install.',
+        h1: 'Mouse double click test',
         intro: 'A worn switch registers two clicks where you made one. Click slowly in the area below, one click at a time, leaving at least a second between them. Any pair below the chosen threshold gets flagged — nobody clicks twice within 80 milliseconds by accident.',
         areaTitle: 'Test area',
         areaSubtitle: 'Make single, well spaced clicks',

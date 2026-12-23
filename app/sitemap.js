@@ -1,12 +1,13 @@
 import { projects } from '../data/projects';
 import { MOUSE_LOCALES, MOUSE_TOOLS, hubPath, toolPath } from '../lib/mouseTools';
+import { GYM_TOOLS, gymToolLanguages, gymToolPath } from '../lib/gymTools';
 import { DEFAULT_LOCALE, HTML_LANG, LOCALES } from '../lib/i18n';
 
 export const baseUrl = 'https://stzlabs.com';
 
 const staticRoutes = [
     { path: '', priority: 1, changeFrequency: 'weekly' },
-    { path: '/projects/stz-gym', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/projects/stz-gym', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/changelog', priority: 0.6, changeFrequency: 'weekly' },
     { path: '/support', priority: 0.5, changeFrequency: 'yearly' },
     { path: '/privacy', priority: 0.3, changeFrequency: 'yearly' },
@@ -59,6 +60,14 @@ export default function sitemap() {
         })),
     ]);
 
+    const gymToolRoutes = LOCALES.flatMap((locale) => GYM_TOOLS.map((tool) => ({
+        url: `${baseUrl}${gymToolPath(locale, tool)}`,
+        lastModified,
+        changeFrequency: 'monthly',
+        priority: 0.8,
+        alternates: { languages: gymToolLanguages(tool) },
+    })));
+
     return [
         ...LOCALES.flatMap((locale) => (
             staticRoutes.map(({ path, priority, changeFrequency }) => ({
@@ -70,6 +79,7 @@ export default function sitemap() {
             }))
         )),
         ...mouseRoutes,
+        ...gymToolRoutes,
         ...projectRoutes,
     ];
 }

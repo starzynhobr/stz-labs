@@ -5,6 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { GYM_SLUG, getGymPageCopy } from '../../data/stzGym';
 import { GYM_TEST_ANCHOR, getGymBetaCopy } from '../../data/stzGymBeta';
+import { getGymToolsContent } from '../../content/gymTools';
+import { ONE_REP_MAX, gymToolPath } from '../../lib/gymTools';
 import { GYM_LEGAL_PAGES, getGymLegal, gymLegalPath } from '../../data/stzGymLegal';
 import GymDemo from './GymDemo';
 import GymFeedback from './GymFeedback';
@@ -21,6 +23,7 @@ export default function GymProjectPage() {
     const text = getGymPageCopy(lang);
     const beta = getGymBetaCopy(lang);
     const legal = getGymLegal(lang);
+    const tools = getGymToolsContent(lang);
 
     return (
         <main className="relative min-h-screen overflow-hidden bg-transparent pb-24 pt-32">
@@ -76,6 +79,12 @@ export default function GymProjectPage() {
                         </details>
                     ))}
                 </div>
+                <p className="mt-6 text-sm text-[var(--text-secondary)]">
+                    {tools.fromApp}{' '}
+                    <Link href={gymToolPath(lang, ONE_REP_MAX)} className="font-semibold text-[var(--accent)] underline-offset-4 hover:underline">
+                        {tools.oneRepMax.name}
+                    </Link>
+                </p>
             </section>
 
             <section className="container mx-auto max-w-4xl px-6">

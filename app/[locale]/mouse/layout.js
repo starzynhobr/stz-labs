@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { MOUSE_LOCALES, MOUSE_TOOLS, hubPath, toolPath } from '../../../lib/mouseTools';
 import { getMouseContent } from '../../../content/mouse';
+import { getGymToolsContent } from '../../../content/gymTools';
+import { GYM_SLUG } from '../../../data/stzGym';
 import MouseToolTabs from '../../../components/mouse/MouseToolTabs';
 
 export function generateStaticParams() {
@@ -13,6 +15,7 @@ export default async function MouseToolsLayout({ children, params }) {
     if (!MOUSE_LOCALES.includes(locale)) notFound();
 
     const { toolLabels, hub } = getMouseContent(locale);
+    const { mouseNote, mouseLink } = getGymToolsContent(locale);
 
     const tabs = MOUSE_TOOLS.map((tool) => ({
         id: tool.id,
@@ -34,6 +37,13 @@ export default async function MouseToolsLayout({ children, params }) {
                 </nav>
 
                 {children}
+
+                <p className="mt-16 border-t pt-6 text-sm text-[var(--text-secondary)] [border-color:var(--border-subtle)]">
+                    {mouseNote}{' '}
+                    <Link href={`/${locale}/projects/${GYM_SLUG}`} className="font-semibold text-[var(--text-heading)] underline decoration-[var(--accent)] underline-offset-4 transition-colors hover:text-[var(--accent)]">
+                        {mouseLink}
+                    </Link>
+                </p>
             </div>
         </main>
     );
