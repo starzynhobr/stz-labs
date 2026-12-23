@@ -1,5 +1,7 @@
+import lastmod from '../data/lastmod.json';
 import { projects } from '../data/projects';
 import { MOUSE_LOCALES, MOUSE_TOOLS, hubPath, toolPath } from '../lib/mouseTools';
+import { loadChangelog } from '../lib/changelog';
 import { GYM_TOOLS, gymToolLanguages, gymToolPath } from '../lib/gymTools';
 import { DEFAULT_LOCALE, HTML_LANG, LOCALES } from '../lib/i18n';
 
@@ -22,15 +24,26 @@ const siteLanguages = (path) => ({
     'x-default': `${baseUrl}/${DEFAULT_LOCALE}${path}`,
 });
 
-export default function sitemap() {
-    const lastModified = new Date();
+/** Data da última mudança de conteúdo; sem registro, o campo fica de fora. */
+const modified = (page, locale) => lastmod[page]?.[locale];
+
+export const revalidate = 3600;
+
+export default async function sitemap() {
+    // O histórico muda a cada release, sem commit aqui: vale a data da mais recente.
+    const releases = await loadChangelog().catch(() => []);
+    const latestRelease = releases.reduce((max, { date }) => (date > max ? date : max), '');
+    const staticModified = (path, locale) => {
+        const date = modified(path.slice(1) || 'home', locale);
+        return path === '/changelog' && latestRelease > (date || '') ? latestRelease : date;
+    };
 
     const projectRoutes = LOCALES.flatMap((locale) => (
         projects
             .filter((project) => project.slug && project.detail && !project.discontinued)
             .map((project) => ({
                 url: `${baseUrl}/${locale}/projects/${project.slug}`,
-                lastModified,
+                lastModified: modified(`projects/${project.slug}`, locale),
                 changeFrequency: 'monthly',
                 priority: 0.8,
                 alternates: { languages: siteLanguages(`/projects/${project.slug}`) },
@@ -46,14 +59,14 @@ export default function sitemap() {
     const mouseRoutes = MOUSE_LOCALES.flatMap((locale) => [
         {
             url: `${baseUrl}${hubPath(locale)}`,
-            lastModified,
+            lastModified: modified('mouse', locale),
             changeFrequency: 'monthly',
             priority: 0.9,
             alternates: { languages: languagesFor(hubPath) },
         },
         ...MOUSE_TOOLS.map((tool) => ({
             url: `${baseUrl}${toolPath(locale, tool)}`,
-            lastModified,
+            lastModified: modified(`mouse/${tool.id}`, locale),
             changeFrequency: 'monthly',
             priority: 0.8,
             alternates: { languages: languagesFor((item) => toolPath(item, tool)) },
@@ -62,7 +75,7 @@ export default function sitemap() {
 
     const gymToolRoutes = LOCALES.flatMap((locale) => GYM_TOOLS.map((tool) => ({
         url: `${baseUrl}${gymToolPath(locale, tool)}`,
-        lastModified,
+        lastModified: modified(`gym/${tool.id}`, locale),
         changeFrequency: 'monthly',
         priority: 0.8,
         alternates: { languages: gymToolLanguages(tool) },
@@ -72,7 +85,7 @@ export default function sitemap() {
         ...LOCALES.flatMap((locale) => (
             staticRoutes.map(({ path, priority, changeFrequency }) => ({
                 url: `${baseUrl}/${locale}${path}`,
-                lastModified,
+                lastModified: staticModified(path, locale),
                 changeFrequency,
                 priority,
                 alternates: { languages: siteLanguages(path) },

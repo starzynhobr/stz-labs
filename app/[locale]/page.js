@@ -1,5 +1,6 @@
 import ProjectGrid from '../../components/ProjectGrid';
 import GameProjects from '../../components/GameProjects';
+import FreeTools from '../../components/FreeTools';
 import Hero from '../../components/Hero';
 import GymSpotlight from '../../components/gym/GymSpotlight';
 import Philosophy from '../../components/Philosophy';
@@ -63,6 +64,7 @@ export default async function Home({ params }) {
 
                     <ProjectGrid projectList={sortedProjects.filter((project) => !project.gameId)} locale={locale} releases={releases} stats={stats} />
                     </div>
+                    <FreeTools locale={locale} />
                     <GameProjects projectList={sortedProjects.filter((project) => project.gameId)} locale={locale} releases={releases} stats={stats} />
                 </section>
 
