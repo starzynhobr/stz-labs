@@ -75,7 +75,7 @@ const betaCopy = {
         faq: [
             { q: 'A Play Store diz que o app não existe. E agora?', a: 'Isso aparece para quem ainda não concluiu os passos 1 e 2, ou está com outra conta Google na Play Store. Confira a conta, espere alguns minutos e tente de novo.' },
             { q: 'O grupo diz que não tenho permissão.', a: 'Você provavelmente está sem conta Google aberta no navegador. Entre na sua conta e abra o link outra vez.' },
-            { q: 'Tem para iPhone?', a: 'Ainda não. Por enquanto, só Android.' },
+            { q: 'Tem para iPhone?', a: 'Chega em breve. Por enquanto, os testes são no Android.' },
             { q: 'Como eu mando um problema ou uma ideia?', a: 'Dentro do app, em Comunidade, ou no formulário abaixo.' },
         ],
         linkJoin: 'Entrar na fase de testes',
@@ -113,7 +113,7 @@ const betaCopy = {
         faq: [
             { q: 'The Play Store says the app doesn’t exist. What now?', a: 'That shows up if steps 1 and 2 aren’t done yet, or if the Play Store is using another Google account. Check the account, wait a few minutes and try again.' },
             { q: 'The group says I don’t have permission.', a: 'You are probably not signed in to Google in your browser. Sign in and open the link again.' },
-            { q: 'Is there an iPhone version?', a: 'Not yet. Android only for now.' },
+            { q: 'Is there an iPhone version?', a: 'Coming soon. For now, testing is on Android.' },
             { q: 'How do I report a problem or share an idea?', a: 'In the app, under Community, or with the form below.' },
         ],
         linkJoin: 'Join the test phase',
@@ -151,7 +151,7 @@ const betaCopy = {
         faq: [
             { q: 'La Play Store dice que la app no existe. ¿Qué hago?', a: 'Aparece si aún no completaste los pasos 1 y 2, o si la Play Store usa otra cuenta de Google. Revisa la cuenta, espera unos minutos e inténtalo de nuevo.' },
             { q: 'El grupo dice que no tengo permiso.', a: 'Probablemente no iniciaste sesión en Google en el navegador. Inicia sesión y abre el enlace otra vez.' },
-            { q: '¿Hay versión para iPhone?', a: 'Todavía no. Por ahora, solo Android.' },
+            { q: '¿Hay versión para iPhone?', a: 'Llegará pronto. Por ahora, las pruebas son en Android.' },
             { q: '¿Cómo informo de un problema o comparto una idea?', a: 'Dentro de la app, en Comunidad, o con el formulario de abajo.' },
         ],
         linkJoin: 'Unirme a la fase de pruebas',
@@ -189,7 +189,7 @@ const betaCopy = {
         faq: [
             { q: 'Le Play Store dit que l’app n’existe pas. Que faire ?', a: 'Cela arrive si les étapes 1 et 2 ne sont pas terminées, ou si le Play Store utilise un autre compte Google. Vérifiez le compte, attendez quelques minutes et réessayez.' },
             { q: 'Le groupe dit que je n’ai pas l’autorisation.', a: 'Vous n’êtes sans doute pas connecté à Google dans le navigateur. Connectez-vous et rouvrez le lien.' },
-            { q: 'Existe-t-il une version iPhone ?', a: 'Pas encore. Android uniquement pour le moment.' },
+            { q: 'Existe-t-il une version iPhone ?', a: 'Elle arrive bientôt. Pour le moment, les tests se font sur Android.' },
             { q: 'Comment signaler un problème ou proposer une idée ?', a: 'Dans l’app, sous Communauté, ou avec le formulaire ci-dessous.' },
         ],
         linkJoin: 'Rejoindre la phase de test',
@@ -227,7 +227,7 @@ const betaCopy = {
         faq: [
             { q: 'Der Play Store findet die App nicht. Was nun?', a: 'Das passiert, wenn Schritt 1 und 2 noch fehlen oder der Play Store ein anderes Google-Konto nutzt. Prüfe das Konto, warte ein paar Minuten und versuch es erneut.' },
             { q: 'Die Gruppe sagt, mir fehlt die Berechtigung.', a: 'Wahrscheinlich bist du im Browser nicht bei Google angemeldet. Melde dich an und öffne den Link noch einmal.' },
-            { q: 'Gibt es eine iPhone-Version?', a: 'Noch nicht. Vorerst nur Android.' },
+            { q: 'Gibt es eine iPhone-Version?', a: 'Sie kommt bald. Vorerst läuft der Test auf Android.' },
             { q: 'Wie melde ich ein Problem oder eine Idee?', a: 'In der App unter Community oder über das Formular unten.' },
         ],
         linkJoin: 'An der Testphase teilnehmen',
@@ -265,7 +265,7 @@ const betaCopy = {
         faq: [
             { q: 'Il Play Store dice che l’app non esiste. Che faccio?', a: 'Succede se mancano i passaggi 1 e 2 o se il Play Store usa un altro account Google. Controlla l’account, aspetta qualche minuto e riprova.' },
             { q: 'Il gruppo dice che non ho l’autorizzazione.', a: 'Probabilmente non hai effettuato l’accesso a Google nel browser. Accedi e riapri il link.' },
-            { q: 'C’è una versione per iPhone?', a: 'Non ancora. Per ora solo Android.' },
+            { q: 'C’è una versione per iPhone?', a: 'Arriva presto. Per ora i test sono su Android.' },
             { q: 'Come segnalo un problema o un’idea?', a: 'Nell’app, in Community, oppure con il modulo qui sotto.' },
         ],
         linkJoin: 'Entra nella fase di test',
