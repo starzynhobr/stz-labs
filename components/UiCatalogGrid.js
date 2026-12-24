@@ -7,15 +7,14 @@ import UiCatalogCard from './UiCatalogCard';
 const plain = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const FIELD = "h-11 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-2)] px-3.5 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]";
 
-/** Sem filtro mostra só o que não está no destaque; com filtro procura em todas. */
-export default function UiCatalogGrid({ uis, featured, copy, locale }) {
+export default function UiCatalogGrid({ uis, copy, locale }) {
     const [search, setSearch] = useState('');
     const [tone, setTone] = useState('');
     const [order, setOrder] = useState('newest');
 
     const wanted = plain(search.trim());
     const found = uis
-        .filter((ui) => (wanted || tone || !featured.includes(ui.slug)) && (!tone || ui.tags.includes(tone)))
+        .filter((ui) => !tone || ui.tags.includes(tone))
         .filter((ui) => plain([ui.name, ui.author, ui.game, copy.types[ui.type], ...ui.tags.map((tag) => copy.tags[tag]), ui.extras > 0 ? copy.extraTag : '', ui.rarity ? copy.rarities[ui.rarity] : ''].join(' ')).includes(wanted))
         .sort((a, b) => (order === 'name' ? a.name.localeCompare(b.name) : b.date.localeCompare(a.date)));
 

@@ -3,7 +3,7 @@ export const uiCatalogCopy = {
     pt: {
         title: 'UIs da comunidade de Grand Fantasia',
         intro: 'Feitas por jogadores e prontas para instalar pelo editor. Se você tem uma, pode enviar também.',
-        see: 'Ver as UIs', submit: 'Enviar minha UI', featured: 'UIs em destaque', more: 'Mais UIs',
+        see: 'Ver as UIs', submit: 'Enviar minha UI', featured: 'UIs em destaque', more: 'Todas as UIs',
         previous: 'Destaque anterior', next: 'Próximo destaque', pause: 'Parar de passar sozinho', play: 'Passar sozinho',
         search: 'Buscar por UI, criador ou tag', searchHint: 'Ex.: rosa', tone: 'Filtrar por tom', order: 'Ordem', newest: 'Mais recentes', name: 'Nome',
         all: 'Todas', darkOnes: 'Escuras', lightOnes: 'Claras', empty: 'Nenhuma UI com esse filtro. Tente outro nome, outra tag ou outro tom.',
@@ -23,7 +23,7 @@ export const uiCatalogCopy = {
     en: {
         title: 'Grand Fantasia community UIs',
         intro: 'Made by players and ready to install from the editor. If you have one, you can submit it too.',
-        see: 'See the UIs', submit: 'Submit my UI', featured: 'Featured UIs', more: 'More UIs',
+        see: 'See the UIs', submit: 'Submit my UI', featured: 'Featured UIs', more: 'All UIs',
         previous: 'Previous featured UI', next: 'Next featured UI', pause: 'Stop automatic rotation', play: 'Rotate automatically',
         search: 'Search by UI, creator or tag', searchHint: 'E.g. pink', tone: 'Filter by tone', order: 'Order', newest: 'Most recent', name: 'Name',
         all: 'All', darkOnes: 'Dark', lightOnes: 'Light', empty: 'No UI matches this filter. Try another name, tag or tone.',
@@ -43,7 +43,7 @@ export const uiCatalogCopy = {
     es: {
         title: 'UIs de la comunidad de Grand Fantasia',
         intro: 'Hechas por jugadores y listas para instalar desde el editor. Si tienes una, también puedes enviarla.',
-        see: 'Ver las UIs', submit: 'Enviar mi UI', featured: 'UIs destacadas', more: 'Más UIs',
+        see: 'Ver las UIs', submit: 'Enviar mi UI', featured: 'UIs destacadas', more: 'Todas las UIs',
         previous: 'Destacada anterior', next: 'Siguiente destacada', pause: 'Detener el cambio automático', play: 'Cambiar automáticamente',
         search: 'Buscar por UI, creador o etiqueta', searchHint: 'Ej.: rosa', tone: 'Filtrar por tono', order: 'Orden', newest: 'Más recientes', name: 'Nombre',
         all: 'Todas', darkOnes: 'Oscuras', lightOnes: 'Claras', empty: 'Ninguna UI con este filtro. Prueba otro nombre, otra etiqueta u otro tono.',
@@ -63,7 +63,7 @@ export const uiCatalogCopy = {
     fr: {
         title: 'UI de la communauté Grand Fantasia',
         intro: 'Créées par des joueurs et prêtes à installer depuis l’éditeur. Si vous en avez une, vous pouvez aussi l’envoyer.',
-        see: 'Voir les UI', submit: 'Envoyer mon UI', featured: 'UI à la une', more: 'Plus d’UI',
+        see: 'Voir les UI', submit: 'Envoyer mon UI', featured: 'UI à la une', more: 'Toutes les UI',
         previous: 'UI précédente', next: 'UI suivante', pause: 'Arrêter le défilement', play: 'Défiler automatiquement',
         search: 'Rechercher par UI, créateur ou tag', searchHint: 'Ex. : rose', tone: 'Filtrer par ton', order: 'Ordre', newest: 'Plus récentes', name: 'Nom',
         all: 'Toutes', darkOnes: 'Sombres', lightOnes: 'Claires', empty: 'Aucune UI avec ce filtre. Essayez un autre nom, un autre tag ou un autre ton.',
@@ -83,7 +83,7 @@ export const uiCatalogCopy = {
     de: {
         title: 'UIs der Grand-Fantasia-Community',
         intro: 'Von Spielern gemacht und direkt über den Editor installierbar. Wenn du eine hast, kannst du sie auch einreichen.',
-        see: 'UIs ansehen', submit: 'Meine UI einreichen', featured: 'Vorgestellte UIs', more: 'Weitere UIs',
+        see: 'UIs ansehen', submit: 'Meine UI einreichen', featured: 'Vorgestellte UIs', more: 'Alle UIs',
         previous: 'Vorherige UI', next: 'Nächste UI', pause: 'Automatischen Wechsel stoppen', play: 'Automatisch wechseln',
         search: 'Nach UI, Ersteller oder Tag suchen', searchHint: 'Z. B. rosa', tone: 'Nach Helligkeit filtern', order: 'Sortierung', newest: 'Neueste', name: 'Name',
         all: 'Alle', darkOnes: 'Dunkle', lightOnes: 'Helle', empty: 'Keine UI mit diesem Filter. Versuche einen anderen Namen, Tag oder Farbton.',
@@ -103,7 +103,7 @@ export const uiCatalogCopy = {
     it: {
         title: 'UI della community di Grand Fantasia',
         intro: 'Create dai giocatori e pronte da installare dall’editor. Se ne hai una, puoi inviarla anche tu.',
-        see: 'Vedi le UI', submit: 'Invia la mia UI', featured: 'UI in evidenza', more: 'Altre UI',
+        see: 'Vedi le UI', submit: 'Invia la mia UI', featured: 'UI in evidenza', more: 'Tutte le UI',
         previous: 'UI precedente', next: 'UI successiva', pause: 'Ferma lo scorrimento', play: 'Scorri automaticamente',
         search: 'Cerca per UI, autore o tag', searchHint: 'Es.: rosa', tone: 'Filtra per tono', order: 'Ordine', newest: 'Più recenti', name: 'Nome',
         all: 'Tutte', darkOnes: 'Scure', lightOnes: 'Chiare', empty: 'Nessuna UI con questo filtro. Prova un altro nome, un altro tag o un altro tono.',

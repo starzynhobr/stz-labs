@@ -45,7 +45,7 @@ export default async function UiCatalogPage({ params }) {
             <section id="uis" className="mx-auto w-full max-w-7xl scroll-mt-28 px-5 pb-16 md:px-6 lg:pb-24">
                 <h2 className="mb-6 text-3xl font-bold tracking-tight text-[var(--text-heading)]">{copy.more}</h2>
                 {uis.length
-                    ? <UiCatalogGrid uis={uis} featured={featured.map((ui) => ui.slug)} copy={copy} locale={locale} />
+                    ? <UiCatalogGrid uis={uis} copy={copy} locale={locale} />
                     : <p className="text-[var(--text-secondary)]">{copy.offline}</p>}
             </section>
 
