@@ -17,6 +17,7 @@ export const uiCatalogCopy = {
         metaDescription: 'UI para {game}, por {author}. Veja como fica no jogo e instale pelo STZ GF UI.',
         getZip: 'Baixar a UI (.zip)', zipTitle: 'Para usar o .zip', zipSteps: ['No launcher, importe o .zip e escolha a UI na lista.', 'Clique em Jogar. As janelas que ela não traz continuam como estavam.'], extraTag: 'Ícones extras', extraTip: 'Números de dano e balões dos sprites. Ficam fora da pasta UI.', extraTitle: 'Ícones extras', extraText: 'Esta UI também muda os números de dano e os balões dos sprites. Eles ficam fora da pasta UI, e o launcher não os instala. Pelo editor, eles entram sozinhos.', extraSteps: ['Feche o jogo e guarde uma cópia das pastas effect\\texture e elf\\texture.', 'Abra o .zip e entre na pasta extras. Copie effect e elf para a pasta do jogo, onde fica o Launcher.exe, e confirme a troca dos arquivos.', 'Para voltar ao original, devolva a cópia que você guardou.'],
         types: { ui: 'UI completa', partial: 'UI parcial' },
+        rarityTip: 'Raridade dada pela STZ Labs', rarities: { rare: 'Rara', epic: 'Épica', legendary: 'Lendária' },
         tags: { dark: 'Escura', light: 'Clara', icons: 'Ícones próprios', red: 'Vermelho', orange: 'Laranja', pink: 'Rosa', purple: 'Roxo', blue: 'Azul', green: 'Verde', brown: 'Marrom', gold: 'Dourado' },
     },
     en: {
@@ -36,6 +37,7 @@ export const uiCatalogCopy = {
         metaDescription: 'UI for {game}, by {author}. See how it looks in game and install it with STZ GF UI.',
         getZip: 'Download the UI (.zip)', zipTitle: 'Using the .zip', zipSteps: ['In the launcher, import the .zip and pick the UI from the list.', 'Click Play. Windows it does not include stay as they were.'], extraTag: 'Extra icons', extraTip: 'Damage numbers and sprite balloons. They live outside the UI folder.', extraTitle: 'Extra icons', extraText: 'This UI also changes the damage numbers and sprite balloons. They live outside the UI folder, and the launcher does not install them. The editor does it for you.', extraSteps: ['Close the game and keep a copy of the effect\\texture and elf\\texture folders.', 'Open the .zip and go into the extras folder. Copy effect and elf to the game folder, where Launcher.exe is, and confirm replacing the files.', 'To go back, restore the copy you kept.'],
         types: { ui: 'Full UI', partial: 'Partial UI' },
+        rarityTip: 'Rarity given by STZ Labs', rarities: { rare: 'Rare', epic: 'Epic', legendary: 'Legendary' },
         tags: { dark: 'Dark', light: 'Light', icons: 'Custom icons', red: 'Red', orange: 'Orange', pink: 'Pink', purple: 'Purple', blue: 'Blue', green: 'Green', brown: 'Brown', gold: 'Gold' },
     },
     es: {
@@ -55,6 +57,7 @@ export const uiCatalogCopy = {
         metaDescription: 'UI para {game}, por {author}. Mira cómo queda en el juego e instálala con STZ GF UI.',
         getZip: 'Descargar la UI (.zip)', zipTitle: 'Para usar el .zip', zipSteps: ['En el launcher, importa el .zip y elige la UI en la lista.', 'Haz clic en Jugar. Las ventanas que no incluye quedan como estaban.'], extraTag: 'Iconos extra', extraTip: 'Números de daño y globos de los sprites. Están fuera de la carpeta UI.', extraTitle: 'Iconos extra', extraText: 'Esta UI también cambia los números de daño y los globos de los sprites. Están fuera de la carpeta UI y el launcher no los instala. Con el editor se instalan solos.', extraSteps: ['Cierra el juego y guarda una copia de las carpetas effect\\texture y elf\\texture.', 'Abre el .zip y entra en la carpeta extras. Copia effect y elf a la carpeta del juego, donde está Launcher.exe, y confirma el reemplazo.', 'Para volver al original, restaura la copia que guardaste.'],
         types: { ui: 'UI completa', partial: 'UI parcial' },
+        rarityTip: 'Rareza otorgada por STZ Labs', rarities: { rare: 'Rara', epic: 'Épica', legendary: 'Legendaria' },
         tags: { dark: 'Oscura', light: 'Clara', icons: 'Iconos propios', red: 'Rojo', orange: 'Naranja', pink: 'Rosa', purple: 'Morado', blue: 'Azul', green: 'Verde', brown: 'Marrón', gold: 'Dorado' },
     },
     fr: {
@@ -74,6 +77,7 @@ export const uiCatalogCopy = {
         metaDescription: 'UI pour {game}, par {author}. Découvrez son rendu en jeu et installez-la avec STZ GF UI.',
         getZip: 'Télécharger l’UI (.zip)', zipTitle: 'Utiliser le .zip', zipSteps: ['Dans le launcher, importez le .zip et choisissez l’UI dans la liste.', 'Cliquez sur Jouer. Les fenêtres absentes de l’UI restent telles quelles.'], extraTag: 'Icônes en plus', extraTip: 'Chiffres de dégâts et bulles des sprites. Ils sont hors du dossier UI.', extraTitle: 'Icônes en plus', extraText: 'Cette UI change aussi les chiffres de dégâts et les bulles des sprites. Ils sont hors du dossier UI et le launcher ne les installe pas. L’éditeur le fait tout seul.', extraSteps: ['Fermez le jeu et gardez une copie des dossiers effect\\texture et elf\\texture.', 'Ouvrez le .zip et entrez dans le dossier extras. Copiez effect et elf dans le dossier du jeu, là où se trouve Launcher.exe, et confirmez le remplacement.', 'Pour revenir en arrière, restaurez votre copie.'],
         types: { ui: 'UI complète', partial: 'UI partielle' },
+        rarityTip: 'Rareté attribuée par STZ Labs', rarities: { rare: 'Rare', epic: 'Épique', legendary: 'Légendaire' },
         tags: { dark: 'Sombre', light: 'Claire', icons: 'Icônes personnalisées', red: 'Rouge', orange: 'Orange', pink: 'Rose', purple: 'Violet', blue: 'Bleu', green: 'Vert', brown: 'Marron', gold: 'Doré' },
     },
     de: {
@@ -93,6 +97,7 @@ export const uiCatalogCopy = {
         metaDescription: 'UI für {game}, von {author}. Sieh dir an, wie sie im Spiel aussieht, und installiere sie mit STZ GF UI.',
         getZip: 'UI herunterladen (.zip)', zipTitle: 'So nutzt du die .zip', zipSteps: ['Importiere die .zip im Launcher und wähle die UI in der Liste.', 'Klicke auf Spielen. Fenster, die sie nicht enthält, bleiben unverändert.'], extraTag: 'Extra-Symbole', extraTip: 'Schadenszahlen und Sprechblasen der Sprites. Sie liegen außerhalb des UI-Ordners.', extraTitle: 'Extra-Symbole', extraText: 'Diese UI ändert auch die Schadenszahlen und Sprechblasen der Sprites. Sie liegen außerhalb des UI-Ordners, und der Launcher installiert sie nicht. Der Editor erledigt das von selbst.', extraSteps: ['Schließe das Spiel und sichere die Ordner effect\\texture und elf\\texture.', 'Öffne die .zip und den Ordner extras. Kopiere effect und elf in den Spielordner mit der Launcher.exe und bestätige das Ersetzen.', 'Zum Zurücksetzen spielst du deine Kopie wieder ein.'],
         types: { ui: 'Komplette UI', partial: 'Teil-UI' },
+        rarityTip: 'Von STZ Labs vergebene Seltenheit', rarities: { rare: 'Selten', epic: 'Episch', legendary: 'Legendär' },
         tags: { dark: 'Dunkel', light: 'Hell', icons: 'Eigene Symbole', red: 'Rot', orange: 'Orange', pink: 'Rosa', purple: 'Lila', blue: 'Blau', green: 'Grün', brown: 'Braun', gold: 'Gold' },
     },
     it: {
@@ -112,6 +117,7 @@ export const uiCatalogCopy = {
         metaDescription: 'UI per {game}, di {author}. Guarda come appare nel gioco e installala con STZ GF UI.',
         getZip: 'Scarica la UI (.zip)', zipTitle: 'Per usare lo .zip', zipSteps: ['Nel launcher, importa lo .zip e scegli la UI nell’elenco.', 'Clicca Gioca. Le finestre che non include restano com’erano.'], extraTag: 'Icone extra', extraTip: 'Numeri dei danni e fumetti degli sprite. Sono fuori dalla cartella UI.', extraTitle: 'Icone extra', extraText: 'Questa UI cambia anche i numeri dei danni e i fumetti degli sprite. Sono fuori dalla cartella UI e il launcher non li installa. Con l’editor si installano da soli.', extraSteps: ['Chiudi il gioco e conserva una copia delle cartelle effect\\texture ed elf\\texture.', 'Apri lo .zip ed entra nella cartella extras. Copia effect ed elf nella cartella del gioco, dove si trova Launcher.exe, e conferma la sostituzione.', 'Per tornare all’originale, ripristina la copia.'],
         types: { ui: 'UI completa', partial: 'UI parziale' },
+        rarityTip: 'Rarità assegnata da STZ Labs', rarities: { rare: 'Rara', epic: 'Epica', legendary: 'Leggendaria' },
         tags: { dark: 'Scura', light: 'Chiara', icons: 'Icone personalizzate', red: 'Rosso', orange: 'Arancione', pink: 'Rosa', purple: 'Viola', blue: 'Blu', green: 'Verde', brown: 'Marrone', gold: 'Oro' },
     },
 };

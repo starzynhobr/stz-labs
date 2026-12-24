@@ -14,9 +14,16 @@ export const uiDate = (ui, copy, locale) => {
     return `${ui.isUpdate ? copy.updated : copy.published} ${day}`;
 };
 
+const RARITY_STYLES = {
+    rare: 'bg-[#1d5fbf] text-white',
+    epic: 'bg-[#7a35c9] text-white',
+    legendary: 'bg-[linear-gradient(100deg,#f59b2f,#ffd76a_55%,#f59b2f)] text-[#2a1500]',
+};
+
 export function UiTags({ ui, copy }) {
     return (
         <div className="flex flex-wrap items-center gap-1.5">
+            {ui.rarity && <span title={copy.rarityTip} className={`inline-flex items-center rounded-full px-2.5 py-[3px] text-xs font-bold ${RARITY_STYLES[ui.rarity]}`}>{copy.rarities[ui.rarity]}</span>}
             <Tag variant="accent">{ui.game}</Tag>
             <Tag>{copy.types[ui.type]}</Tag>
             {ui.tags.filter((tag) => !TAG_COLORS[tag]).map((tag) => <Tag key={tag}>{copy.tags[tag]}</Tag>)}

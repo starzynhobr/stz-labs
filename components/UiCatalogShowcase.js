@@ -53,7 +53,7 @@ export default function UiCatalogShowcase({ uis, copy, locale }) {
             onBlur={release}
             className="min-w-0 overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] shadow-[var(--shadow-card)]"
         >
-            <Link href={uiHref(locale, ui.slug)} aria-label={ui.name} className="relative block aspect-[1280/540] bg-[var(--surface-3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]">
+            <Link href={uiHref(locale, ui.slug)} aria-label={ui.name} className="relative block aspect-[5/3] bg-[var(--surface-3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]">
                 {uis.map((item, position) => (
                     <Image
                         key={item.id}

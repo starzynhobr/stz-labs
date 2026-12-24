@@ -7,7 +7,10 @@
 export const DEFAULT_GAME = 'Grand Fantasia Violet';
 
 /** Slugs do carrossel, na ordem. Sem nenhum deles no ar, valem as duas mais recentes. */
-export const FEATURED = ['stz-forja', 'stz-blueprint'];
+export const FEATURED = [
+    'stz-rainha-de-cristal', 'stz-forja', 'stz-trapaca', 'stz-agente-rosa',
+    'stz-correspondencia', 'stz-xeque-mate', 'stz-boticaria', 'stz-blueprint',
+];
 
 /** Tags que aparecem como bolinha de cor em vez de texto. */
 export const TAG_COLORS = {
@@ -25,6 +28,12 @@ export const TAG_COLORS = {
 export const UI_TAGS = {
     'stz-forja': ['dark', 'orange'],
     'stz-blueprint': ['dark', 'blue'],
+    'stz-rainha-de-cristal': ['dark', 'blue', 'purple'],
+    'stz-trapaca': ['dark', 'green', 'gold'],
+    'stz-agente-rosa': ['light', 'pink'],
+    'stz-correspondencia': ['dark', 'blue', 'gold'],
+    'stz-xeque-mate': ['dark', 'purple', 'pink'],
+    'stz-boticaria': ['dark', 'red', 'green'],
     'stz-red-velvet': ['dark', 'red'],
     'stz-sakura-2': ['light', 'pink'],
     'stz-lavender': ['light', 'purple'],
