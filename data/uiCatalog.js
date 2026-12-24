@@ -23,8 +23,8 @@ export const TAG_COLORS = {
 
 /** Chaves de `tags` em content/uiCatalog.js. */
 export const UI_TAGS = {
-    'stz-forja': ['dark', 'icons', 'orange'],
-    'stz-blueprint': ['dark', 'icons', 'blue'],
+    'stz-forja': ['dark', 'orange'],
+    'stz-blueprint': ['dark', 'blue'],
     'stz-red-velvet': ['dark', 'red'],
     'stz-sakura-2': ['light', 'pink'],
     'stz-lavender': ['light', 'purple'],

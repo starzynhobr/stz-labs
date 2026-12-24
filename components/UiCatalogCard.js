@@ -20,6 +20,12 @@ export function UiTags({ ui, copy }) {
             <Tag variant="accent">{ui.game}</Tag>
             <Tag>{copy.types[ui.type]}</Tag>
             {ui.tags.filter((tag) => !TAG_COLORS[tag]).map((tag) => <Tag key={tag}>{copy.tags[tag]}</Tag>)}
+            {ui.extras > 0 && (
+                <span className="group/tip relative inline-flex">
+                    <Tag>{copy.extraTag}</Tag>
+                    <span role="tooltip" className="pointer-events-none absolute bottom-full left-0 z-20 mb-2 hidden w-56 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-2 text-xs leading-relaxed text-[var(--text-primary)] shadow-[var(--shadow-card)] group-hover/tip:block">{copy.extraTip}</span>
+                </span>
+            )}
             {ui.tags.filter((tag) => TAG_COLORS[tag]).map((tag) => (
                 <span key={tag} role="img" aria-label={copy.tags[tag]} title={copy.tags[tag]} className="ml-1 h-4 w-4 rounded-full border border-[var(--border-strong)]" style={{ backgroundColor: TAG_COLORS[tag] }} />
             ))}

@@ -27,6 +27,18 @@ export async function generateMetadata({ params }) {
     return buildEntryMetadata(locale, `${CATALOG_PATH}/${slug}`, { title: `${ui.name} — ${ui.game} | STZ Labs`, description, image: ui.cover });
 }
 
+function Guide({ title, text, steps }) {
+    return (
+        <section className="flex max-w-[68ch] flex-col gap-3 border-t border-[var(--border-subtle)] pt-6">
+            <h2 className="text-xl font-bold tracking-tight text-[var(--text-heading)]">{title}</h2>
+            {text && <p className="text-[var(--text-secondary)]">{text}</p>}
+            <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-[var(--text-secondary)] marker:font-semibold marker:text-[var(--accent)]">
+                {steps.map((step) => <li key={step}>{step}</li>)}
+            </ol>
+        </section>
+    );
+}
+
 export default async function UiPage({ params }) {
     const { locale, ui: slug } = await params;
     const ui = await loadUi(slug);
@@ -62,9 +74,12 @@ export default async function UiPage({ params }) {
                             ))}
                         </div>
                     )}
+                    {ui.zipUrl && <Guide title={copy.zipTitle} steps={copy.zipSteps} />}
+                    {ui.zipUrl && ui.extras > 0 && <Guide title={copy.extraTitle} text={copy.extraText} steps={copy.extraSteps} />}
                 </div>
                 <aside className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] p-6 shadow-[var(--shadow-card)]">
                     <Button asChild variant="primary" className="h-auto min-h-11 whitespace-normal text-center"><Link href={downloadPath(locale, 'gf-ui-editor')}>{copy.install}</Link></Button>
+                    {ui.zipUrl && <Button asChild variant="secondary" className="h-auto min-h-11 whitespace-normal text-center"><a href={ui.zipUrl} download>{copy.getZip}</a></Button>}
                     <CopyLinkButton url={`${SITE_URL}/${locale}${CATALOG_PATH}/${slug}`} label={copy.copy} copiedLabel={copy.copied} />
                     <p className="text-sm text-[var(--text-secondary)]">{copy.installHint} <strong>{ui.name}</strong>.</p>
                     <dl className="text-sm">

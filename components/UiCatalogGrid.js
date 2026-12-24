@@ -16,7 +16,7 @@ export default function UiCatalogGrid({ uis, featured, copy, locale }) {
     const wanted = plain(search.trim());
     const found = uis
         .filter((ui) => (wanted || tone || !featured.includes(ui.slug)) && (!tone || ui.tags.includes(tone)))
-        .filter((ui) => plain([ui.name, ui.author, ui.game, copy.types[ui.type], ...ui.tags.map((tag) => copy.tags[tag])].join(' ')).includes(wanted))
+        .filter((ui) => plain([ui.name, ui.author, ui.game, copy.types[ui.type], ...ui.tags.map((tag) => copy.tags[tag]), ui.extras > 0 ? copy.extraTag : ''].join(' ')).includes(wanted))
         .sort((a, b) => (order === 'name' ? a.name.localeCompare(b.name) : b.date.localeCompare(a.date)));
 
     return (
