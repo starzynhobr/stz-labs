@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import CopyLinkButton from '../../../../../../components/CopyLinkButton';
 import UiCatalogCard, { UiTags, uiDate } from '../../../../../../components/UiCatalogCard';
+import UiDownloadPicker from '../../../../../../components/UiDownloadPicker';
 import ZoomableImage from '../../../../../../components/ZoomableImage';
 import { Button } from '../../../../../../components/ui/Button';
 import { uiCatalogCopy } from '../../../../../../content/uiCatalog';
@@ -79,7 +80,9 @@ export default async function UiPage({ params }) {
                 </div>
                 <aside className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] p-6 shadow-[var(--shadow-card)]">
                     <Button asChild variant="primary" className="h-auto min-h-11 whitespace-normal text-center"><Link href={downloadPath(locale, 'gf-ui-editor')}>{copy.install}</Link></Button>
-                    {ui.zipUrl && <Button asChild variant="secondary" className="h-auto min-h-11 whitespace-normal text-center"><a href={ui.zipUrl} download>{copy.getZip}</a></Button>}
+                    {ui.layouts.length > 1
+                        ? <UiDownloadPicker layouts={ui.layouts} copy={copy} />
+                        : ui.zipUrl && <Button asChild variant="secondary" className="h-auto min-h-11 whitespace-normal text-center"><a href={ui.zipUrl} download>{copy.getZip}</a></Button>}
                     <CopyLinkButton url={`${SITE_URL}/${locale}${CATALOG_PATH}/${slug}`} label={copy.copy} copiedLabel={copy.copied} />
                     <p className="text-sm text-[var(--text-secondary)]">{copy.installHint} <strong>{ui.name}</strong>.</p>
                     <dl className="text-sm">
