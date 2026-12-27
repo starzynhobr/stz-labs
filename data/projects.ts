@@ -509,12 +509,12 @@ const allProjects = [
             meta: {
                 title: 'STZ Lyrics Overlay | STZ LABS',
                 description:
-                    'Overlay de letras sincronizadas para Windows em Python, independente do Rainmeter, com GSMTC + LRCLIB.',
+                    'Letra animada na área de trabalho do Windows, palavra por palavra, para Spotify e outros players. Seis modos, cor que segue o papel de parede e atualização automática.',
                 ogDescription:
-                    'Overlay de letras sincronizadas para Windows com suporte a GSMTC, LRCLIB, tray e presets.',
+                    'Letra animada na área de trabalho do Windows, palavra por palavra.',
             },
             hero: {
-                tags: ['Python 3.10+', 'GSMTC', 'LRCLIB'],
+                tags: ['Windows', 'Spotify', 'LRCLIB'],
                 titleKey: 'lyrics_overlay.title',
                 descriptionKey: 'lyrics_overlay.description',
                 githubUrl: 'https://github.com/starzynhobr/stzlyrics-python',
@@ -522,32 +522,32 @@ const allProjects = [
             },
             showcase: [
                 {
-                    image: '/images/projects/stz-lyrics-overlay/hero/cover.png',
-                    alt: 'STZ Lyrics Overlay cover preview',
+                    image: '/images/projects/stz-lyrics-overlay/v2/cover.webp',
+                    alt: 'STZ Lyrics Overlay: frase em destaque rosa sobre uma cidade chuvosa',
                     kickerKey: 'lyrics_overlay.showcase.cover_kicker',
                     titleKey: 'lyrics_overlay.showcase.cover_title',
                     descriptionKey: 'lyrics_overlay.showcase.cover_desc',
                     align: 'image-left',
                 },
                 {
-                    image: '/images/projects/stz-lyrics-overlay/crops/screenshot-1.png',
-                    alt: 'STZ Lyrics Overlay screenshot 1',
+                    image: '/images/projects/stz-lyrics-overlay/v2/kinetic.webp',
+                    alt: 'Letra em tiras coloridas inclinadas sobre um pôr do sol',
                     kickerKey: 'lyrics_overlay.showcase.screenshot_1_kicker',
                     titleKey: 'lyrics_overlay.showcase.screenshot_1_title',
                     descriptionKey: 'lyrics_overlay.showcase.screenshot_1_desc',
                     align: 'image-right',
                 },
                 {
-                    image: '/images/projects/stz-lyrics-overlay/crops/screenshot-2.png',
-                    alt: 'STZ Lyrics Overlay screenshot 2',
+                    image: '/images/projects/stz-lyrics-overlay/v2/color.webp',
+                    alt: 'Letra com destaque verde-água combinando com a aurora do fundo',
                     kickerKey: 'lyrics_overlay.showcase.screenshot_2_kicker',
                     titleKey: 'lyrics_overlay.showcase.screenshot_2_title',
                     descriptionKey: 'lyrics_overlay.showcase.screenshot_2_desc',
                     align: 'image-left',
                 },
                 {
-                    image: '/images/projects/stz-lyrics-overlay/crops/screenshot-3.png',
-                    alt: 'STZ Lyrics Overlay screenshot 3',
+                    image: '/images/projects/stz-lyrics-overlay/v2/settings.webp',
+                    alt: 'Janela de configurações com prévia da letra e escolha de monitor',
                     kickerKey: 'lyrics_overlay.showcase.screenshot_3_kicker',
                     titleKey: 'lyrics_overlay.showcase.screenshot_3_title',
                     descriptionKey: 'lyrics_overlay.showcase.screenshot_3_desc',
@@ -583,7 +583,7 @@ const allProjects = [
             specs: [
                 { labelKey: 'lyrics_overlay.specs.version', repoName: 'stzlyrics-python' },
                 { labelKey: 'lyrics_overlay.specs.platform', value: 'Windows 10/11' },
-                { labelKey: 'lyrics_overlay.specs.language', value: 'Python 3.10+' },
+                { labelKey: 'lyrics_overlay.specs.language', value: 'Python, TypeScript, Rust' },
                 { labelKey: 'lyrics_overlay.specs.media', value: 'GSMTC' },
                 { labelKey: 'lyrics_overlay.specs.api', value: 'LRCLIB' },
                 { labelKey: 'lyrics_overlay.specs.license', value: 'GPL-3.0 License' },

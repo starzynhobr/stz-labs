@@ -272,34 +272,34 @@ export const projectMeta = {
 
     'stz-lyrics-overlay': {
         pt: {
-            title: 'Overlay de Letras Sincronizadas para Windows — STZ Lyrics Overlay | STZ Labs',
-            description: 'Overlay de letras sincronizadas para Windows sem depender do Rainmeter. Usa GSMTC e LRCLIB, com ícone na bandeja, presets e cache local.',
-            ogDescription: 'Overlay de letras sincronizadas para Windows com GSMTC, LRCLIB, tray e presets.',
+            title: 'Letra Sincronizada na Área de Trabalho do Windows — STZ Lyrics Overlay | STZ Labs',
+            description: 'Letra animada na área de trabalho do Windows, palavra por palavra, para Spotify e outros players. Seis modos, cor que segue o papel de parede e atualização automática.',
+            ogDescription: 'Letra animada na área de trabalho do Windows, palavra por palavra.',
         },
         en: {
-            title: 'Synced Lyrics Overlay for Windows — STZ Lyrics Overlay | STZ Labs',
-            description: 'A synced lyrics overlay for Windows with no Rainmeter needed. Uses GSMTC and LRCLIB, with a tray icon, presets and local caching.',
-            ogDescription: 'A synced lyrics overlay for Windows with GSMTC, LRCLIB, tray and presets.',
+            title: 'Synced Lyrics on Your Windows Desktop — STZ Lyrics Overlay | STZ Labs',
+            description: 'Animated lyrics on your Windows desktop, word by word, for Spotify and other players. Six modes, colour that follows your wallpaper and automatic updates.',
+            ogDescription: 'Animated lyrics on your Windows desktop, word by word.',
         },
         es: {
-            title: 'Overlay de Letras Sincronizadas para Windows — STZ Lyrics Overlay | STZ Labs',
-            description: 'Overlay de letras sincronizadas para Windows sin depender de Rainmeter. Usa GSMTC y LRCLIB, con icono en la bandeja, presets y caché local.',
-            ogDescription: 'Overlay de letras sincronizadas para Windows con GSMTC, LRCLIB, bandeja y presets.',
+            title: 'Letras Sincronizadas en el Escritorio de Windows — STZ Lyrics Overlay | STZ Labs',
+            description: 'Letras animadas en el escritorio de Windows, palabra por palabra, para Spotify y otros reproductores. Seis modos, color que sigue tu fondo y actualización automática.',
+            ogDescription: 'Letras animadas en el escritorio de Windows, palabra por palabra.',
         },
         fr: {
-            title: 'Overlay de Paroles Synchronisées pour Windows — STZ Lyrics Overlay | STZ Labs',
-            description: 'Overlay de paroles synchronisées pour Windows sans Rainmeter. Utilise GSMTC et LRCLIB, avec icône dans la zone de notification, presets et cache local.',
-            ogDescription: 'Overlay de paroles synchronisées pour Windows avec GSMTC, LRCLIB, tray et presets.',
+            title: 'Paroles Synchronisées sur le Bureau Windows — STZ Lyrics Overlay | STZ Labs',
+            description: 'Paroles animées sur le bureau Windows, mot à mot, pour Spotify et d\'autres lecteurs. Six modes, couleur qui suit le fond d\'écran et mises à jour automatiques.',
+            ogDescription: 'Paroles animées sur le bureau Windows, mot à mot.',
         },
         de: {
-            title: 'Songtext-Overlay für Windows — STZ Lyrics Overlay | STZ Labs',
-            description: 'Overlay für synchronisierte Songtexte unter Windows, ganz ohne Rainmeter. Nutzt GSMTC und LRCLIB, mit Tray-Symbol, Presets und lokalem Cache.',
-            ogDescription: 'Songtext-Overlay für Windows mit GSMTC, LRCLIB, Tray und Presets.',
+            title: 'Synchronisierte Songtexte auf dem Windows-Desktop — STZ Lyrics Overlay | STZ Labs',
+            description: 'Animierte Songtexte auf dem Windows-Desktop, Wort für Wort, für Spotify und andere Player. Sechs Modi, Farbe passend zum Hintergrundbild und automatische Updates.',
+            ogDescription: 'Animierte Songtexte auf dem Windows-Desktop, Wort für Wort.',
         },
         it: {
-            title: 'Overlay di Testi Sincronizzati per Windows — STZ Lyrics Overlay | STZ Labs',
-            description: 'Overlay di testi sincronizzati per Windows senza Rainmeter. Usa GSMTC e LRCLIB, con icona nella tray, preset e cache locale.',
-            ogDescription: 'Overlay di testi sincronizzati per Windows con GSMTC, LRCLIB, tray e preset.',
+            title: 'Testi Sincronizzati sul Desktop di Windows — STZ Lyrics Overlay | STZ Labs',
+            description: 'Testi animati sul desktop di Windows, parola per parola, per Spotify e altri lettori. Sei modalità, colore che segue lo sfondo e aggiornamenti automatici.',
+            ogDescription: 'Testi animati sul desktop di Windows, parola per parola.',
         },
     },
 
