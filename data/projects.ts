@@ -491,7 +491,7 @@ const allProjects = [
         repoName: 'stzlyrics-python',
         titleKey: 'lyrics_overlay.title',
         descriptionKey: 'cards.lyrics_overlay_desc',
-        downloadHref: 'https://github.com/starzynhobr/stzlyrics-python/releases/latest',
+        downloadHref: 'https://github.com/starzynhobr/stzlyrics-python/releases/latest/download/STZLyrics-Setup.exe',
         releaseAssetPattern: '\\.exe$',
         badgeLabel: '...',
         badgeVariant: 'stable',
