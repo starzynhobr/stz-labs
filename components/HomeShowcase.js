@@ -4,7 +4,10 @@ import Image from 'next/image';
 import LocaleLink from './LocaleLink';
 import GymSpotlight from './gym/GymSpotlight';
 import { useLanguage } from '../context/LanguageContext';
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect, useLayoutEffect } from 'react';
+import { motion, MotionConfig, animate, useReducedMotion } from 'motion/react';
+import { ArrowLeft, ArrowRight, Pause, Play, X, Check, Copy } from 'lucide-react';
+import { Dialog, DialogTrigger, DialogContent, DialogClose, DialogDescription, DialogTitle } from './ui/dialog';
 
 const wallpapers = [
     ['psylocke', 'Midnight Overdrive', 'Psylocke', '3864329723'],
@@ -24,11 +27,12 @@ const primary =
 const eyebrow = 'font-mono text-[11px] font-medium uppercase tracking-[.15em] text-violet-200';
 const tile = 'overflow-hidden rounded-3xl border border-white/10 bg-[#14131c]';
 const icon =
-    'flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/45 text-xl backdrop-blur hover:bg-white/20';
+    'flex size-11 cursor-pointer items-center justify-center rounded-full transition motion-safe:hover:scale-105 motion-safe:active:scale-95 border border-white/20 bg-black/45 text-xl backdrop-blur hover:bg-white/20';
 const interest = 'mailto:contato@stzlabs.com?subject=Feedback%20RareReward';
 
-function Spotlight({ index, select }) {
+function Spotlight() {
     const { t } = useLanguage();
+    const [index, select] = useState(0);
     const video = useRef(null);
     const pausedByUser = useRef(false);
     const [playing, setPlaying] = useState(false);
@@ -45,7 +49,10 @@ function Spotlight({ index, select }) {
     }, [index]);
     return (
         <article className={tile + ' relative isolate flex text-white min-h-64 flex-col justify-between p-5'}>
-            <video
+            <motion.video
+                initial={{ opacity: 0.45 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.35 }}
                 key={id}
                 ref={video}
                 className="absolute inset-0 -z-20 size-full object-cover"
@@ -75,7 +82,7 @@ function Spotlight({ index, select }) {
                         else video.current.play().catch(() => {});
                     }}
                 >
-                    {playing ? 'Ⅱ' : '▶'}
+                    {playing ? <Pause size={17} fill="currentColor" /> : <Play size={17} fill="currentColor" />}
                 </button>
             </div>
             <div aria-live="polite">
@@ -96,14 +103,14 @@ function Spotlight({ index, select }) {
                             aria-label={t('showcase.previous')}
                             onClick={() => select((index + wallpapers.length - 1) % wallpapers.length)}
                         >
-                            ←
+                            <ArrowLeft size={18} />
                         </button>
                         <button
                             className={icon}
                             aria-label={t('showcase.next')}
                             onClick={() => select((index + 1) % wallpapers.length)}
                         >
-                            →
+                            <ArrowRight size={18} />
                         </button>
                     </div>
                 </div>
@@ -112,73 +119,118 @@ function Spotlight({ index, select }) {
     );
 }
 
+// O diálogo fica centralizado na janela. Só a camada interna se move a partir do card.
+function MediaPanel({ origin, title, subtitle, src, poster, loop, href, action }) {
+    const { t } = useLanguage();
+    const panel = useRef(null);
+    const reduced = useReducedMotion();
+    useLayoutEffect(() => {
+        if (reduced || !origin.current) return;
+        const from = origin.current.getBoundingClientRect();
+        const to = panel.current.getBoundingClientRect();
+        const animation = animate(
+            panel.current,
+            {
+                x: [from.left + from.width / 2 - to.left - to.width / 2, 0],
+                y: [from.top + from.height / 2 - to.top - to.height / 2, 0],
+                scale: [Math.min(from.width / to.width, from.height / to.height), 1],
+                opacity: [0.45, 1],
+            },
+            { duration: 0.34, ease: [0.22, 1, 0.36, 1] },
+        );
+        return () => animation.stop();
+    }, [origin, reduced]);
+    return (
+        <div
+            ref={panel}
+            className="max-h-[92dvh] overflow-y-auto overscroll-contain rounded-2xl border border-white/15 bg-zinc-950 text-white shadow-2xl"
+        >
+            <div className="flex items-center justify-between gap-3 p-4 sm:px-6">
+                <div>
+                    <DialogTitle className="text-xl font-bold sm:text-2xl">{title}</DialogTitle>
+                    <DialogDescription className="mt-1 text-zinc-300">{subtitle}</DialogDescription>
+                </div>
+                <DialogClose aria-label={t('showcase.close')} className={icon + ' shrink-0'}>
+                    <X size={19} />
+                </DialogClose>
+            </div>
+            <video
+                className="aspect-[64/27] max-h-[60dvh] w-full bg-black object-contain"
+                src={src}
+                poster={poster}
+                controls
+                autoPlay
+                muted
+                playsInline
+                loop={loop}
+                aria-label={title}
+            />
+            <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:px-6">
+                <span className={eyebrow}>{loop ? 'Wallpaper Engine' : 'Roblox Studio'}</span>
+                <a className={primary} href={href} target={loop ? '_blank' : undefined} rel="noopener noreferrer">
+                    {action} ↗
+                </a>
+            </div>
+        </div>
+    );
+}
+
+function MediaDialog({ children, ...props }) {
+    const origin = useRef(null);
+    return (
+        <Dialog>
+            <DialogTrigger asChild ref={origin}>
+                {children}
+            </DialogTrigger>
+            <DialogContent className="max-w-6xl">
+                <MediaPanel origin={origin} {...props} />
+            </DialogContent>
+        </Dialog>
+    );
+}
+
 function Experimental() {
     const { t } = useLanguage();
-    const dialog = useRef(null);
-    const demo = useRef(null);
-    function open() {
-        dialog.current.showModal();
-        demo.current.currentTime = 0;
-        demo.current.play().catch(() => {});
-    }
     return (
         <article
             id="experimental"
             className={tile + ' scroll-mt-28 text-white flex flex-col bg-linear-to-br from-[#211731] to-[#101017]'}
         >
-            <button
-                className="group relative flex min-h-60 flex-1 cursor-pointer flex-col justify-between overflow-hidden p-5 text-left"
-                onClick={open}
-                aria-label={t('showcase.play') + ' RareReward'}
+            <MediaDialog
+                title="RareReward"
+                subtitle={t('showcase.description')}
+                src="/videos/home/reward.mp4"
+                poster="/videos/home/prize.webp"
+                loop={false}
+                href={interest}
+                action={t('showcase.feedback')}
             >
-                <Image
-                    src="/videos/home/prize.webp"
-                    fill
-                    sizes="(min-width:1024px) 410px, 100vw"
-                    alt=""
-                    className="object-cover object-center transition duration-500 motion-safe:group-hover:scale-105"
-                />
-                <span className="absolute inset-0 bg-linear-to-t from-[#100a20] via-[#100a20]/30 to-transparent" />
-                <span className="relative self-start rounded-full border border-white/15 bg-black/60 px-3 py-2 font-mono text-[11px] tracking-widest">
-                    ✳ {t('showcase.lab')}
-                </span>
-                <span className="relative flex w-full items-end justify-between gap-2">
-                    <span>
-                        <span className={eyebrow}>Roblox Studio</span>
-                        <strong className="block text-2xl tracking-tight">RareReward</strong>
+                <motion.button
+                    whileTap={{ scale: 0.98 }}
+                    className="group relative flex min-h-60 flex-1 cursor-pointer flex-col justify-between overflow-hidden p-5 text-left"
+
+                    aria-label={t('showcase.play') + ' RareReward'}
+                >
+                    <Image
+                        src="/videos/home/prize.webp"
+                        fill
+                        sizes="(min-width:1024px) 410px, 100vw"
+                        alt=""
+                        className="object-cover object-center transition duration-500 motion-safe:group-hover:scale-105"
+                    />
+                    <span className="absolute inset-0 bg-linear-to-t from-[#100a20] via-[#100a20]/30 to-transparent" />
+                    <span className="relative self-start rounded-full border border-white/15 bg-black/60 px-3 py-2 font-mono text-[11px] tracking-widest">
+                        ✳ {t('showcase.lab')}
                     </span>
-                    <span className="rounded-full bg-white/15 px-3 py-2 font-mono text-xs">▶ 0:13</span>
-                </span>
-            </button>
-            <dialog
-                ref={dialog}
-                aria-label="RareReward"
-                onClose={() => demo.current.pause()}
-                className="m-auto w-[94vw] max-w-5xl rounded-2xl bg-zinc-950 text-white backdrop:bg-black/85"
-            >
-                <div className="flex items-center justify-between p-4">
-                    <strong>RareReward · Roblox Studio</strong>
-                    <button className={icon} onClick={() => dialog.current.close()} aria-label={t('showcase.close')}>
-                        ×
-                    </button>
-                </div>
-                <video
-                    ref={demo}
-                    src="/videos/home/reward.mp4"
-                    poster="/videos/home/prize.webp"
-                    controls
-                    muted
-                    playsInline
-                    preload="none"
-                    className="max-h-[60dvh] w-full"
-                />
-                <div className="flex flex-wrap items-center justify-between gap-3 p-5">
-                    <p className="text-sm text-zinc-300">{t('showcase.description')}</p>
-                    <a href={interest} className={primary}>
-                        {t('showcase.feedback')} ↗
-                    </a>
-                </div>
-            </dialog>
+                    <span className="relative flex w-full items-end justify-between gap-2">
+                        <span>
+                            <span className={eyebrow}>Roblox Studio</span>
+                            <strong className="block text-2xl tracking-tight">RareReward</strong>
+                        </span>
+                        <span className="rounded-full bg-white/15 px-3 py-2 font-mono text-xs">▶ 0:13</span>
+                    </span>
+                </motion.button>
+            </MediaDialog>
         </article>
     );
 }
@@ -192,8 +244,24 @@ function Heading({ title, children }) {
     );
 }
 
-function Gallery({ preview }) {
+function Reveal({ children, order }) {
+    const reduced = useReducedMotion();
+    return (
+        <motion.article
+            className="grid"
+            initial={false}
+            whileInView={reduced ? undefined : { y: [14, 0], opacity: [0.55, 1] }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.4, delay: order * 0.055, ease: 'easeOut' }}
+        >
+            {children}
+        </motion.article>
+    );
+}
+
+function Gallery() {
     const { t } = useLanguage();
+
     const [copied, setCopied] = useState('');
     async function share(item) {
         try {
@@ -210,23 +278,33 @@ function Gallery({ preview }) {
             </Heading>
             <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
                 {wallpapers.map((item, i) => (
-                    <article key={item[0]}>
-                        <button
-                            onClick={() => preview(i)}
-                            aria-label={t('showcase.preview') + ' · ' + item[1]}
-                            className="group relative block aspect-video w-full cursor-pointer overflow-hidden rounded-2xl border border-white/10"
+                    <Reveal key={item[0]} order={i % 3}>
+                        <MediaDialog
+                            title={item[1]}
+                            subtitle={item[2]}
+                            poster={'/videos/home/' + item[0] + '.webp'}
+                            src={'/videos/home/' + item[0] + '.mp4'}
+                            loop
+                            href={workshop(item)}
+                            action={t('showcase.steam')}
                         >
-                            <Image
-                                src={'/videos/home/' + item[0] + '.webp'}
-                                alt={item[2]}
-                                fill
-                                sizes="(min-width:1024px) 400px, (min-width:640px) 50vw, 100vw"
-                                className="object-cover transition duration-500 motion-safe:group-hover:scale-105"
-                            />
-                            <span className="absolute bottom-3 left-3 text-white grid size-9 place-items-center rounded-full border border-white/20 bg-black/55 text-xs backdrop-blur">
-                                ▶
-                            </span>
-                        </button>
+                            <motion.button
+                                whileTap={{ scale: 0.98 }}
+                                aria-label={t('showcase.preview') + ' · ' + item[1]}
+                                className="group relative block aspect-video w-full cursor-pointer overflow-hidden rounded-2xl border border-white/10"
+                            >
+                                <Image
+                                    src={'/videos/home/' + item[0] + '.webp'}
+                                    alt={item[2]}
+                                    fill
+                                    sizes="(min-width:1024px) 400px, (min-width:640px) 50vw, 100vw"
+                                    className="object-cover transition duration-500 motion-safe:group-hover:scale-105"
+                                />
+                                <span className="absolute bottom-3 left-3 text-white grid size-9 place-items-center rounded-full border border-white/20 bg-black/55 text-xs backdrop-blur">
+                                    <Play size={15} fill="currentColor" />
+                                </span>
+                            </motion.button>
+                        </MediaDialog>
                         <div className="mt-3 flex items-center justify-between gap-2">
                             <div>
                                 <a
@@ -242,10 +320,20 @@ function Gallery({ preview }) {
                                 className="flex min-h-11 cursor-pointer items-center gap-2 px-1 text-xs text-[var(--text-secondary)] hover:text-[var(--accent)]"
                                 aria-live="polite"
                             >
-                                {copied === item[0] ? '✓ ' + t('showcase.copied') : t('showcase.copy')}
+                                {copied === item[0] ? (
+                                    <>
+                                        <Check size={15} />
+                                        {t('showcase.copied')}
+                                    </>
+                                ) : (
+                                    <>
+                                        <Copy size={14} />
+                                        {t('showcase.copy')}
+                                    </>
+                                )}
                             </button>
                         </div>
-                    </article>
+                    </Reveal>
                 ))}
             </div>
         </section>
@@ -262,28 +350,29 @@ function Projects() {
                 </LocaleLink>
             </Heading>
             <div className="grid gap-5 md:grid-cols-2">
-                {projects.map(([src, name, copy, path]) => (
-                    <LocaleLink
-                        key={name}
-                        href={'/projects/' + path}
-                        className="group overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-primary)] transition hover:border-violet-400/60"
-                    >
-                        <div className="relative aspect-video overflow-hidden">
-                            <Image
-                                src={'/images/projects/' + src}
-                                alt=""
-                                fill
-                                sizes="(min-width:768px) 600px, 100vw"
-                                className="object-contain transition motion-safe:group-hover:scale-105"
-                            />
-                        </div>
-                        <div className="p-5">
-                            <h3 className="text-xl font-bold tracking-tight">{name} ↗</h3>
-                            <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                                {t('showcase.' + copy)}
-                            </p>
-                        </div>
-                    </LocaleLink>
+                {projects.map(([src, name, copy, path], i) => (
+                    <Reveal key={name} order={i}>
+                        <LocaleLink
+                            href={'/projects/' + path}
+                            className="group overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-primary)] transition hover:border-violet-400/60"
+                        >
+                            <div className="relative aspect-video overflow-hidden">
+                                <Image
+                                    src={'/images/projects/' + src}
+                                    alt=""
+                                    fill
+                                    sizes="(min-width:768px) 600px, 100vw"
+                                    className="object-contain transition motion-safe:group-hover:scale-105"
+                                />
+                            </div>
+                            <div className="p-5">
+                                <h3 className="text-xl font-bold tracking-tight">{name} ↗</h3>
+                                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                                    {t('showcase.' + copy)}
+                                </p>
+                            </div>
+                        </LocaleLink>
+                    </Reveal>
                 ))}
             </div>
         </section>
@@ -291,25 +380,17 @@ function Projects() {
 }
 
 export default function HomeShowcase() {
-    const [index, select] = useState(0);
-    const top = useRef(null);
     return (
-        <>
+        <MotionConfig reducedMotion="user">
             <div className="grid gap-5 lg:grid-cols-[1.95fr_1fr]">
                 <GymSpotlight />
-                <div ref={top} className="grid scroll-mt-28 gap-5 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-2">
-                    <Spotlight index={index} select={select} />
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-2">
+                    <Spotlight />
                     <Experimental />
                 </div>
             </div>
-            <Gallery
-                preview={(i) => {
-                    select(i);
-                    top.current.scrollIntoView();
-                    top.current.querySelector('button').focus({ preventScroll: true });
-                }}
-            />
+            <Gallery />
             <Projects />
-        </>
+        </MotionConfig>
     );
 }
