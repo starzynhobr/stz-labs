@@ -6,7 +6,7 @@ import GymSpotlight from './gym/GymSpotlight';
 import { useLanguage } from '../context/LanguageContext';
 import { useRef, useState, useEffect, useLayoutEffect } from 'react';
 import { motion, MotionConfig, animate, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Pause, Play, X, Check, Copy } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Pause, Play, X, Check, Copy, Maximize2 } from 'lucide-react';
 import { Dialog, DialogTrigger, DialogContent, DialogClose, DialogDescription, DialogTitle } from './ui/dialog';
 
 const wallpapers = [
@@ -16,10 +16,6 @@ const wallpapers = [
     ['emma-palacio', 'Diamond Palace', 'Emma Frost', '3862939028'],
     ['lelouch', 'The Last Move', 'Lelouch', '3863976013'],
     ['emma-frostbite', 'Frostbite Femme', 'Emma Frost', '3863957386'],
-];
-const projects = [
-    ['gf-ui-editor/2026-12/studio.png', 'Grand Fantasia UI', 'theme', 'gf-ui-editor/catalog'],
-    ['stz-downloader/v2/queue.png', 'STZ Downloader', 'downloads', 'stz-downloader'],
 ];
 const workshop = (item) => 'https://steamcommunity.com/sharedfiles/filedetails/?id=' + item[3];
 const primary =
@@ -120,7 +116,7 @@ function Spotlight() {
 }
 
 // O diálogo fica centralizado na janela. Só a camada interna se move a partir do card.
-function MediaPanel({ origin, title, subtitle, src, poster, loop, href, action }) {
+function MediaPanel({ origin, title, subtitle, src, poster, loop, href, action, label, project }) {
     const { t } = useLanguage();
     const panel = useRef(null);
     const reduced = useReducedMotion();
@@ -155,7 +151,11 @@ function MediaPanel({ origin, title, subtitle, src, poster, loop, href, action }
                 </DialogClose>
             </div>
             <video
-                className="aspect-[64/27] max-h-[60dvh] w-full bg-black object-contain"
+                className={
+                    project
+                        ? 'aspect-video max-h-[65dvh] w-full bg-black object-contain'
+                        : 'aspect-[64/27] max-h-[60dvh] w-full bg-black object-contain'
+                }
                 src={src}
                 poster={poster}
                 controls
@@ -166,10 +166,16 @@ function MediaPanel({ origin, title, subtitle, src, poster, loop, href, action }
                 aria-label={title}
             />
             <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:px-6">
-                <span className={eyebrow}>{loop ? 'Wallpaper Engine' : 'Roblox Studio'}</span>
-                <a className={primary} href={href} target={loop ? '_blank' : undefined} rel="noopener noreferrer">
-                    {action} ↗
-                </a>
+                <span className={eyebrow}>{label}</span>
+                {project ? (
+                    <LocaleLink className={primary} href={href}>
+                        {action} →
+                    </LocaleLink>
+                ) : (
+                    <a className={primary} href={href} target={loop ? '_blank' : undefined} rel="noopener noreferrer">
+                        {action} ↗
+                    </a>
+                )}
             </div>
         </div>
     );
@@ -197,6 +203,7 @@ function Experimental() {
             className={tile + ' scroll-mt-28 text-white flex flex-col bg-linear-to-br from-[#211731] to-[#101017]'}
         >
             <MediaDialog
+                label="Roblox Studio"
                 title="RareReward"
                 subtitle={t('showcase.description')}
                 src="/videos/home/reward.mp4"
@@ -280,6 +287,7 @@ function Gallery() {
                 {wallpapers.map((item, i) => (
                     <Reveal key={item[0]} order={i % 3}>
                         <MediaDialog
+                            label="Wallpaper Engine"
                             title={item[1]}
                             subtitle={item[2]}
                             poster={'/videos/home/' + item[0] + '.webp'}
@@ -340,6 +348,78 @@ function Gallery() {
     );
 }
 
+const projectCard =
+    'group block overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-primary)] transition hover:border-violet-400/60';
+
+function ProjectCaption({ title, description }) {
+    return (
+        <div className="p-5">
+            <h3 className="text-xl font-bold tracking-tight">{title} ↗</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{description}</p>
+        </div>
+    );
+}
+
+function DownloaderPreview() {
+    const { t } = useLanguage();
+    const video = useRef(null);
+    const reduced = useReducedMotion();
+    const path = '/projects/stz-downloader';
+    const src = '/videos/home/downloader.mp4';
+    const poster = '/videos/home/downloader.webp';
+    const title = 'STZ Downloader';
+
+    function preview() {
+        if (!reduced) video.current.play().catch(() => {});
+    }
+    function pause() {
+        video.current.pause();
+    }
+    return (
+        <div className={projectCard}>
+            <MediaDialog
+                title={title}
+                subtitle={t('showcase.downloads')}
+                label={t('showcase.accelerated')}
+                src={src}
+                poster={poster}
+                loop
+                project
+                href={path}
+                action={t('cards.btn_details')}
+            >
+                <motion.button
+                    className="relative block aspect-video w-full cursor-zoom-in overflow-hidden bg-black text-white"
+                    aria-label={t('showcase.preview') + ' · ' + title}
+                    onHoverStart={preview}
+                    onHoverEnd={pause}
+                    onFocus={preview}
+                    onBlur={pause}
+                    whileTap={{ scale: 0.99 }}
+                >
+                    <video
+                        ref={video}
+                        src={src}
+                        poster={poster}
+                        className="size-full object-contain"
+                        preload="none"
+                        muted
+                        playsInline
+                        loop
+                        aria-hidden="true"
+                    />
+                    <span className="absolute bottom-4 right-4 flex items-center gap-2 rounded-full border border-white/20 bg-black/75 px-3 py-2 font-mono text-xs backdrop-blur">
+                        <Maximize2 size={14} /> 0:16
+                    </span>
+                </motion.button>
+            </MediaDialog>
+            <LocaleLink href={path} className="block hover:text-[var(--accent)]">
+                <ProjectCaption title={title} description={t('showcase.downloads')} />
+            </LocaleLink>
+        </div>
+    );
+}
+
 function Projects() {
     const { t } = useLanguage();
     return (
@@ -350,30 +430,23 @@ function Projects() {
                 </LocaleLink>
             </Heading>
             <div className="grid gap-5 md:grid-cols-2">
-                {projects.map(([src, name, copy, path], i) => (
-                    <Reveal key={name} order={i}>
-                        <LocaleLink
-                            href={'/projects/' + path}
-                            className="group overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-primary)] transition hover:border-violet-400/60"
-                        >
-                            <div className="relative aspect-video overflow-hidden">
-                                <Image
-                                    src={'/images/projects/' + src}
-                                    alt=""
-                                    fill
-                                    sizes="(min-width:768px) 600px, 100vw"
-                                    className="object-contain transition motion-safe:group-hover:scale-105"
-                                />
-                            </div>
-                            <div className="p-5">
-                                <h3 className="text-xl font-bold tracking-tight">{name} ↗</h3>
-                                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                                    {t('showcase.' + copy)}
-                                </p>
-                            </div>
-                        </LocaleLink>
-                    </Reveal>
-                ))}
+                <Reveal order={0}>
+                    <LocaleLink href="/projects/gf-ui-editor/catalog" className={projectCard}>
+                        <div className="relative aspect-video overflow-hidden">
+                            <Image
+                                src="/images/projects/gf-ui-editor/2026-12/studio.png"
+                                alt=""
+                                fill
+                                sizes="(min-width:768px) 600px, 100vw"
+                                className="object-contain transition motion-safe:group-hover:scale-105"
+                            />
+                        </div>
+                        <ProjectCaption title="Grand Fantasia UI" description={t('showcase.theme')} />
+                    </LocaleLink>
+                </Reveal>
+                <Reveal order={1}>
+                    <DownloaderPreview />
+                </Reveal>
             </div>
         </section>
     );
