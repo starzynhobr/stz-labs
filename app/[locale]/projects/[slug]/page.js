@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ProjectGalleryDetails from '../../../../components/ProjectGalleryDetails';
 import ProjectFeatureShowcase from '../../../../components/ProjectFeatureShowcase';
+import ProjectHeroVideo from '../../../../components/ProjectHeroVideo';
 import ProjectVideos from '../../../../components/ProjectVideos';
 import ProjectInstallGuide from '../../../../components/ProjectInstallGuide';
 import RepoStats from '../../../../components/RepoStats';
@@ -23,6 +24,9 @@ import { loadUis } from '../../../../lib/uiCatalog';
 import { downloadPath, resolveDownloadUrl } from '../../../../lib/downloadPath';
 
 const getProjectBySlug = (slug) => projects.find((project) => project.slug === slug);
+
+/** Imagens e textos que mudam com o idioma: `{locale}` no caminho, ou um valor por idioma. */
+const inLocale = (value, locale) => (typeof value === 'string' ? value.replace('{locale}', locale) : value?.[locale] ?? value?.en);
 
 export const dynamicParams = false;
 
@@ -112,7 +116,7 @@ export default async function ProjectDetailPage({ params }) {
         );
     }
 
-    const { hero, gallery, showcase, features, specs, videos, installGuide } = project.detail;
+    const { hero, demoVideo, gallery, showcase, features, specs, videos, installGuide } = project.detail;
     // Passa pela página de agradecimento, que entrega o arquivo e só então pede apoio.
     const downloadUrl = project.discontinued ? null : resolveDownloadUrl(project, release);
     const downloadHref = downloadUrl ? downloadPath(locale, project.slug) : null;
@@ -244,7 +248,11 @@ export default async function ProjectDetailPage({ params }) {
                 </section>
             )}
 
-            <ProjectFeatureShowcase items={showcase || []} />
+            {demoVideo && (
+                <ProjectHeroVideo src={inLocale(demoVideo.src, locale)} poster={inLocale(demoVideo.poster, locale)} label={inLocale(demoVideo.label, locale)} />
+            )}
+
+            <ProjectFeatureShowcase items={(showcase || []).map((item) => ({ ...item, image: inLocale(item.image, locale), alt: inLocale(item.alt, locale) }))} />
 
             <ProjectVideos items={videos || []} />
 
