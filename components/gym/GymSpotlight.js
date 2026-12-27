@@ -1,65 +1,94 @@
-"use client";
-
-import { useEffect, useState } from 'react';
+'use client';
+import { useState } from 'react';
 import Image from 'next/image';
 import LocaleLink from '../LocaleLink';
 import { useLanguage } from '../../context/LanguageContext';
 import { GYM_SLUG, getGymPageCopy } from '../../data/stzGym';
 import { GYM_TEST_ANCHOR, getGymBetaCopy } from '../../data/stzGymBeta';
 import GymShot from './GymShot';
-import GymStageBadge from './GymStageBadge';
-import GymTypedHeadline from './GymTypedHeadline';
 
-/** A entrada toca ao abrir o site; voltar para a home ou trocar o idioma não repete. */
-let introPlayed = false;
-
-/** Vitrine do STZ Gym na home: tela real do app + chamada para a fase de testes. */
+const screens = ['rank', 'boss', 'skills'];
 export default function GymSpotlight() {
-    const { lang } = useLanguage();
-    const [intro] = useState(() => !introPlayed);
-    const text = getGymPageCopy(lang);
+    const { lang, t } = useLanguage();
     const beta = getGymBetaCopy(lang);
-    const href = `/projects/${GYM_SLUG}`;
-
-    useEffect(() => {
-        introPlayed = true;
-    }, []);
-
+    const text = getGymPageCopy(lang);
+    const [active, setActive] = useState(0);
+    const id = screens[active];
+    const url = '/projects/' + GYM_SLUG;
     return (
-        <section className="relative isolate w-full overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-strong)] bg-[var(--surface-primary)]">
-            <div className="pointer-events-none absolute -right-20 top-1/2 -z-10 size-[480px] -translate-y-1/2 rounded-full bg-[#00D9FF] opacity-20 blur-[120px]" aria-hidden="true" />
-            {intro && (
-                <svg className="gym-lap" aria-hidden="true">
-                    <rect className="gym-lap-tail" pathLength="100" />
-                    <rect className="gym-lap-mid" pathLength="100" />
-                    <rect className="gym-lap-head" pathLength="100" />
-                </svg>
-            )}
-
-            <div className="grid items-center gap-10 px-6 pt-10 md:grid-cols-[1fr_auto] md:gap-8 md:px-14 md:pt-12">
-                <div className="pb-2 md:pb-12">
-                    <p className="flex flex-wrap items-center gap-3 text-lg font-bold text-[var(--text-heading)]">
-                        <Image src={`/images/projects/${GYM_SLUG}/icon.png`} alt="" width={40} height={40} className="rounded-xl" />
-                        {text.title}
-                        <GymStageBadge label={text.badge} />
-                    </p>
-                    <h2 className="mt-6 text-balance text-4xl font-bold tracking-tighter text-[var(--text-heading)] md:text-6xl"><GymTypedHeadline lines={beta.headline} animate={intro} /></h2>
-                    <p className="mt-5 max-w-lg text-base leading-relaxed text-[var(--text-secondary)]">{beta.lead}</p>
-                    <div className="mt-8 flex flex-wrap items-center gap-3">
-                        <LocaleLink href={`${href}#${GYM_TEST_ANCHOR}`} className={`inline-flex min-h-11 items-center rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--text-on-accent)] transition-opacity hover:opacity-90 ${intro ? 'gym-cta-call' : ''}`}>
-                            {beta.join}
-                        </LocaleLink>
-                        <LocaleLink href={href} className="group inline-flex min-h-11 items-center gap-2 px-3 text-sm font-semibold text-[var(--text-heading)] transition-colors hover:text-[var(--accent)]">
-                            {beta.about}
-                            <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
-                        </LocaleLink>
-                    </div>
+        <article
+            id="gym"
+            className={
+                'overflow-hidden rounded-3xl border border-white/10 text-white relative isolate grid items-center gap-6 bg-[radial-gradient(ellipse_at_85%_48%,#134361,#101728_47%,#0d0f19_85%)] px-5 pt-7 sm:grid-cols-[1.34fr_1fr] sm:px-9 sm:py-9 xl:px-12'
+            }
+        >
+            <div className="absolute inset-0 -z-10 bg-[radial-gradient(#a5f3fc22_1px,transparent_1px)] bg-size-[20px_20px] mask-l-from-10%" />
+            <div>
+                <div className="flex flex-wrap items-center gap-3">
+                    <Image
+                        src={'/images/projects/' + GYM_SLUG + '/icon.png'}
+                        alt=""
+                        width={38}
+                        height={38}
+                        className="rounded-xl"
+                    />
+                    <strong className="text-xl tracking-tight">STZ Gym</strong>
+                    <span className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1 font-mono text-[11px] text-cyan-200">
+                        {text.badge}
+                    </span>
                 </div>
-
-                <LocaleLink href={href} tabIndex={-1} aria-hidden="true" className="h-[340px] w-[270px] self-end justify-self-center transition-transform duration-500 hover:-translate-y-2 md:h-[430px] md:w-[290px]">
-                    <GymShot locale={lang} name="rank" alt="" sizes="290px" priority />
-                </LocaleLink>
+                <h1 className="mt-8 text-[clamp(36px,4.7vw,70px)] leading-[1.02] font-bold tracking-[-.06em]">
+                    {beta.headline[0]}
+                    <br />
+                    <span className="text-cyan-300">{beta.headline[1]}</span>
+                </h1>
+                <p
+                    aria-live="polite"
+                    className="mt-5 max-w-[35ch] text-base leading-relaxed text-slate-300 sm:min-h-[104px]"
+                >
+                    {id === 'rank' ? beta.lead : beta.showcase[id].text}
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <LocaleLink
+                        href={url + '#' + GYM_TEST_ANCHOR}
+                        className="rounded-full bg-cyan-300 px-5 py-3.5 text-sm font-bold text-slate-950 hover:bg-cyan-200"
+                    >
+                        {beta.join} ↗
+                    </LocaleLink>
+                    <LocaleLink href={url} className="py-3 text-sm font-bold hover:underline">
+                        {beta.about} →
+                    </LocaleLink>
+                </div>
+                <div
+                    className="mt-6 flex flex-wrap gap-x-4 border-t border-white/10 pt-2"
+                    role="group"
+                    aria-label={beta.showcaseTitle}
+                >
+                    {screens.map((key, i) => (
+                        <button
+                            key={key}
+                            aria-pressed={active === i}
+                            onClick={() => setActive(i)}
+                            className="cursor-pointer border-b-2 border-transparent py-3 text-sm font-medium text-slate-400 hover:text-white aria-pressed:border-cyan-300 aria-pressed:text-cyan-200"
+                        >
+                            {t('showcase.' + key)}
+                        </button>
+                    ))}
+                </div>
             </div>
-        </section>
+            <div className="relative mx-auto w-full max-w-[260px] sm:rotate-3">
+                <div className="absolute -inset-8 -z-10 rounded-full border border-cyan-200/10 shadow-[0_0_85px_#22d3ee24]" />
+                <div className="rounded-[34px] border border-slate-400/60 bg-[#050913] p-1.5 shadow-2xl shadow-black/60">
+                    <GymShot
+                        locale={lang}
+                        name={id}
+                        alt={id === 'rank' ? beta.shotRank : beta.showcase[id].title}
+                        sizes="260px"
+                        priority={id === 'rank'}
+                        className="rounded-[28px] border-0"
+                    />
+                </div>
+            </div>
+        </article>
     );
 }

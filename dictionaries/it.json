@@ -1,4 +1,28 @@
 {
+  "showcase": {
+    "walls": "Sfondi",
+    "lab": "Sperimentale",
+    "gf": "UI di GF",
+    "rank": "Rango",
+    "boss": "Boss",
+    "skills": "Abilità",
+    "pause": "Pausa",
+    "play": "Riproduci",
+    "previous": "Precedente",
+    "next": "Successivo",
+    "steam": "Apri su Steam",
+    "gallery": "Sfondi animati",
+    "preview": "Anteprima",
+    "copy": "Copia link",
+    "copied": "Copiato",
+    "close": "Chiudi",
+    "description": "Schermata delle ricompense per Roblox con oggetti 3D e quattro livelli di rarità.",
+    "feedback": "Invia suggerimento",
+    "apps": "App e interfacce",
+    "all": "Tutti i progetti",
+    "theme": "Scegli un tema per Grand Fantasia.",
+    "downloads": "Organizza i download e regola la velocità."
+  },
   "nav": {
     "home": "Home",
     "products": "Progetti",

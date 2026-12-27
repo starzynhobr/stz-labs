@@ -2,7 +2,7 @@ import ProjectGrid from '../../components/ProjectGrid';
 import GameProjects from '../../components/GameProjects';
 import FreeTools from '../../components/FreeTools';
 import Hero from '../../components/Hero';
-import GymSpotlight from '../../components/gym/GymSpotlight';
+import HomeShowcase from '../../components/HomeShowcase';
 import Philosophy from '../../components/Philosophy';
 import StatusTimeline from '../../components/StatusTimeline';
 import { projects } from '../../data/projects';
@@ -55,11 +55,11 @@ export default async function Home({ params }) {
         <main className="min-h-screen bg-transparent pt-24 pb-24 relative selection:bg-purple-500/30 text-white overflow-hidden">
             <JsonLd data={buildSiteLd()} />
 
-            <div className="container relative z-10 max-w-[1200px] mx-auto px-6">
-                <section className="mt-12 relative z-10 flex flex-col gap-16">
-                    <GymSpotlight />
+            <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8">
+                <section className="mt-3 relative z-10 flex flex-col gap-16">
+                    <HomeShowcase />
 
-                    <div className="flex flex-col gap-8">
+                    <div id="projects" className="scroll-mt-28 flex flex-col gap-8">
                     <Hero />
 
                     <ProjectGrid projectList={sortedProjects.filter((project) => !project.gameId)} locale={locale} releases={releases} stats={stats} />

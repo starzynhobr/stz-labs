@@ -1,4 +1,28 @@
 {
+  "showcase": {
+    "walls": "Hintergründe",
+    "lab": "Experimente",
+    "gf": "GF-UIs",
+    "rank": "Rang",
+    "boss": "Bosse",
+    "skills": "Skills",
+    "pause": "Pause",
+    "play": "Abspielen",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "steam": "Auf Steam öffnen",
+    "gallery": "Animierte Hintergründe",
+    "preview": "Vorschau",
+    "copy": "Link kopieren",
+    "copied": "Kopiert",
+    "close": "Schließen",
+    "description": "Belohnungsanzeige für Roblox mit 3D-Objekten und vier Seltenheitsstufen.",
+    "feedback": "Feedback senden",
+    "apps": "Apps und Oberflächen",
+    "all": "Alle Projekte",
+    "theme": "Wähle ein Design für Grand Fantasia.",
+    "downloads": "Verwalte Downloads und steuere die Geschwindigkeit."
+  },
   "nav": {
     "home": "Start",
     "products": "Projekte",

@@ -34,6 +34,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  turbopack: { root: process.cwd() },
   // Não anunciar a stack para quem varre a internet atrás de versões conhecidas.
   poweredByHeader: false,
 

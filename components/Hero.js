@@ -77,7 +77,7 @@ export default function Hero() {
                     </span>
                 </div>
 
-                <TranslatedText as="h1" className="text-3xl md:text-4xl font-bold tracking-tighter text-[var(--text-primary)] mb-2 leading-tight" i18nKey="sections.projects_title" />
+                <TranslatedText as="h2" className="text-3xl md:text-4xl font-bold tracking-tighter text-[var(--text-primary)] mb-2 leading-tight" i18nKey="sections.projects_title" />
 
                 <TranslatedText as="p" className="text-base text-[var(--text-secondary)] leading-relaxed" i18nKey="sections.projects_subtitle" />
             </div>
