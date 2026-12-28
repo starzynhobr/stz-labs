@@ -11,7 +11,7 @@ import { stripLocale } from '../lib/i18n';
 
 const MOUSE_HUB_KEY = 'mouse-hub';
 
-const navLinks = [
+const baseLinks = [
     { href: '/', dataI18n: 'nav.products', back: true },
     { href: MOUSE_HUB_KEY, dataI18n: 'nav.mouse_tester' },
     { href: '/support', dataI18n: 'nav.support' },
@@ -33,6 +33,13 @@ export default function Navbar() {
     // A home agora é /{idioma}, então comparar com '/' nunca casaria e o link
     // de volta ficava visível na própria página inicial.
     const isHome = stripLocale(pathname) === '/';
+    const navLinks = isHome ? [
+        { href: '#wallpapers', dataI18n: 'showcase.walls' },
+        { href: '#experimental', dataI18n: 'showcase.lab' },
+        { href: '#projects', dataI18n: 'nav.products' },
+        { href: '/projects/gf-ui-editor/catalog', dataI18n: 'showcase.gf' },
+        ...baseLinks.slice(1),
+    ] : baseLinks;
     const showBackArrow = !isHome;
 
     // Close language menu on click outside (desktop)
@@ -69,8 +76,8 @@ export default function Navbar() {
     };
 
     return (
-        <nav className="fixed top-4 inset-x-4 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-full md:max-w-4xl z-[1000] bg-[var(--bg)]/40 backdrop-blur-xl border border-[var(--border-strong)] shadow-[var(--shadow)] rounded-[var(--radius-card)] transition-all duration-300">
-            <div className="relative grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center px-6 md:px-12 h-[60px]">
+        <nav className="fixed top-4 inset-x-4 lg:inset-x-auto lg:left-1/2 lg:-translate-x-1/2 lg:w-full lg:max-w-[1240px] z-[1000] bg-[var(--bg)]/40 backdrop-blur-xl border border-[var(--border-strong)] shadow-[var(--shadow)] rounded-[var(--radius-card)] transition-all duration-300">
+            <div className="relative grid grid-cols-[1fr_auto] lg:grid-cols-[auto_1fr_auto] items-center px-6 lg:px-7 h-[60px]">
                 {/* Logo */}
                 <Link 
                     href={`/${lang}`} 
@@ -82,7 +89,7 @@ export default function Navbar() {
 
                 {/* Mobile Toggle */}
                 <button
-                    className="md:hidden text-[var(--text-main)] hover:text-[var(--accent)] p-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] w-10 h-10 flex items-center justify-center"
+                    className="lg:hidden text-[var(--text-main)] hover:text-[var(--accent)] p-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] w-10 h-10 flex items-center justify-center"
                     aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
                     aria-expanded={menuOpen}
                     aria-controls="mobile-menu"
@@ -99,24 +106,24 @@ export default function Navbar() {
                 <div 
                     id="mobile-menu"
                     className={cn(
-                        "absolute md:contents top-[calc(100%+12px)] left-0 right-0 p-5 md:p-0 bg-[var(--bg)] md:bg-transparent border border-[var(--border-strong)] md:border-none rounded-[var(--radius-card)] md:rounded-none shadow-2xl md:shadow-none flex-col md:flex-row items-stretch md:items-center gap-6 md:gap-6 transition-all duration-300 z-50 origin-top",
-                        menuOpen ? "flex opacity-100 translate-y-0 visible" : "flex opacity-0 -translate-y-4 invisible md:visible md:opacity-100 md:translate-y-0 pointer-events-none md:pointer-events-auto"
+                        "absolute max-lg:max-h-[calc(100dvh-110px)] max-lg:overflow-y-auto lg:contents top-[calc(100%+12px)] left-0 right-0 p-5 lg:p-0 bg-[var(--bg)] lg:bg-transparent border border-[var(--border-strong)] lg:border-none rounded-[var(--radius-card)] lg:rounded-none shadow-2xl lg:shadow-none flex-col lg:flex-row items-stretch lg:items-center gap-6 lg:gap-6 transition-all duration-300 z-50 origin-top",
+                        menuOpen ? "flex opacity-100 translate-y-0 visible" : "flex opacity-0 -translate-y-4 invisible lg:visible lg:opacity-100 lg:translate-y-0 pointer-events-none lg:pointer-events-auto"
                     )}
                 >
                     {/* Mobile Header */}
-                    <div className="md:hidden flex items-center mb-1 pb-3 border-b border-[var(--border-subtle)]">
+                    <div className="lg:hidden flex items-center mb-1 pb-3 border-b border-[var(--border-subtle)]">
                         <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-widest">STZLABS · Menu</span>
                     </div>
 
                     {/* Section: Navegação (Mobile) */}
-                    <div className="md:hidden flex flex-col gap-2">
+                    <div className="lg:hidden flex flex-col gap-2">
                         <span className="text-[10px] font-bold text-[var(--accent)] uppercase tracking-widest px-1 mb-1">Navegação</span>
                         
-                        {navLinks.filter(l => !(l.href === '/' && isHome)).map(link => {
+                        {navLinks.map(link => {
                             const isMouse = link.href === MOUSE_HUB_KEY;
                             const isSupport = link.href === '/support';
                             const title = t(link.dataI18n);
-                            const desc = isMouse ? 'Teste cliques, scroll e botões do mouse.' : 
+                            const desc = isHome || lang !== 'pt' ? null : isMouse ? 'Teste cliques, scroll e botões do mouse.' :
                                          isSupport ? 'Contribua voluntariamente com o projeto.' : 
                                          'Acesse a página inicial.';
                             
@@ -139,7 +146,7 @@ export default function Navbar() {
                                         </div>
                                         <div className="flex flex-col text-left">
                                             <span className="text-[13px] font-bold text-[var(--text-main)] group-hover:text-[var(--accent)] transition-colors">{title}</span>
-                                            <span className="text-[11px] text-[var(--text-secondary)] leading-tight mt-0.5">{desc}</span>
+                                            {desc && <span className="text-[11px] text-[var(--text-secondary)] leading-tight mt-0.5">{desc}</span>}
                                         </div>
                                     </div>
                                     <div className="text-[var(--text-secondary)] group-hover:text-[var(--accent)] group-hover:translate-x-1 transition-transform">
@@ -151,7 +158,7 @@ export default function Navbar() {
                     </div>
 
                     {/* Section: Preferências (Mobile) */}
-                    <div className="md:hidden flex flex-col gap-2 mt-2">
+                    <div className="lg:hidden flex flex-col gap-2 mt-2">
                         <span className="text-[10px] font-bold text-[var(--accent)] uppercase tracking-widest px-1 mb-1">Preferências</span>
                         
                         {/* Accordion Idioma */}
@@ -201,8 +208,8 @@ export default function Navbar() {
                     </div>
 
                     {/* Desktop Navigation Links */}
-                    <ul className="hidden md:flex md:col-start-2 md:row-start-1 items-center justify-center gap-8">
-                        {navLinks.filter(l => !(l.href === '/' && isHome)).map(link => (
+                    <ul className="hidden lg:flex lg:col-start-2 lg:row-start-1 items-center justify-center gap-4 xl:gap-7">
+                        {navLinks.map(link => (
                             <li key={link.href}>
                                 <Link
                                     href={resolveHref(link.href, lang)}
@@ -217,7 +224,7 @@ export default function Navbar() {
                     </ul>
 
                     {/* Controls Desktop */}
-                    <div className="hidden md:flex md:col-start-3 md:row-start-1 md:justify-self-end items-center gap-3">
+                    <div className="hidden lg:flex lg:col-start-3 lg:row-start-1 lg:justify-self-end items-center gap-3">
                         {/* Custom Language Selector Desktop */}
                         <div className="relative" ref={langRef}>
                             <button

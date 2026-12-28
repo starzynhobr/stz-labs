@@ -1,5 +1,6 @@
 "use client";
 
+import { motion, useReducedMotion } from 'motion/react';
 import React from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -12,6 +13,8 @@ import { cn } from '../lib/utils';
  */
 export default function ThemeSelector() {
     const { theme, setTheme, themeList } = useTheme();
+    const group = React.useId();
+    const reduced = useReducedMotion();
     const { t } = useLanguage();
 
     const getThemeIcon = (tName) => {
@@ -35,15 +38,20 @@ export default function ThemeSelector() {
                         onClick={() => setTheme(tName)}
                         title={t(`nav.themes.${tName.replace('-', '_')}`)}
                         className={cn(
-                            "w-8 h-8 flex items-center justify-center rounded-full transition-all duration-300",
+                            "relative isolate w-8 h-8 flex items-center justify-center rounded-full transition-colors duration-300 motion-reduce:duration-0",
                             "text-sm font-bold",
                             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]",
                             isActive
-                                ? "bg-[var(--accent)] text-[var(--text-on-accent)] shadow-[0_0_15px_var(--accent-glow)] scale-110"
+                                ? "text-[var(--text-on-accent)]"
                                 : "text-[var(--text-muted)] hover:text-[var(--text-heading)] hover:bg-[var(--surface-2)]"
                         )}
-                        aria-label={t(`nav.themes.${tName.replace('-', '_')}`)}
+                        aria-pressed={isActive} aria-label={t(`nav.themes.${tName.replace('-', '_')}`)}
                     >
+                        {isActive && (
+                            <motion.span layoutId={reduced ? undefined : group} aria-hidden="true"
+                                className="absolute inset-0 -z-10 rounded-full bg-[var(--accent)] shadow-[0_0_15px_var(--accent-glow)]"
+                                transition={{ type: 'spring', stiffness: 480, damping: 36 }} />
+                        )}
                         {getThemeIcon(tName)}
                     </button>
                 );
