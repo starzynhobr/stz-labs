@@ -1,0 +1,284 @@
+{
+  "title": "Cold",
+  "artist": "NEFFEX",
+  "artistUrl": "https://ffm.bio/neffexmusic",
+  "credit": "https://www.youtube.com/watch?v=WzQBAc8i73E",
+  "duration": 30.48,
+  "posterTime": 10.78,
+  "source": "",
+  "message": "",
+  "lines": [
+    {
+      "text": "I don't really understand myself",
+      "start": 0.12,
+      "end": 2.03,
+      "words": [
+        [
+          0.12,
+          "I"
+        ],
+        [
+          0.24,
+          "don't"
+        ],
+        [
+          0.43,
+          "really"
+        ],
+        [
+          0.64,
+          "understand"
+        ],
+        [
+          1.37,
+          "myself"
+        ]
+      ]
+    },
+    {
+      "text": "I don't really understand, need help",
+      "start": 2.03,
+      "end": 3.92,
+      "words": [
+        [
+          2.03,
+          "I"
+        ],
+        [
+          2.15,
+          "don't"
+        ],
+        [
+          2.34,
+          "really"
+        ],
+        [
+          2.55,
+          "understand,"
+        ],
+        [
+          3.28,
+          "need"
+        ],
+        [
+          3.54,
+          "help"
+        ]
+      ]
+    },
+    {
+      "text": "I don't wanna be left on the shelf",
+      "start": 3.92,
+      "end": 5.88,
+      "words": [
+        [
+          3.92,
+          "I"
+        ],
+        [
+          4.04,
+          "don't"
+        ],
+        [
+          4.24,
+          "wanna"
+        ],
+        [
+          4.48,
+          "be"
+        ],
+        [
+          4.73,
+          "left"
+        ],
+        [
+          4.97,
+          "on"
+        ],
+        [
+          5.2,
+          "the"
+        ],
+        [
+          5.46,
+          "shelf"
+        ]
+      ]
+    },
+    {
+      "text": "Couldn't even hear me if I yelled",
+      "start": 5.88,
+      "end": 7.65,
+      "words": [
+        [
+          5.88,
+          "Couldn't"
+        ],
+        [
+          6.16,
+          "even"
+        ],
+        [
+          6.43,
+          "hear"
+        ],
+        [
+          6.67,
+          "me"
+        ],
+        [
+          6.93,
+          "if"
+        ],
+        [
+          7.14,
+          "I"
+        ],
+        [
+          7.33,
+          "yelled"
+        ]
+      ]
+    },
+    {
+      "text": "It's so cold outside",
+      "start": 7.65,
+      "end": 11.43,
+      "words": [
+        [
+          7.65,
+          "It's"
+        ],
+        [
+          7.91,
+          "so"
+        ],
+        [
+          8.23,
+          "cold"
+        ],
+        [
+          9.91,
+          "outside"
+        ]
+      ]
+    },
+    {
+      "text": "I'm alone, I'm alright",
+      "start": 11.43,
+      "end": 15.26,
+      "words": [
+        [
+          11.43,
+          "I'm"
+        ],
+        [
+          11.8,
+          "alone,"
+        ],
+        [
+          13.32,
+          "I'm"
+        ],
+        [
+          13.71,
+          "alright"
+        ]
+      ]
+    },
+    {
+      "text": "It's so cold outside",
+      "start": 15.26,
+      "end": 19.07,
+      "words": [
+        [
+          15.26,
+          "It's"
+        ],
+        [
+          15.53,
+          "so"
+        ],
+        [
+          15.83,
+          "cold"
+        ],
+        [
+          17.51,
+          "outside"
+        ]
+      ]
+    },
+    {
+      "text": "I'm alone, I'm alright",
+      "start": 19.07,
+      "end": 22.9,
+      "words": [
+        [
+          19.07,
+          "I'm"
+        ],
+        [
+          19.4,
+          "alone,"
+        ],
+        [
+          20.97,
+          "I'm"
+        ],
+        [
+          21.34,
+          "alright"
+        ]
+      ]
+    },
+    {
+      "text": "It's so cold outside",
+      "start": 22.9,
+      "end": 26.67,
+      "words": [
+        [
+          22.9,
+          "It's"
+        ],
+        [
+          23.18,
+          "so"
+        ],
+        [
+          23.45,
+          "cold"
+        ],
+        [
+          25.08,
+          "outside"
+        ]
+      ]
+    },
+    {
+      "text": "I'm alone, I'm alright",
+      "start": 26.67,
+      "end": 30.48,
+      "words": [
+        [
+          26.67,
+          "I'm"
+        ],
+        [
+          27.05,
+          "alone,"
+        ],
+        [
+          28.61,
+          "I'm"
+        ],
+        [
+          28.99,
+          "alright"
+        ]
+      ]
+    }
+  ],
+  "wall": 2,
+  "audio": "/lyrics/cold-preview.m4a"
+}
