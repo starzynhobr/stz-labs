@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../components/suite/palette.css";
 @source "../components";
 @source "../lib";
 

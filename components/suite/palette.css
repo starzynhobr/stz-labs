@@ -1,0 +1,31 @@
+/* Scoped to the Suite landing page. The site supplies the color scheme and accent. */
+@utility suite-palette {
+    --suite-action: light-dark(var(--accent), color-mix(in srgb, var(--accent) 88%, var(--bg)));
+    --suite-highlight: color-mix(in srgb, var(--accent) 72%, var(--text-primary));
+    --suite-panel: color-mix(in srgb, var(--accent) 8%, var(--bg));
+    --suite-selected: color-mix(in srgb, var(--accent) 15%, var(--bg));
+    --suite-depth: light-dark(color-mix(in srgb, var(--accent) 32%, var(--text-primary)), var(--bg));
+
+    /* Split the three categories around the hue wheel, with equal lightness on each surface. */
+    --suite-productivity: light-dark(var(--accent), color-mix(in srgb, var(--accent) 55%, var(--text-heading)));
+    --suite-media: light-dark(oklch(from var(--accent) .53 .15 calc(h + 125)), oklch(from var(--accent) .83 .14 calc(h + 125)));
+    --suite-tools: light-dark(oklch(from var(--accent) .5 .13 calc(h - 125)), oklch(from var(--accent) .83 .14 calc(h - 125)));
+
+    /* Solid materials for the different planes of the isometric keys. */
+    --key-top: light-dark(var(--surface-2), color-mix(in srgb, var(--suite-selected) 82%, var(--text-heading)));
+    --key-face: light-dark(var(--suite-panel), var(--suite-selected));
+    --key-rim: light-dark(var(--surface-2), color-mix(in srgb, var(--suite-selected) 62%, var(--text-heading)));
+    --key-edge: light-dark(color-mix(in srgb, var(--accent) 34%, var(--bg)), color-mix(in srgb, var(--accent) 11%, var(--bg)));
+    --key-reflection: color-mix(in srgb, var(--key-edge) 72%, var(--key-rim));
+    --key-shadow: color-mix(in srgb, var(--key-edge) 64%, var(--suite-depth));
+    --key-accent-top: color-mix(in srgb, var(--accent) 82%, var(--text-on-accent));
+    --key-accent-edge: color-mix(in srgb, var(--accent) 75%, var(--suite-depth));
+    --key-accent-shadow: color-mix(in srgb, var(--accent) 48%, var(--suite-depth));
+}
+
+@utility suite-hero {
+    background-image:
+        radial-gradient(ellipse at 78% 23%, var(--accent-glow), transparent 48%),
+        linear-gradient(151deg, transparent 3%, color-mix(in srgb, var(--accent) 5%, transparent) 46%,
+            color-mix(in srgb, var(--accent) 24%, transparent) 82%, color-mix(in srgb, var(--accent) 38%, transparent));
+}
