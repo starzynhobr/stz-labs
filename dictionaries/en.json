@@ -152,6 +152,18 @@
     "placeholder": "your@email.com",
     "btn": "Join Discord"
   },
+  "social": {
+    "title": "Follow STZ Labs",
+    "intro": "Choose where to discover new wallpapers, apps and experiments.",
+    "tiktok": "Short videos",
+    "youtube": "Demos and behind the scenes",
+    "steam": "Live wallpapers",
+    "github": "Projects and code",
+    "follow": "Follow",
+    "subscribe": "Subscribe",
+    "explore": "Explore",
+    "next": "Like this wallpaper? Follow STZ Labs for the next ones."
+  },
   "footer": {
     "changelog": "Changelog",
     "privacy": "Privacy",

@@ -152,6 +152,18 @@
     "placeholder": "deine@email.com",
     "btn": "Discord beitreten"
   },
+  "social": {
+    "title": "Folge STZ Labs",
+    "intro": "Entdecke neue Wallpaper, Apps und Experimente auf deiner Lieblingsplattform.",
+    "tiktok": "Kurzvideos",
+    "youtube": "Demos und Einblicke",
+    "steam": "Live-Wallpaper",
+    "github": "Projekte und Code",
+    "follow": "Folgen",
+    "subscribe": "Abonnieren",
+    "explore": "Entdecken",
+    "next": "Gefällt dir das Wallpaper? Folge STZ Labs für weitere Motive."
+  },
   "footer": {
     "changelog": "Verlauf",
     "privacy": "Datenschutz",

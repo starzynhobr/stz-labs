@@ -154,6 +154,18 @@
     "placeholder": "tua@email.com",
     "btn": "Unisciti a Discord"
   },
+  "social": {
+    "title": "Segui STZ Labs",
+    "intro": "Scegli dove scoprire nuovi sfondi, app ed esperimenti.",
+    "tiktok": "Video brevi",
+    "youtube": "Demo e dietro le quinte",
+    "steam": "Sfondi animati",
+    "github": "Progetti e codice",
+    "follow": "Segui",
+    "subscribe": "Iscriviti",
+    "explore": "Esplora",
+    "next": "Ti piace questo sfondo? Segui STZ Labs per scoprire i prossimi."
+  },
   "footer": {
     "changelog": "Storico",
     "privacy": "Privacy",

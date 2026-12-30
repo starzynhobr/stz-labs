@@ -1,3 +1,4 @@
+import SocialLinks from './SocialLinks';
 import LocaleLink from './LocaleLink';
 import TranslatedText from './TranslatedText';
  
@@ -10,7 +11,7 @@ export default function Footer() {
             <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-[var(--accent)]/20 to-transparent" />
  
             <div className="max-w-[1200px] mx-auto px-6">
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-12">
+                <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-12">
                     {/* Brand & Copyright */}
                     <div className="space-y-4">
                         <div className="flex items-center gap-3">
@@ -29,17 +30,10 @@ export default function Footer() {
                     </div>
  
                     {/* Navigation & Contact */}
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-x-12 gap-y-6">
-                        <div className="space-y-4">
+                    <div className="grid w-full grid-cols-2 gap-x-3 md:w-auto md:grid-cols-[auto_auto_auto] lg:gap-x-12 gap-y-6">
+                        <div className="space-y-4 col-span-2 md:col-span-1">
                             <TranslatedText as="h5" className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-[0.2em] mb-4" i18nKey="footer.connect" />
-                            <a 
-                                href="https://github.com/starzynhobr" 
-                                target="_blank" 
-                                rel="noreferrer"
-                                className="block text-[11px] font-bold text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors uppercase tracking-wider"
-                            >
-                                GitHub
-                            </a>
+                            <SocialLinks placement="footer" />
                             <a 
                                 href="mailto:contato@stzlabs.com"
                                 className="block text-[11px] font-bold text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors uppercase tracking-wider"
@@ -61,7 +55,7 @@ export default function Footer() {
                             </LocaleLink>
                         </div>
  
-                        <div className="space-y-4 col-span-2 md:col-span-1">
+                        <div className="space-y-4">
                             <h5 className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-[0.2em] mb-4">Support</h5>
                             <LocaleLink
                                 href="/support" 

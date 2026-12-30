@@ -152,6 +152,18 @@
     "placeholder": "votre@email.com",
     "btn": "Rejoindre Discord"
   },
+  "social": {
+    "title": "Suivez STZ Labs",
+    "intro": "Découvrez nos nouveaux fonds d’écran, applis et expériences sur votre plateforme préférée.",
+    "tiktok": "Vidéos courtes",
+    "youtube": "Démos et coulisses",
+    "steam": "Fonds d’écran animés",
+    "github": "Projets et code",
+    "follow": "Suivre",
+    "subscribe": "S’abonner",
+    "explore": "Explorer",
+    "next": "Ce fond d’écran vous plaît ? Suivez STZ Labs pour découvrir les prochains."
+  },
   "footer": {
     "changelog": "Historique",
     "privacy": "Confidentialité",

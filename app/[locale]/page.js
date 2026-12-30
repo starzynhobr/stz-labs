@@ -1,3 +1,5 @@
+import SocialLinks from '../../components/SocialLinks';
+import TranslatedText from '../../components/TranslatedText';
 import Author from '../../components/npc/Author';
 import ProjectGrid from '../../components/ProjectGrid';
 import GameProjects from '../../components/GameProjects';
@@ -53,7 +55,7 @@ export default async function Home({ params }) {
     ]);
 
     return (
-        <main className="min-h-screen bg-transparent pt-24 pb-24 relative selection:bg-purple-500/30 text-white overflow-hidden">
+        <main className="min-h-screen bg-transparent pt-24 relative selection:bg-purple-500/30 text-white overflow-hidden">
             <JsonLd data={buildSiteLd()} />
 
             <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8">
@@ -75,6 +77,13 @@ export default async function Home({ params }) {
                     <StatusTimeline entries={latestPerProject(changelog.filter((entry) => !discontinuedSlugs.has(entry.slug)), 5)} />
                 </div>
                 <Author locale={locale} />
+                <section className="mt-16 text-center">
+                    <TranslatedText as="h2" i18nKey="social.title" className="text-3xl font-bold tracking-tight text-[var(--text-primary)]" />
+                    <TranslatedText as="p" i18nKey="social.intro" className="mt-2 mb-7 text-[var(--text-secondary)]" />
+                    <div className="text-left">
+                        <SocialLinks placement="home" />
+                    </div>
+                </section>
             </div>
         </main>
     );

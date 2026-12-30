@@ -1,9 +1,15 @@
 'use client';
-import { useState, useRef, useEffect, useCallback } from 'react';
-import { useReducedMotion } from 'motion/react';
+import { useState, useRef, useEffect, useCallback, useSyncExternalStore } from 'react';
 import Dialogue from './Dialogue';
 import Profile from './Profile';
 import { loadJournal, saveJournal, nextDialogue, total } from './journal';
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+function subscribeMotion(notify) {
+    const query = window.matchMedia(motionQuery);
+    query.addEventListener('change', notify);
+    return () => query.removeEventListener('change', notify);
+}
 
 export default function Character({ locale, text: t }) {
     const root = useRef(null),
@@ -15,7 +21,7 @@ export default function Character({ locale, text: t }) {
         [sleep, setSleep] = useState(false),
         [purple, setPurple] = useState(0);
     const [id, setId] = useState(0);
-    const reduce = useReducedMotion();
+    const reduce = useSyncExternalStore(subscribeMotion, () => window.matchMedia(motionQuery).matches, () => false);
     const say = useCallback((line) => {
         clearTimeout(bubble.current);
         speak(line);

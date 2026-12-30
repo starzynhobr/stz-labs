@@ -9,6 +9,7 @@ import { track } from '@vercel/analytics';
 import { collection, assetName } from '@/data/wallpapers.mjs';
 import { useLanguage } from '@/context/LanguageContext';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from './ui/tabs';
+import SocialLinks from './SocialLinks';
 import LocaleLink from './LocaleLink';
 
 const devices = { desktop: Monitor, mobile: Smartphone };
@@ -173,6 +174,10 @@ function Feature({ item, links, copy, format }) {
                         </a>
                     </details>
                 )}
+                <div className="space-y-3 border-t border-white/10 pt-4">
+                    <p className="text-sm text-zinc-200">{t('social.next')}</p>
+                    <SocialLinks placement="wallpaper" slug={item.slug} />
+                </div>
             </div>
         </Tabs>
     );
