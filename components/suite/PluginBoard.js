@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 import { plugins } from '../../data/suitePlugins';
 
@@ -54,6 +54,38 @@ export default function PluginBoard({ onSelect }) {
     const y = useMotionValue(0);
     const dx = useSpring(x, { stiffness: 95, damping: 18 });
     const dy = useSpring(y, { stiffness: 95, damping: 18 });
+    const board = useRef(null);
+
+    // Native transforms keep the idle loop off React and preserve the phase on resume.
+    useEffect(() => {
+        if (reduced) return;
+        const element = board.current;
+        const animations = Array.from(element.querySelectorAll('[data-float]'), (key, i) => {
+            const animation = key.animate(
+                [{ transform: 'translateY(0)' }, { transform: 'translateY(' + key.dataset.float + 'px)' }],
+                { duration: 1900, direction: 'alternate', easing: 'ease-in-out', iterations: Infinity, delay: i * 120 }
+            );
+            animation.pause();
+            return animation;
+        });
+        let visible = false;
+        const sync = () => {
+            const play = visible && !document.hidden;
+            animations.forEach(animation => play ? animation.play() : animation.pause());
+        };
+        const observer = new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            sync();
+        });
+        observer.observe(element);
+        document.addEventListener('visibilitychange', sync);
+        return () => {
+            document.removeEventListener('visibilitychange', sync);
+            observer.disconnect();
+            animations.forEach(animation => animation.cancel());
+        };
+    }, [reduced]);
+
     const gradients = {
         face: ['var(--key-top)', 'var(--key-face)'],
         accent: ['var(--key-accent-top)', 'var(--suite-action)'],
@@ -61,7 +93,7 @@ export default function PluginBoard({ onSelect }) {
         accentEdge: ['var(--key-accent-edge)', 'var(--accent)', 'var(--key-accent-edge)', 'var(--key-accent-shadow)', 'var(--key-accent-edge)'],
     };
     const label = plugins.find(p => p.id === hover)?.name;
-    return <div className="relative mx-auto w-full max-w-[610px]" onPointerMove={e => {
+    return <div ref={board} className="relative mx-auto w-full max-w-[610px]" onPointerMove={e => {
         if (reduced || e.pointerType !== 'mouse') return;
         const rect = e.currentTarget.getBoundingClientRect();
         x.set(((e.clientX - rect.left) / rect.width - 0.5) * 19);
@@ -75,16 +107,16 @@ export default function PluginBoard({ onSelect }) {
                     </linearGradient>)}
                 <filter id={prefix + 'shadow'} x="-70%" y="-80%" width="240%" height="260%"><feGaussianBlur stdDeviation="14" /></filter>
             </defs>
-            {keys.map(([id, left, top], i) => {
+            {keys.map(([id, left, top]) => {
                 const raised = id === 'suite';
                 const name = plugins.find(p => p.id === id)?.name;
                 return <g key={id} transform={`translate(${left} ${top})`}>
                     <ellipse cy={raised ? 85 : 57} rx="82" ry="39" filter={`url(#${prefix}shadow)`} fill="var(--suite-depth)" opacity=".42" pointerEvents="none" />
-                    <motion.g initial={{ y: 0 }} animate={{ y: reduced ? 0 : hover === id ? (id === 'reperto' ? 12 : -14) : raised ? [0,-8,0] : [0,6,0] }}
-                        transition={hover === id ? { duration: .18 } : { duration: 3.8, delay: i * .12, repeat: Infinity, ease: 'easeInOut' }}
-                        className="pointer-events-none">
-                        <Keycap id={id} prefix={prefix} raised={raised} />
-                    </motion.g>
+                    <g data-float={raised ? -8 : 6} className="pointer-events-none">
+                        <g className={`motion-safe:transition-transform motion-safe:duration-200 ${hover === id ? (id === 'reperto' ? 'motion-safe:translate-y-[12px]' : 'motion-safe:-translate-y-[14px]') : ''}`}>
+                            <Keycap id={id} prefix={prefix} raised={raised} />
+                        </g>
+                    </g>
                     {!raised && <path d="M0 -56 91 -6V30L0 82 -91 30V-6Z" fill="transparent"
                         className="cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--suite-highlight)]"
                         role="button" tabIndex={0} aria-label={name}

@@ -34,7 +34,12 @@ export function Screen({ slides, current, onChange, text, name, hero = false }) 
             setOpen(true);
             dialog.current.showModal();
         }} className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-xl shadow-[var(--shadow-card)] ring-1 ring-[var(--border-strong)] md:rounded-2xl ${hero ? 'aspect-[1440/844]' : 'aspect-[1.54] bg-[var(--surface-3)]'}`}>
-            <Image src={src} fill unoptimized priority={hero} alt={alt} className="object-contain" />
+            <Image src={src} fill alt={alt} className="object-contain"
+                loading={hero ? 'eager' : 'lazy'} fetchPriority={hero ? 'high' : 'auto'}
+                sizes={hero
+                    ? '(min-width: 1240px) 1160px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)'
+                    : '(min-width: 1240px) 747px, (min-width: 768px) calc(66.67vw - 80px), calc(100vw - 40px)'}
+            />
             <span className="absolute top-3 right-3 rounded-full bg-[var(--suite-action)] p-3 text-[var(--text-on-accent)] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"><Maximize2 size={18}/></span>
         </button>
         <dialog ref={dialog} aria-label={alt} onClose={() => { setOpen(false); setZoom(false); }}
