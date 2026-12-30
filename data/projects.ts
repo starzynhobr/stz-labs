@@ -341,7 +341,7 @@ const allProjects = [
             // Capturas exibidas pela página própria; os demais textos ficam no componente.
             showcase: [
                 {
-                    image: '/images/projects/stz-xml-translator/v170/project-files.png',
+                    image: '/images/projects/stz-xml-translator/tidefall/en/files.png',
                     alt: 'STZ XML Translator project with its game files',
                     kickerKey: 'game_xml.showcase.projects_kicker',
                     titleKey: 'game_xml.showcase.projects_title',
@@ -349,7 +349,7 @@ const allProjects = [
                     align: 'image-left',
                 },
                 {
-                    image: '/images/projects/stz-xml-translator/v170/field-selection.png',
+                    image: '/images/projects/stz-xml-translator/tidefall/en/fields.png',
                     alt: 'STZ XML Translator suggested text fields',
                     kickerKey: 'game_xml.showcase.fields_kicker',
                     titleKey: 'game_xml.showcase.fields_title',
@@ -358,8 +358,8 @@ const allProjects = [
                 },
                 {
                     stackImages: [
-                        { src: '/images/projects/stz-xml-translator/v170/workspace-dark.png', alt: 'STZ XML Translator dark theme' },
-                        { src: '/images/projects/stz-xml-translator/v170/workspace-light.png', alt: 'STZ XML Translator light theme' },
+                        { src: '/images/projects/stz-xml-translator/tidefall/en/workspace.png', alt: 'STZ XML Translator dark theme' },
+                        { src: '/images/projects/stz-xml-translator/tidefall/en/light.png', alt: 'STZ XML Translator light theme' },
                     ],
                     kickerKey: 'game_xml.showcase.themes_kicker',
                     titleKey: 'game_xml.showcase.themes_title',
@@ -367,7 +367,7 @@ const allProjects = [
                     align: 'image-left',
                 },
                 {
-                    image: '/images/projects/stz-xml-translator/v160/glossary.png',
+                    image: '/images/projects/stz-xml-translator/tidefall/en/glossary.png',
                     alt: 'STZ XML Translator glossary manager',
                     kickerKey: 'game_xml.showcase.glossary_kicker',
                     titleKey: 'game_xml.showcase.glossary_title',
