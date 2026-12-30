@@ -9,15 +9,8 @@ import { motion, MotionConfig, animate, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Pause, Play, X, Check, Copy, Maximize2 } from 'lucide-react';
 import { Dialog, DialogTrigger, DialogContent, DialogClose, DialogDescription, DialogTitle } from './ui/dialog';
 
-const wallpapers = [
-    ['psylocke', 'Midnight Overdrive', 'Psylocke', '3864329723'],
-    ['violet', 'Letters to the Wind', 'Violet Evergarden', '3863998486'],
-    ['ghost-rider', 'Hell on 66', 'Ghost Rider', '3864012754'],
-    ['emma-palacio', 'Diamond Palace', 'Emma Frost', '3862939028'],
-    ['lelouch', 'The Last Move', 'Lelouch', '3863976013'],
-    ['emma-frostbite', 'Frostbite Femme', 'Emma Frost', '3863957386'],
-];
-const workshop = (item) => 'https://steamcommunity.com/sharedfiles/filedetails/?id=' + item[3];
+import { collection as wallpapers } from '../data/wallpapers.mjs';
+import { wallpaperCopy } from '../content/wallpapers';
 const primary =
     'inline-flex min-h-11 items-center justify-center gap-3 rounded-full bg-violet-500 px-5 text-sm font-semibold text-white transition hover:bg-violet-400';
 const eyebrow = 'font-mono text-[11px] font-medium uppercase tracking-[.15em] text-violet-200';
@@ -32,7 +25,7 @@ function Spotlight() {
     const video = useRef(null);
     const pausedByUser = useRef(false);
     const [playing, setPlaying] = useState(false);
-    const [id, title, character] = wallpapers[index];
+    const { slug: id, title, character } = wallpapers[index];
     useEffect(() => {
         const el = video.current;
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -87,7 +80,7 @@ function Spotlight() {
                 <div className="mt-2 flex items-center justify-between gap-1">
                     <a
                         className="py-3 text-sm font-bold hover:underline"
-                        href={workshop(wallpapers[index])}
+                        href={wallpapers[index].workshop}
                         target="_blank"
                         rel="noopener noreferrer"
                     >
@@ -167,7 +160,7 @@ function MediaPanel({ origin, title, subtitle, src, poster, loop, href, action, 
             />
             <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:px-6">
                 <span className={eyebrow}>{label}</span>
-                {project ? (
+                {href.startsWith('/') ? (
                     <LocaleLink className={primary} href={href}>
                         {action} →
                     </LocaleLink>
@@ -267,43 +260,46 @@ function Reveal({ children, order }) {
 }
 
 function Gallery() {
-    const { t } = useLanguage();
+    const { t, lang } = useLanguage();
 
     const [copied, setCopied] = useState('');
     async function share(item) {
+        const url = location.origin + '/' + lang + '/wallpapers/' + item.slug;
         try {
-            await navigator.clipboard.writeText(workshop(item));
-            setCopied(item[0]);
+            await navigator.clipboard.writeText(url);
+            setCopied(item.slug);
         } catch {
-            window.prompt(t('showcase.copy'), workshop(item));
+            window.prompt(t('showcase.copy'), url);
         }
     }
     return (
         <section id="wallpapers" className="scroll-mt-28 text-[var(--text-heading)]">
             <Heading title={t('showcase.gallery')}>
-                <span className="font-mono text-xs text-[var(--accent)]">Wallpaper Engine / {wallpapers.length}</span>
+                <LocaleLink href="/wallpapers" className="text-sm font-semibold text-[var(--accent)]">
+                    {wallpaperCopy[lang].catalog} →
+                </LocaleLink>
             </Heading>
             <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
                 {wallpapers.map((item, i) => (
-                    <Reveal key={item[0]} order={i % 3}>
+                    <Reveal key={item.slug} order={i % 3}>
                         <MediaDialog
                             label="Wallpaper Engine"
-                            title={item[1]}
-                            subtitle={item[2]}
-                            poster={'/videos/home/' + item[0] + '.webp'}
-                            src={'/videos/home/' + item[0] + '.mp4'}
+                            title={item.title}
+                            subtitle={item.character}
+                            poster={'/videos/home/' + item.slug + '.webp'}
+                            src={'/videos/home/' + item.slug + '.mp4'}
                             loop
-                            href={workshop(item)}
-                            action={t('showcase.steam')}
+                            href={'/wallpapers/' + item.slug}
+                            action={wallpaperCopy[lang].catalog}
                         >
                             <motion.button
                                 whileTap={{ scale: 0.98 }}
-                                aria-label={t('showcase.preview') + ' · ' + item[1]}
+                                aria-label={t('showcase.preview') + ' · ' + item.title}
                                 className="group relative block aspect-video w-full cursor-pointer overflow-hidden rounded-2xl border border-white/10"
                             >
                                 <Image
-                                    src={'/videos/home/' + item[0] + '.webp'}
-                                    alt={item[2]}
+                                    src={'/videos/home/' + item.slug + '.webp'}
+                                    alt={item.character}
                                     fill
                                     sizes="(min-width:1024px) 400px, (min-width:640px) 50vw, 100vw"
                                     className="object-cover transition duration-500 motion-safe:group-hover:scale-105"
@@ -315,20 +311,20 @@ function Gallery() {
                         </MediaDialog>
                         <div className="mt-3 flex items-center justify-between gap-2">
                             <div>
-                                <a
+                                <LocaleLink
                                     className="text-lg font-semibold tracking-tight hover:text-[var(--accent)]"
-                                    href={workshop(item)}
+                                    href={'/wallpapers/' + item.slug}
                                 >
-                                    {item[1]} ↗
-                                </a>
-                                <p className="text-sm text-[var(--text-secondary)]">{item[2]}</p>
+                                    {item.title} →
+                                </LocaleLink>
+                                <p className="text-sm text-[var(--text-secondary)]">{item.character}</p>
                             </div>
                             <button
                                 onClick={() => share(item)}
                                 className="flex min-h-11 cursor-pointer items-center gap-2 px-1 text-xs text-[var(--text-secondary)] hover:text-[var(--accent)]"
                                 aria-live="polite"
                             >
-                                {copied === item[0] ? (
+                                {copied === item.slug ? (
                                     <>
                                         <Check size={15} />
                                         {t('showcase.copied')}

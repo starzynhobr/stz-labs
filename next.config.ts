@@ -46,6 +46,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: '/downloads/wallpapers/:file',
+        headers: [{ key: 'Content-Disposition', value: 'attachment' }],
+      },
+      {
         source: '/:path*',
         headers: securityHeaders,
       },

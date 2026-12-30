@@ -34,12 +34,12 @@ export default function Navbar() {
     // de volta ficava visível na própria página inicial.
     const isHome = stripLocale(pathname) === '/';
     const navLinks = isHome ? [
-        { href: '#wallpapers', dataI18n: 'showcase.walls' },
+        { href: '/wallpapers', dataI18n: 'showcase.walls' },
         { href: '#experimental', dataI18n: 'showcase.lab' },
         { href: '#projects', dataI18n: 'nav.products' },
         { href: '/projects/gf-ui-editor/catalog', dataI18n: 'showcase.gf' },
         ...baseLinks.slice(1),
-    ] : baseLinks;
+    ] : [baseLinks[0], { href: '/wallpapers', dataI18n: 'showcase.walls' }, ...baseLinks.slice(1)];
     const showBackArrow = !isHome;
 
     // Close language menu on click outside (desktop)
@@ -123,7 +123,7 @@ export default function Navbar() {
                             const isMouse = link.href === MOUSE_HUB_KEY;
                             const isSupport = link.href === '/support';
                             const title = t(link.dataI18n);
-                            const desc = isHome || lang !== 'pt' ? null : isMouse ? 'Teste cliques, scroll e botões do mouse.' :
+                            const desc = isHome || link.href === '/wallpapers' || lang !== 'pt' ? null : isMouse ? 'Teste cliques, scroll e botões do mouse.' :
                                          isSupport ? 'Contribua voluntariamente com o projeto.' : 
                                          'Acesse a página inicial.';
                             

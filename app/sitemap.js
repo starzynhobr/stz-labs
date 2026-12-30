@@ -1,3 +1,4 @@
+import { collection } from '../data/wallpapers.mjs';
 import lastmod from '../data/lastmod.json';
 import { projects } from '../data/projects';
 import { MOUSE_LOCALES, MOUSE_TOOLS, hubPath, toolPath } from '../lib/mouseTools';
@@ -9,6 +10,8 @@ import { DEFAULT_LOCALE, HTML_LANG, LOCALES } from '../lib/i18n';
 export const baseUrl = 'https://stzlabs.com';
 
 const staticRoutes = [
+    { path: '/wallpapers', priority: 0.9, changeFrequency: 'weekly' },
+    ...collection.map(({slug}) => ({path: '/wallpapers/'+slug,priority:0.7,changeFrequency:'monthly'})),
     { path: '', priority: 1, changeFrequency: 'weekly' },
     { path: '/projects/stz-gym', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/changelog', priority: 0.6, changeFrequency: 'weekly' },
