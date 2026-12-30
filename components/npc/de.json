@@ -1,0 +1,115 @@
+{
+  "sheet": "Charakterbogen",
+  "job": "Klasse",
+  "guild": "Gilde",
+  "mission": "Aktuelle Quest",
+  "goal": "Angefangene Projekte abschließen",
+  "procrastinate": "Nichts mehr aufschieben",
+  "passives": "Passive Talente",
+  "inventory": "Inventar",
+  "roles": [
+    "Abenteurer",
+    "Entdecker",
+    "Tüftler"
+  ],
+  "skills": [
+    "Ein neues Projekt starten",
+    "Mutig ausprobieren",
+    "Einloggen und die UI ändern",
+    "Noch einen Pixel verschieben",
+    "37 Tabs öffnen und einen schließen",
+    "Erst der Name, dann der Code",
+    "Ein Hobby mit eigener Domain",
+    "Die Hauptquest ignorieren"
+  ],
+  "descriptions": [
+    "XML-Dateien für Spiele übersetzen.",
+    "Songtexte direkt auf dem Desktop.",
+    "Neun Plugins an einem Ort.",
+    "PDFs organisieren."
+  ],
+  "again": "Weiterreden",
+  "skip": "Überspringen",
+  "log": "Dialoge gefunden",
+  "rare": "Seltener Dialog",
+  "legend": "Legendärer Dialog",
+  "frame": "Goldrahmen freigeschaltet",
+  "confirm": "Ins Tagebuch",
+  "photo": "Foto oder Pixelbild",
+  "pause": "Pause",
+  "resume": "Weiter",
+  "next": "Nächstes Talent",
+  "wait": "Hey, ganz langsam!",
+  "charm": "Schnurrbart angelegt. +10 Charisma.",
+  "tomorrow": "Neue Quest! Ich fange morgen an.",
+  "reset": "Zurück zum alten Plan.",
+  "night": "Du schläfst auch nicht?",
+  "welcome": "Da bist du ja. Willst du sehen, ob das Projekt fertig ist? Ich auch.",
+  "mage": "Geheimes Outfit · Terminalmagier",
+  "normal": "Ursprüngliches Outfit angelegt.",
+  "side": "Nebenquest",
+  "purple": "Welches Lila?",
+  "help": "Schon 47 Minuten. Hilf mir mal.",
+  "answer": "Genau! Das hatte ich schon.",
+  "other": "Gut. Jetzt noch im hellen Modus testen.",
+  "close": "Schließen",
+  "secret": "Funkeln untersuchen",
+  "name": "Name wechseln",
+  "swap": "Klasse wechseln",
+  "stories": [
+    [
+      "Nur ein|Hobby.",
+      "Immer noch. Jetzt mit eigener Domain.",
+      "Hi, ich bin Daniel. Ich spiele gern, höre Musik und verbringe verdächtig viel Zeit damit, selbst erfundene Probleme zu lösen.",
+      "Mal brauche ich etwas, mal macht es Spaß, mal will ich es auf meine Art machen.",
+      "STZ Labs ist meine kleine Sammlung. Schau dich um. :)"
+    ],
+    [
+      "Nur eine|andere Farbe.",
+      "Jetzt gibt es einen UI-Editor.",
+      "Ich bin Daniel. Mir fällt es schwer, alles so zu lassen, wie es ist.",
+      "Ich öffne eine App, vermisse eine Funktion und suche plötzlich nach Wegen, eine eigene App zu bauen.",
+      "Ein paar Ergebnisse findest du hier."
+    ],
+    [
+      "Zeit zum|Spielen.",
+      "So hat alles angefangen.",
+      "Ich bin Daniel oder Starzynho, je nachdem, woher du mich kennst.",
+      "Bei meinen Lieblingsspielen schaue ich lieber nicht auf die Spielzeit bei Steam.",
+      "Tools für Spiele zu bauen wurde ein zweites Hobby. Jetzt habe ich zwei Gründe, lange wach zu bleiben."
+    ],
+    [
+      "Noch fünf|Minuten.",
+      "Das sagte ich vor drei Stunden.",
+      "Andere sammeln Münzen oder Bücher. Ich sammle angefangene Projekte.",
+      "Einige schaffen es hierher. Andere warten in einem Ordner auf meinem Rechner.",
+      "Übrigens, ich bin Daniel. Willkommen im Labor. :)"
+    ],
+    [
+      "Geht das|überhaupt?",
+      "Die Frage hat mich schon viele Nächte gekostet.",
+      "Ich bin Daniel. Am liebsten lerne ich etwas, wenn ich eine verrückte Idee habe.",
+      "Code, Design, Animation, 3D und Spiele habe ich schon ausprobiert. Mal sehen, was noch kommt."
+    ],
+    [
+      "Gibt’s sicher|schon.",
+      "Ich wollte es trotzdem selbst bauen.",
+      "Hi, ich bin Daniel. Ich bastle wochenlang an Dingen, die ich in fünf Minuten herunterladen könnte.",
+      "Dabei lerne ich etwas. Wenn es anderen hilft, umso besser."
+    ],
+    [
+      "Ach, du|wieder.",
+      "Schon alle Dialoge durch?",
+      "Ich habe leider noch keine Nebenquest für dich.",
+      "Schau in mein Inventar. Vielleicht ist etwas für dich dabei.",
+      "Komm später wieder. Dann arbeite ich bestimmt schon an etwas anderem."
+    ],
+    [
+      "…",
+      "Dieser NPC wirkt beschäftigt.",
+      "Daniel starrt seit 47 Minuten auf zwei fast identische Lilatöne.",
+      "Er ist überzeugt, dass einer deutlich besser ist.",
+      "Komm lieber später wieder."
+    ]
+  ]
+}

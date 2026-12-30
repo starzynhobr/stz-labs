@@ -1,0 +1,115 @@
+{
+  "sheet": "Ficha de personaje",
+  "job": "Clase",
+  "guild": "Gremio",
+  "mission": "Misión actual",
+  "goal": "Terminar los proyectos que empecé",
+  "procrastinate": "Dejar de procrastinar",
+  "passives": "Habilidades pasivas",
+  "inventory": "Inventario",
+  "roles": [
+    "Aventurero",
+    "Explorador",
+    "Curioso"
+  ],
+  "skills": [
+    "Empezar otro proyecto",
+    "Probar sin miedo",
+    "Entrar al juego y editar la interfaz",
+    "Mover un píxel más",
+    "Abrir 37 pestañas para cerrar una",
+    "Ponerle nombre antes de programar",
+    "Convertir un hobby en un dominio",
+    "Ignorar la misión principal"
+  ],
+  "descriptions": [
+    "Traduce archivos XML para juegos.",
+    "Letras sincronizadas en tu escritorio.",
+    "Nueve plugins en un solo lugar.",
+    "Herramientas para organizar PDF."
+  ],
+  "again": "Volver a hablar",
+  "skip": "Saltar",
+  "log": "Diálogos descubiertos",
+  "rare": "Diálogo raro",
+  "legend": "Diálogo legendario",
+  "frame": "Marco dorado desbloqueado",
+  "confirm": "Guardar en el diario",
+  "photo": "Alternar foto y pixel art",
+  "pause": "Pausar",
+  "resume": "Reanudar",
+  "next": "Siguiente habilidad",
+  "wait": "¡Eh, con calma!",
+  "charm": "Bigote equipado. +10 de carisma.",
+  "tomorrow": "¡Misión actualizada! Empiezo mañana.",
+  "reset": "Volvemos al plan original.",
+  "night": "¿Tú tampoco duermes?",
+  "welcome": "Mira quién volvió. ¿Viniste a ver si terminé ese proyecto? Yo también.",
+  "mage": "Aspecto secreto · Mago de la terminal",
+  "normal": "Aspecto original equipado.",
+  "side": "Misión secundaria",
+  "purple": "¿Qué morado?",
+  "help": "Llevo 47 minutos. Ayúdame.",
+  "answer": "¡Ese mismo! Es el que ya tenía.",
+  "other": "Bien. Ahora toca probar el tema claro.",
+  "close": "Cerrar",
+  "secret": "Investigar brillo",
+  "name": "Cambiar nombre",
+  "swap": "Cambiar clase",
+  "stories": [
+    [
+      "Era solo|un hobby.",
+      "Todavía lo es. Ahora tiene dominio propio.",
+      "Hola, soy Daniel. Me gusta jugar, escuchar música y dedicar demasiado tiempo a resolver problemas que yo mismo inventé.",
+      "A veces creo cosas por necesidad, otras por diversión o porque quería hacerlo a mi manera.",
+      "STZ Labs es donde guardo un poco de todo eso. Estás en tu casa. :)"
+    ],
+    [
+      "Solo era|un color.",
+      "Ahora tenemos un editor de interfaces.",
+      "Soy Daniel y me cuesta dejar las cosas como están.",
+      "A veces abro una aplicación, echo de menos una función y acabo buscando cómo crear la mía.",
+      "Aquí tienes algunas de las consecuencias."
+    ],
+    [
+      "Debería estar|jugando.",
+      "De hecho, así empezó todo.",
+      "Hola, soy Daniel. O Starzynho, según dónde me hayas conocido.",
+      "Me gustan esos juegos cuyas horas prefiero no consultar en Steam.",
+      "Crear herramientas para juegos se convirtió en otro pasatiempo. Ahora tengo dos motivos para trasnochar."
+    ],
+    [
+      "Cinco minutos|más.",
+      "Eso dije hace tres horas.",
+      "Hay quien colecciona monedas o libros. Yo colecciono proyectos a medias.",
+      "Algunos llegan aquí. Otros descansan en una carpeta esperando su momento.",
+      "Por cierto, soy Daniel. Bienvenido al laboratorio. :)"
+    ],
+    [
+      "¿Se podrá|hacer?",
+      "Esa pregunta me ha costado muchas noches.",
+      "Soy Daniel y me gusta aprender cosas nuevas, sobre todo cuando se me ocurre algo disparatado.",
+      "He probado programación, diseño, animación, modelado 3D y desarrollo de juegos. Sigo explorando."
+    ],
+    [
+      "Seguro que|ya existe.",
+      "Pero yo también quería hacerlo.",
+      "Hola, soy Daniel. Suelo pasar semanas creando algo que podría descargar en cinco minutos.",
+      "Al menos aprendo algo por el camino. Y si a alguien le sirve, mejor todavía."
+    ],
+    [
+      "Ah, tú|otra vez.",
+      "¿Ya agotaste todos los diálogos?",
+      "Aún no tengo una misión secundaria para ti.",
+      "Mira mi inventario, quizá encuentres algo útil.",
+      "Vuelve luego. Seguramente estaré haciendo otra cosa."
+    ],
+    [
+      "…",
+      "Este NPC parece ocupado.",
+      "Llevas 47 minutos viendo cómo Daniel mira dos tonos de morado casi idénticos.",
+      "Parece convencido de que uno es claramente superior.",
+      "Mejor vuelve después."
+    ]
+  ]
+}

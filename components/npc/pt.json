@@ -1,0 +1,119 @@
+{
+  "sheet": "Ficha de personagem",
+  "job": "Classe",
+  "guild": "Guilda",
+  "mission": "Missão atual",
+  "goal": "Terminar os projetos que comecei",
+  "procrastinate": "Parar de procrastinar",
+  "passives": "Habilidades passivas",
+  "inventory": "Inventário",
+  "roles": [
+    "Aventureiro",
+    "Explorador",
+    "Curioso"
+  ],
+  "skills": [
+    "Começar outro projeto",
+    "Não ter medo de testar",
+    "Entrar no jogo e editar a UI",
+    "Mudar só mais um pixel",
+    "Abrir 37 abas pra fechar uma",
+    "Dar nome antes de ter código",
+    "Transformar hobby em domínio",
+    "Ignorar a missão principal"
+  ],
+  "descriptions": [
+    "Tradução de arquivos XML para jogos.",
+    "Letras sincronizadas no desktop.",
+    "Nove plugins em um só lugar.",
+    "Ferramentas para organizar PDFs."
+  ],
+  "again": "Conversar novamente",
+  "skip": "Pular",
+  "log": "Diálogos descobertos",
+  "rare": "Diálogo raro",
+  "legend": "Diálogo lendário",
+  "frame": "Moldura dourada desbloqueada",
+  "confirm": "Guardar no diário",
+  "photo": "Alternar foto e pixel art",
+  "pause": "Pausar",
+  "resume": "Retomar",
+  "next": "Próxima habilidade",
+  "wait": "Ô rapaz, calma lá.",
+  "charm": "Bigode equipado. +10 de carisma.",
+  "tomorrow": "Missão atualizada! Começo amanhã.",
+  "reset": "Voltamos ao plano original.",
+  "night": "Tu também não dorme não?",
+  "welcome": "Olha quem voltou. Veio ver se terminei aquele projeto? Eu também.",
+  "mage": "Visual secreto · Mago do terminal",
+  "normal": "Visual original equipado.",
+  "side": "Missão secundária",
+  "purple": "Qual roxo?",
+  "help": "Já faz 47 minutos. Me ajuda aqui.",
+  "answer": "Era esse mesmo! Era o que já tava aqui.",
+  "other": "Boa. Agora só falta testar no tema claro.",
+  "close": "Fechar",
+  "secret": "Investigar brilho",
+  "name": "Trocar nome",
+  "swap": "Trocar classe",
+  "stories": [
+    [
+      "Era pra ser|só um hobby.",
+      "Ainda é. Só que agora tem domínio próprio.",
+      "Oi, sou o Daniel. Gosto de jogar, ouvir música e passar uma quantidade questionável de tempo resolvendo problemas que eu mesmo inventei.",
+      "Às vezes crio coisas por necessidade, às vezes por diversão e outras só porque queria fazer do meu jeito.",
+      "O STZ Labs é o cantinho onde reúno um pouco de tudo isso.",
+      "Fica à vontade pra explorar. :)"
+    ],
+    [
+      "Era só mudar|uma cor.",
+      "Agora temos um editor de interfaces.",
+      "Meu nome é Daniel e tenho uma pequena dificuldade em deixar as coisas como estão.",
+      "Às vezes abro um programa, penso que poderia ter alguma funcionalidade diferente e, quando percebo, já estou pesquisando como fazer o meu próprio.",
+      "Alguns desses acontecimentos estão disponíveis neste site."
+    ],
+    [
+      "Eu deveria|estar jogando.",
+      "Inclusive, foi assim que tudo começou.",
+      "Oi, sou o Daniel. Ou Starzynho, dependendo de onde você me conhece.",
+      "Sempre gostei de jogos, principalmente daqueles que consomem uma quantidade de horas que prefiro não consultar na Steam.",
+      "Em algum momento, criar coisas relacionadas aos jogos virou outro passatempo.",
+      "Agora tenho dois motivos pra dormir tarde."
+    ],
+    [
+      "Só mais cinco|minutinhos.",
+      "Disse eu, três horas atrás.",
+      "Tem gente que coleciona moedas, outras pessoas colecionam livros. Eu aparentemente coleciono projetos em andamento.",
+      "Alguns chegam até aqui. Outros estão descansando em alguma pasta do meu computador, aguardando o momento certo.",
+      "Sou o Daniel, aliás. Bem-vindo ao laboratório. :)"
+    ],
+    [
+      "Será que|dá pra fazer?",
+      "Essa pergunta já me custou várias madrugadas.",
+      "Sou o Daniel e gosto de aprender coisas novas, principalmente quando existe alguma ideia completamente aleatória envolvida.",
+      "Já me aventurei por programação, design, animação, modelagem 3D e desenvolvimento de jogos.",
+      "Ainda estou descobrindo o que mais dá pra fazer."
+    ],
+    [
+      "Provavelmente|já existe.",
+      "Mas eu queria fazer também.",
+      "Oi, sou o Daniel. Tenho esse costume de gastar algumas semanas desenvolvendo algo que poderia ter baixado em cinco minutos.",
+      "Pelo menos aprendo alguma coisa no caminho.",
+      "E se o resultado acabar sendo útil pra mais alguém, melhor ainda."
+    ],
+    [
+      "Ah, você|de novo.",
+      "Já esgotou todas as opções de diálogo?",
+      "Infelizmente, ainda não tenho nenhuma missão secundária pra te oferecer.",
+      "Mas pode dar uma olhada no meu inventário. Talvez encontre alguma coisa útil por lá.",
+      "Volte depois. Provavelmente estarei trabalhando em outra coisa."
+    ],
+    [
+      "…",
+      "Este NPC parece estar ocupado.",
+      "Você observa Daniel encarando duas tonalidades de roxo praticamente idênticas há 47 minutos.",
+      "Ele parece acreditar que uma delas é claramente superior.",
+      "Talvez seja melhor voltar mais tarde."
+    ]
+  ]
+}

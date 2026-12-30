@@ -1,0 +1,115 @@
+{
+  "sheet": "Character sheet",
+  "job": "Class",
+  "guild": "Guild",
+  "mission": "Current quest",
+  "goal": "Finish the projects I started",
+  "procrastinate": "Stop procrastinating",
+  "passives": "Passive skills",
+  "inventory": "Inventory",
+  "roles": [
+    "Adventurer",
+    "Explorer",
+    "Tinkerer"
+  ],
+  "skills": [
+    "Start another project",
+    "Try things without fear",
+    "Log in and edit the UI",
+    "Move just one more pixel",
+    "Open 37 tabs to close one",
+    "Name it before I code it",
+    "Turn a hobby into a domain",
+    "Ignore the main quest"
+  ],
+  "descriptions": [
+    "Translate XML files for games.",
+    "Synced lyrics on your desktop.",
+    "Nine plugins in one place.",
+    "Tools for organizing PDFs."
+  ],
+  "again": "Talk again",
+  "skip": "Skip",
+  "log": "Dialogues found",
+  "rare": "Rare dialogue",
+  "legend": "Legendary dialogue",
+  "frame": "Golden frame unlocked",
+  "confirm": "Save to journal",
+  "photo": "Switch photo and pixel art",
+  "pause": "Pause",
+  "resume": "Resume",
+  "next": "Next skill",
+  "wait": "Whoa, easy there.",
+  "charm": "Mustache equipped. +10 charisma.",
+  "tomorrow": "Quest updated! Starting tomorrow.",
+  "reset": "Back to the original plan.",
+  "night": "You don’t sleep either?",
+  "welcome": "Look who’s back. Checking if I finished that project? Me too.",
+  "mage": "Secret outfit · Terminal wizard",
+  "normal": "Original outfit equipped.",
+  "side": "Side quest",
+  "purple": "Which purple?",
+  "help": "It’s been 47 minutes. Help me out.",
+  "answer": "Exactly! That’s the one I already had.",
+  "other": "Nice. Now to try it in light mode.",
+  "close": "Close",
+  "secret": "Investigate sparkle",
+  "name": "Toggle name",
+  "swap": "Change class",
+  "stories": [
+    [
+      "It was just|a hobby.",
+      "It still is. Now it has a domain name.",
+      "Hi, I’m Daniel. I like games, music and spending a questionable amount of time solving problems I made up myself.",
+      "Sometimes I build things out of necessity, sometimes for fun, sometimes just to do it my way.",
+      "STZ Labs is where I keep a bit of everything. Make yourself at home. :)"
+    ],
+    [
+      "Just change|one color.",
+      "Now we have a UI editor.",
+      "I’m Daniel and I have a little trouble leaving things alone.",
+      "Sometimes I open an app, wish it had one more feature and catch myself looking up how to build my own.",
+      "A few of those incidents are available here."
+    ],
+    [
+      "I should be|gaming.",
+      "That’s actually how this started.",
+      "Hi, I’m Daniel. Or Starzynho, depending on where we met.",
+      "I like games that take up more hours than I care to check on Steam.",
+      "Somewhere along the way, making tools for games became another hobby. Now I have two reasons to stay up late."
+    ],
+    [
+      "Five more|minutes.",
+      "That was three hours ago.",
+      "Some people collect coins. Others collect books. Apparently I collect unfinished projects.",
+      "Some make it here. The others are resting in a folder on my computer, waiting for the right moment.",
+      "I’m Daniel, by the way. Welcome to the lab. :)"
+    ],
+    [
+      "Could I|build that?",
+      "That question has cost me a lot of sleep.",
+      "I’m Daniel. I love learning something new, especially when a completely random idea is involved.",
+      "I’ve tried coding, design, animation, 3D modeling and making games. I’m still finding out what else I can do."
+    ],
+    [
+      "It probably|exists.",
+      "But I wanted to make one too.",
+      "Hi, I’m Daniel. I have a habit of spending weeks building something I could have downloaded in five minutes.",
+      "At least I learn something along the way. If someone else finds it useful, even better."
+    ],
+    [
+      "Oh, you|again.",
+      "Already tried every dialogue option?",
+      "I’m afraid I don’t have a side quest for you yet.",
+      "Have a look in my inventory. You might find something useful.",
+      "Come back later. I’ll probably be working on something else."
+    ],
+    [
+      "…",
+      "This NPC seems busy.",
+      "You watch Daniel stare at two nearly identical shades of purple for 47 minutes.",
+      "He seems convinced one is clearly superior.",
+      "Maybe come back later."
+    ]
+  ]
+}

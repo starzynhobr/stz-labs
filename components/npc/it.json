@@ -1,0 +1,115 @@
+{
+  "sheet": "Scheda personaggio",
+  "job": "Classe",
+  "guild": "Gilda",
+  "mission": "Missione attuale",
+  "goal": "Finire i progetti iniziati",
+  "procrastinate": "Smettere di rimandare",
+  "passives": "Abilità passive",
+  "inventory": "Inventario",
+  "roles": [
+    "Avventuriero",
+    "Esploratore",
+    "Curioso"
+  ],
+  "skills": [
+    "Iniziare un altro progetto",
+    "Provare senza paura",
+    "Entrare in gioco e cambiare la UI",
+    "Spostare ancora un pixel",
+    "Aprire 37 schede per chiuderne una",
+    "Il nome prima del codice",
+    "Dare un dominio a un hobby",
+    "Ignorare la missione principale"
+  ],
+  "descriptions": [
+    "Traduzione di file XML per giochi.",
+    "Testi sincronizzati sul desktop.",
+    "Nove plugin in un unico posto.",
+    "Strumenti per organizzare i PDF."
+  ],
+  "again": "Parla ancora",
+  "skip": "Salta",
+  "log": "Dialoghi scoperti",
+  "rare": "Dialogo raro",
+  "legend": "Dialogo leggendario",
+  "frame": "Cornice dorata sbloccata",
+  "confirm": "Salva nel diario",
+  "photo": "Alterna foto e pixel art",
+  "pause": "Pausa",
+  "resume": "Riprendi",
+  "next": "Abilità successiva",
+  "wait": "Ehi, con calma!",
+  "charm": "Baffi equipaggiati. +10 carisma.",
+  "tomorrow": "Missione aggiornata! Inizio domani.",
+  "reset": "Torniamo al piano originale.",
+  "night": "Neanche tu dormi?",
+  "welcome": "Eccoti. Vuoi vedere se ho finito quel progetto? Anch’io.",
+  "mage": "Aspetto segreto · Mago del terminale",
+  "normal": "Aspetto originale equipaggiato.",
+  "side": "Missione secondaria",
+  "purple": "Quale viola?",
+  "help": "Sono 47 minuti. Aiutami.",
+  "answer": "Esatto! Era già questo.",
+  "other": "Bene. Ora proviamo il tema chiaro.",
+  "close": "Chiudi",
+  "secret": "Esamina il bagliore",
+  "name": "Cambia nome",
+  "swap": "Cambia classe",
+  "stories": [
+    [
+      "Solo un|hobby.",
+      "Lo è ancora. Ora ha un dominio tutto suo.",
+      "Ciao, sono Daniel. Mi piace giocare, ascoltare musica e passare un tempo sospetto a risolvere problemi che ho inventato io.",
+      "Creo cose per necessità, per divertimento o per farle a modo mio.",
+      "STZ Labs è il mio angolino per raccoglierle. Dai un’occhiata. :)"
+    ],
+    [
+      "Solo un|colore.",
+      "Ora abbiamo un editor di interfacce.",
+      "Sono Daniel e faccio fatica a lasciare le cose come stanno.",
+      "Apro un’app, penso a una funzione che manca e finisco per cercare come crearne una mia.",
+      "Qui trovi qualche risultato."
+    ],
+    [
+      "Dovrei|giocare.",
+      "In effetti è iniziato tutto così.",
+      "Ciao, sono Daniel. O Starzynho, dipende da dove ci siamo conosciuti.",
+      "Adoro quei giochi di cui preferisco non vedere le ore su Steam.",
+      "Creare strumenti per i giochi è diventato un altro hobby. Ora ho due motivi per fare tardi."
+    ],
+    [
+      "Ancora cinque|minuti.",
+      "L’ho detto tre ore fa.",
+      "C’è chi colleziona monete, chi libri. Io colleziono progetti in corso.",
+      "Alcuni arrivano qui. Altri aspettano in una cartella sul computer.",
+      "A proposito, sono Daniel. Benvenuto in laboratorio. :)"
+    ],
+    [
+      "Si può|fare?",
+      "Questa domanda mi è costata parecchie notti.",
+      "Sono Daniel. Adoro imparare cose nuove, soprattutto quando mi viene un’idea assurda.",
+      "Ho provato programmazione, design, animazione, modellazione 3D e sviluppo di giochi. Continuo a esplorare."
+    ],
+    [
+      "Esiste già,|forse.",
+      "Ma volevo farlo anch’io.",
+      "Ciao, sono Daniel. Passo settimane a creare cose che potrei scaricare in cinque minuti.",
+      "Almeno imparo qualcosa. Se poi torna utile ad altri, ancora meglio."
+    ],
+    [
+      "Ah, di|nuovo tu.",
+      "Hai già esaurito i dialoghi?",
+      "Non ho ancora missioni secondarie per te.",
+      "Guarda nel mio inventario. Forse c’è qualcosa di utile.",
+      "Torna dopo. Probabilmente starò già facendo altro."
+    ],
+    [
+      "…",
+      "Questo NPC sembra occupato.",
+      "Daniel fissa due tonalità di viola quasi identiche da 47 minuti.",
+      "Sembra convinto che una sia nettamente superiore.",
+      "Meglio ripassare dopo."
+    ]
+  ]
+}

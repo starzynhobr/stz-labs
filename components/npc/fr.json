@@ -1,0 +1,115 @@
+{
+  "sheet": "Fiche de personnage",
+  "job": "Classe",
+  "guild": "Guilde",
+  "mission": "Quête actuelle",
+  "goal": "Finir les projets commencés",
+  "procrastinate": "Arrêter de procrastiner",
+  "passives": "Talents passifs",
+  "inventory": "Inventaire",
+  "roles": [
+    "Aventurier",
+    "Explorateur",
+    "Curieux"
+  ],
+  "skills": [
+    "Lancer un autre projet",
+    "Oser essayer",
+    "Jouer et modifier l’interface",
+    "Déplacer un dernier pixel",
+    "Ouvrir 37 onglets pour en fermer un",
+    "Trouver le nom avant le code",
+    "Offrir un domaine à un hobby",
+    "Ignorer la quête principale"
+  ],
+  "descriptions": [
+    "Traduction de fichiers XML de jeux.",
+    "Paroles synchronisées sur le bureau.",
+    "Neuf plugins au même endroit.",
+    "Des outils pour organiser les PDF."
+  ],
+  "again": "Reparler",
+  "skip": "Passer",
+  "log": "Dialogues trouvés",
+  "rare": "Dialogue rare",
+  "legend": "Dialogue légendaire",
+  "frame": "Cadre doré débloqué",
+  "confirm": "Ajouter au journal",
+  "photo": "Alterner photo et pixel art",
+  "pause": "Pause",
+  "resume": "Reprendre",
+  "next": "Talent suivant",
+  "wait": "Hé, doucement !",
+  "charm": "Moustache équipée. +10 en charisme.",
+  "tomorrow": "Nouvelle quête ! Je commence demain.",
+  "reset": "Retour au plan initial.",
+  "night": "Toi non plus tu ne dors pas ?",
+  "welcome": "Te revoilà. Tu viens voir si j’ai fini ce projet ? Moi aussi.",
+  "mage": "Tenue secrète · Mage du terminal",
+  "normal": "Tenue originale équipée.",
+  "side": "Quête annexe",
+  "purple": "Quel violet ?",
+  "help": "Ça fait 47 minutes. Aide-moi.",
+  "answer": "Oui ! C’était déjà celui-là.",
+  "other": "Bien. Reste à tester le thème clair.",
+  "close": "Fermer",
+  "secret": "Examiner la lueur",
+  "name": "Changer de nom",
+  "swap": "Changer de classe",
+  "stories": [
+    [
+      "Juste un|passe-temps.",
+      "Ça l’est toujours. Avec son propre nom de domaine.",
+      "Salut, moi c’est Daniel. J’aime jouer, écouter de la musique et passer un temps fou à résoudre des problèmes que j’ai inventés.",
+      "Je crée des choses par nécessité, pour le plaisir ou pour les faire à ma façon.",
+      "STZ Labs, c’est mon petit coin pour partager tout ça. :)"
+    ],
+    [
+      "Juste une|couleur.",
+      "Résultat, un éditeur d’interfaces.",
+      "Moi c’est Daniel. J’ai du mal à laisser les choses telles quelles.",
+      "J’ouvre une appli, je pense à une fonction qui manque et je me retrouve à chercher comment créer la mienne.",
+      "Quelques exemples sont ici."
+    ],
+    [
+      "Je devrais|jouer.",
+      "C’est comme ça que tout a commencé.",
+      "Moi c’est Daniel, ou Starzynho selon l’endroit où on s’est croisés.",
+      "J’aime les jeux dont je préfère ignorer le compteur d’heures sur Steam.",
+      "Créer des outils pour ces jeux est devenu un autre loisir. Deux raisons de me coucher tard."
+    ],
+    [
+      "Encore cinq|minutes.",
+      "C’était il y a trois heures.",
+      "Certains collectionnent les pièces, d’autres les livres. Moi, les projets en cours.",
+      "Certains arrivent ici. Les autres attendent dans un dossier sur mon ordi.",
+      "Au fait, je suis Daniel. Bienvenue au labo. :)"
+    ],
+    [
+      "C’est|faisable ?",
+      "Cette question m’a coûté pas mal de nuits.",
+      "Moi c’est Daniel. J’aime apprendre, surtout quand une idée bizarre me vient.",
+      "J’ai essayé le code, le design, l’animation, la 3D et les jeux. Je continue à explorer."
+    ],
+    [
+      "Ça existe|sûrement.",
+      "Mais je voulais le faire aussi.",
+      "Salut, je suis Daniel. Je passe parfois des semaines à créer ce que je pourrais télécharger en cinq minutes.",
+      "Au moins, j’apprends. Si ça sert à quelqu’un, tant mieux."
+    ],
+    [
+      "Ah, encore|toi.",
+      "Déjà épuisé les dialogues ?",
+      "Je n’ai pas encore de quête pour toi.",
+      "Regarde dans mon inventaire. Tu trouveras peut-être quelque chose.",
+      "Repasse plus tard, je serai sans doute sur un autre projet."
+    ],
+    [
+      "…",
+      "Ce PNJ semble occupé.",
+      "Voilà 47 minutes que Daniel fixe deux violets presque identiques.",
+      "Il est persuadé que l’un est nettement supérieur.",
+      "Mieux vaut revenir plus tard."
+    ]
+  ]
+}

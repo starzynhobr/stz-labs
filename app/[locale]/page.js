@@ -1,3 +1,4 @@
+import Author from '../../components/npc/Author';
 import ProjectGrid from '../../components/ProjectGrid';
 import GameProjects from '../../components/GameProjects';
 import FreeTools from '../../components/FreeTools';
@@ -73,6 +74,7 @@ export default async function Home({ params }) {
                     <Philosophy />
                     <StatusTimeline entries={latestPerProject(changelog.filter((entry) => !discontinuedSlugs.has(entry.slug)), 5)} />
                 </div>
+                <Author locale={locale} />
             </div>
         </main>
     );
