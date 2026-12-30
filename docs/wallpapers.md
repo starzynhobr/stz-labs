@@ -9,6 +9,6 @@ Execute `node scripts/wallpapers.mjs` antes do build para copiar os originais de
 
 ## Produção
 
-Para GitHub Releases, anexe os MP4 gerados pelo script a uma release pública mantendo os nomes. Configure `WALLPAPER_ASSET_BASE` na Vercel com a URL da pasta, por exemplo `https://github.com/starzynhobr/stz-labs/releases/download/wallpapers-v1/`. Também pode ser um bucket HTTPS que devolva os arquivos com Content-Disposition attachment. Verifique os links e faça um novo build. A página é estática. Sem essa variável, a Vercel omite os botões dos MP4 e conserva os links do Workshop.
+Na Vercel, o catálogo usa a release pública wallpapers-v1 do repositório starzynhobr/stz-labs. Para trocar de release ou usar um bucket HTTPS, defina WALLPAPER_ASSET_BASE com a URL da pasta e faça um novo build. Mantenha os nomes dos MP4. O endereço curto /wallpapers segue o idioma do navegador.
 
 O evento `Wallpaper download` no Vercel Analytics registra a intenção de baixar por slug e formato. O servidor de arquivos é a fonte para medir transferências realizadas.

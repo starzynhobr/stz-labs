@@ -91,6 +91,14 @@ export function proxy(request) {
         );
     }
 
+    if (pathname === '/wallpapers' || pathname.startsWith('/wallpapers/')) {
+        const target = request.nextUrl.clone();
+        target.pathname = '/' + pickLocale(request.headers.get('accept-language')) + pathname;
+        const response = NextResponse.redirect(target, 307);
+        response.headers.set('Vary', 'Accept-Language');
+        return response;
+    }
+
     const exact = LEGACY_EXACT[pathname];
     if (exact) {
         return NextResponse.redirect(new URL(exact, request.url), 308);

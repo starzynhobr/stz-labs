@@ -34,7 +34,8 @@ export async function generateMetadata({ params }) {
 function downloadUrl(item, device) {
     if (!item[device]) return null;
     const file = assetName(item, device);
-    const base = process.env.WALLPAPER_ASSET_BASE;
+    const base = process.env.WALLPAPER_ASSET_BASE || (process.env.VERCEL &&
+        'https://github.com/starzynhobr/stz-labs/releases/download/wallpapers-v1/');
     if (base) return new URL(file, base.replace(/\/+$/, '') + '/').href;
     if (!process.env.VERCEL && existsSync(join(process.cwd(), 'public/downloads/wallpapers', file)))
         return '/downloads/wallpapers/' + file;
