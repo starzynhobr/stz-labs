@@ -820,6 +820,7 @@ const allProjects = [
     },
     {
         slug: 'stz-ai-chat-optimizer',
+        hidden: true,
         layoutType: 'bento',
         priority: 6,
         maturity: 'stable',
