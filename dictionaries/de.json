@@ -363,43 +363,7 @@
   "lyrics_overlay": {
     "title": "STZ Lyrics Overlay",
     "description": "Der Text des laufenden Songs, animiert auf deinem Desktop, Wort für Wort. Funktioniert mit Spotify, Browsern und anderen Playern, die in der Windows-Mediensteuerung erscheinen.",
-    "btn_github": "Auf GitHub ansehen",
-    "features": {
-      "overlay_title": "Sechs Modi",
-      "overlay_desc": "Kinetisch, Karaoke, Terminal, Kontext, Detailliert und Minimal. Jeder merkt sich seinen Platz auf dem Bildschirm.",
-      "sync_title": "Wort für Wort",
-      "sync_desc": "Nutzt das echte Timing jedes Wortes, wenn LRCLIB es kennt, und lehnt Texte ab, die zu einer anderen Version des Songs gehören.",
-      "controls_title": "Farbe, die mitgeht",
-      "controls_desc": "Der Akzent folgt dem Albumcover, deinem Hintergrundbild, auch einem animierten, oder einer festen Farbe.",
-      "presets_title": "Wo du willst",
-      "presets_desc": "In der Vorschau verschieben, den Monitor wählen und Klicks an die Fenster dahinter durchlassen.",
-      "smoothing_title": "Offline bereit",
-      "smoothing_desc": "Bereits gespielte Songtexte bleiben auf deinem PC gespeichert und öffnen sich sofort.",
-      "cache_title": "Immer aktuell",
-      "cache_desc": "Die App meldet neue Versionen und aktualisiert sich mit einem Klick. In sieben Sprachen."
-    },
-    "specs": {
-      "version": "Aktuelle Version",
-      "platform": "Plattform",
-      "language": "Sprache",
-      "media": "Mediensitzung",
-      "api": "API",
-      "license": "Lizenz"
-    },
-    "showcase": {
-      "cover_kicker": "Kinetischer Modus",
-      "cover_title": "Jede Zeile wird zum Poster",
-      "cover_desc": "Die Wörter kommen mit der Stimme, und die stärksten werden hervorgehoben.",
-      "screenshot_1_kicker": "13 Kompositionen",
-      "screenshot_1_title": "Nie zweimal hintereinander dasselbe Bild",
-      "screenshot_1_desc": "Farbige Streifen, ein riesiges Wort, eine Zeile im Bogen, ein Wort nach dem anderen. Sie wechseln sich während des Songs von selbst ab.",
-      "screenshot_2_kicker": "Lebendige Farbe",
-      "screenshot_2_title": "Passt zu deinem Hintergrundbild",
-      "screenshot_2_desc": "Die App liest die Farbe hinter dem Text und passt Akzent und Schatten an, damit er lesbar bleibt.",
-      "screenshot_3_kicker": "Einstellungen",
-      "screenshot_3_title": "Erst sehen, dann entscheiden",
-      "screenshot_3_desc": "Die Vorschau zeigt den echten Songtext, und jede Änderung gilt sofort und lässt sich rückgängig machen."
-    }
+    "btn_github": "Auf GitHub ansehen"
   },
   "csv_converter": {
     "title": "STZ CSV Converter",

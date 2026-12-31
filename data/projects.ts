@@ -506,10 +506,11 @@ const allProjects = [
         detailLabelKey: 'cards.btn_details',
         downloadLabelKey: 'cards.btn_download',
         detail: {
+            customPage: 'lyrics',
             meta: {
                 title: 'STZ Lyrics Overlay | STZ LABS',
                 description:
-                    'Letra animada na área de trabalho do Windows, palavra por palavra, para Spotify e outros players. Seis modos, cor que segue o papel de parede e atualização automática.',
+                    'Letra animada na área de trabalho do Windows, palavra por palavra, com visualizador de áudio, controles na barra de tarefas e temas prontos. Para Spotify e outros players.',
                 ogDescription:
                     'Letra animada na área de trabalho do Windows, palavra por palavra.',
             },
@@ -520,114 +521,6 @@ const allProjects = [
                 githubUrl: 'https://github.com/starzynhobr/stzlyrics-python',
                 githubLabelKey: 'lyrics_overlay.btn_github',
             },
-            demoVideo: {
-                src: '/videos/stz-lyrics-overlay/{locale}.mp4',
-                poster: '/videos/stz-lyrics-overlay/{locale}.jpg',
-                label: {
-                    pt: 'Demonstração do STZ Lyrics Overlay: a letra muda de composição e de cor no ritmo da música',
-                    en: 'STZ Lyrics Overlay demo: lyrics change composition and colour with the beat',
-                    es: 'Demostración de STZ Lyrics Overlay: la letra cambia de composición y color al ritmo de la música',
-                    fr: 'Démo de STZ Lyrics Overlay : les paroles changent de composition et de couleur en rythme',
-                    de: 'Demo von STZ Lyrics Overlay: Der Songtext wechselt Komposition und Farbe im Takt',
-                    it: 'Demo di STZ Lyrics Overlay: il testo cambia composizione e colore a ritmo di musica',
-                },
-            },
-            showcase: [
-                {
-                    image: '/images/projects/stz-lyrics-overlay/v2/{locale}/cover.webp',
-                    alt: {
-                        pt: 'Letra com destaque rosa sobre uma cidade chuvosa',
-                        en: 'Lyrics with a pink highlight over a rainy city',
-                        es: 'Letra con destacado rosa sobre una ciudad lluviosa',
-                        fr: 'Paroles avec un accent rose sur une ville pluvieuse',
-                        de: 'Songtext mit rosa Akzent über einer verregneten Stadt',
-                        it: 'Testo con accento rosa su una città piovosa',
-                    },
-                    kickerKey: 'lyrics_overlay.showcase.cover_kicker',
-                    titleKey: 'lyrics_overlay.showcase.cover_title',
-                    descriptionKey: 'lyrics_overlay.showcase.cover_desc',
-                    align: 'image-left',
-                },
-                {
-                    image: '/images/projects/stz-lyrics-overlay/v2/{locale}/kinetic.webp',
-                    alt: {
-                        pt: 'Letra em tiras coloridas inclinadas sobre um pôr do sol',
-                        en: 'Lyrics on tilted strips of colour over a sunset',
-                        es: 'Letra en tiras de color inclinadas sobre una puesta de sol',
-                        fr: 'Paroles sur des bandes colorées inclinées devant un coucher de soleil',
-                        de: 'Songtext auf schrägen Farbstreifen vor einem Sonnenuntergang',
-                        it: 'Testo su strisce colorate inclinate davanti a un tramonto',
-                    },
-                    kickerKey: 'lyrics_overlay.showcase.screenshot_1_kicker',
-                    titleKey: 'lyrics_overlay.showcase.screenshot_1_title',
-                    descriptionKey: 'lyrics_overlay.showcase.screenshot_1_desc',
-                    align: 'image-right',
-                },
-                {
-                    image: '/images/projects/stz-lyrics-overlay/v2/{locale}/color.webp',
-                    alt: {
-                        pt: 'Letra com destaque verde-água combinando com a aurora do fundo',
-                        en: 'Lyrics with a teal highlight matching the aurora behind them',
-                        es: 'Letra con destacado turquesa a juego con la aurora del fondo',
-                        fr: 'Paroles avec un accent turquoise assorti à l’aurore du fond',
-                        de: 'Songtext mit türkisem Akzent passend zum Polarlicht im Hintergrund',
-                        it: 'Testo con accento turchese abbinato all’aurora sullo sfondo',
-                    },
-                    kickerKey: 'lyrics_overlay.showcase.screenshot_2_kicker',
-                    titleKey: 'lyrics_overlay.showcase.screenshot_2_title',
-                    descriptionKey: 'lyrics_overlay.showcase.screenshot_2_desc',
-                    align: 'image-left',
-                },
-                {
-                    image: '/images/projects/stz-lyrics-overlay/v2/{locale}/settings.webp',
-                    alt: {
-                        pt: 'Janela de configurações com prévia da letra e escolha de monitor',
-                        en: 'Settings window with lyrics preview and monitor picker',
-                        es: 'Ventana de ajustes con vista previa de la letra y elección de monitor',
-                        fr: 'Fenêtre de réglages avec aperçu des paroles et choix de l’écran',
-                        de: 'Einstellungsfenster mit Songtext-Vorschau und Monitorauswahl',
-                        it: 'Finestra delle impostazioni con anteprima del testo e scelta del monitor',
-                    },
-                    kickerKey: 'lyrics_overlay.showcase.screenshot_3_kicker',
-                    titleKey: 'lyrics_overlay.showcase.screenshot_3_title',
-                    descriptionKey: 'lyrics_overlay.showcase.screenshot_3_desc',
-                    align: 'image-right',
-                },
-            ],
-            features: [
-                {
-                    titleKey: 'lyrics_overlay.features.overlay_title',
-                    descriptionKey: 'lyrics_overlay.features.overlay_desc',
-                },
-                {
-                    titleKey: 'lyrics_overlay.features.sync_title',
-                    descriptionKey: 'lyrics_overlay.features.sync_desc',
-                },
-                {
-                    titleKey: 'lyrics_overlay.features.controls_title',
-                    descriptionKey: 'lyrics_overlay.features.controls_desc',
-                },
-                {
-                    titleKey: 'lyrics_overlay.features.presets_title',
-                    descriptionKey: 'lyrics_overlay.features.presets_desc',
-                },
-                {
-                    titleKey: 'lyrics_overlay.features.smoothing_title',
-                    descriptionKey: 'lyrics_overlay.features.smoothing_desc',
-                },
-                {
-                    titleKey: 'lyrics_overlay.features.cache_title',
-                    descriptionKey: 'lyrics_overlay.features.cache_desc',
-                },
-            ],
-            specs: [
-                { labelKey: 'lyrics_overlay.specs.version', repoName: 'stzlyrics-python' },
-                { labelKey: 'lyrics_overlay.specs.platform', value: 'Windows 10/11' },
-                { labelKey: 'lyrics_overlay.specs.language', value: 'Python, TypeScript, Rust' },
-                { labelKey: 'lyrics_overlay.specs.media', value: 'GSMTC' },
-                { labelKey: 'lyrics_overlay.specs.api', value: 'LRCLIB' },
-                { labelKey: 'lyrics_overlay.specs.license', value: 'GPL-3.0 License' },
-            ],
         },
     },
     {

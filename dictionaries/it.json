@@ -365,43 +365,7 @@
   "lyrics_overlay": {
     "title": "STZ Lyrics Overlay",
     "description": "Il testo del brano in riproduzione, animato sul tuo desktop, parola per parola. Funziona con Spotify, i browser e gli altri lettori che compaiono nei controlli multimediali di Windows.",
-    "btn_github": "Vedi su GitHub",
-    "features": {
-      "overlay_title": "Sei modalità",
-      "overlay_desc": "Cinetica, Karaoke, Terminale, Contesto, Dettagliata e Minima. Ognuna ricorda il proprio posto sullo schermo.",
-      "sync_title": "Parola per parola",
-      "sync_desc": "Usa il tempo reale di ogni parola quando LRCLIB lo fornisce e scarta i testi di un'altra versione del brano.",
-      "controls_title": "Un colore che ti segue",
-      "controls_desc": "L'accento segue la copertina dell'album, lo sfondo, anche animato, o un colore fisso.",
-      "presets_title": "Dove vuoi tu",
-      "presets_desc": "Trascinalo nell'anteprima, scegli il monitor e lascia passare i clic alle finestre dietro.",
-      "smoothing_title": "Pronti offline",
-      "smoothing_desc": "I testi già riprodotti restano salvati sul PC e si aprono subito.",
-      "cache_title": "Sempre aggiornata",
-      "cache_desc": "L'app avvisa quando esce una nuova versione e si aggiorna con un clic. In sette lingue."
-    },
-    "specs": {
-      "version": "Versione Attuale",
-      "platform": "Piattaforma",
-      "language": "Linguaggio",
-      "media": "Sessione Multimediale",
-      "api": "API",
-      "license": "Licenza"
-    },
-    "showcase": {
-      "cover_kicker": "Modalità Cinetica",
-      "cover_title": "Ogni frase diventa un poster",
-      "cover_desc": "Le parole entrano con la voce e le più forti vengono messe in risalto.",
-      "screenshot_1_kicker": "13 composizioni",
-      "screenshot_1_title": "Mai la stessa schermata due volte di fila",
-      "screenshot_1_desc": "Strisce colorate, una parola gigante, una frase in curva, una parola alla volta. Si alternano da sole durante il brano.",
-      "screenshot_2_kicker": "Colore vivo",
-      "screenshot_2_title": "Si abbina al tuo sfondo",
-      "screenshot_2_desc": "L'app legge il colore dello sfondo e regola accento e ombra perché il testo resti leggibile.",
-      "screenshot_3_kicker": "Impostazioni",
-      "screenshot_3_title": "Guarda prima di decidere",
-      "screenshot_3_desc": "L'anteprima mostra il testo vero e ogni modifica vale subito, con la possibilità di annullare."
-    }
+    "btn_github": "Vedi su GitHub"
   },
   "csv_converter": {
     "title": "STZ CSV Converter",

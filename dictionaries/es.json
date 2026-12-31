@@ -365,43 +365,7 @@
   "lyrics_overlay": {
     "title": "STZ Lyrics Overlay",
     "description": "La letra de la canción que suena, animada en tu escritorio, palabra por palabra. Funciona con Spotify, el navegador y otros reproductores que aparecen en los controles multimedia de Windows.",
-    "btn_github": "Ver en GitHub",
-    "features": {
-      "overlay_title": "Seis modos",
-      "overlay_desc": "Cinético, Karaoke, Terminal, Contexto, Detallado y Mínimo. Cada uno recuerda su lugar en la pantalla.",
-      "sync_title": "Palabra por palabra",
-      "sync_desc": "Usa el tiempo real de cada palabra cuando LRCLIB lo tiene y rechaza letras de otra versión de la canción.",
-      "controls_title": "Color que te acompaña",
-      "controls_desc": "El destacado sigue la portada del álbum, tu fondo de pantalla, incluso animado, o un color fijo.",
-      "presets_title": "Donde tú quieras",
-      "presets_desc": "Arrástrala en la vista previa, elige el monitor y deja que los clics pasen a las ventanas de detrás.",
-      "smoothing_title": "Lista sin internet",
-      "smoothing_desc": "Las letras que ya sonaron quedan guardadas en tu PC y se abren al instante.",
-      "cache_title": "Siempre al día",
-      "cache_desc": "La aplicación avisa cuando hay una versión nueva y se actualiza con un clic. En siete idiomas."
-    },
-    "specs": {
-      "version": "Versión Actual",
-      "platform": "Plataforma",
-      "language": "Lenguaje",
-      "media": "Sesión Multimedia",
-      "api": "API",
-      "license": "Licencia"
-    },
-    "showcase": {
-      "cover_kicker": "Modo Cinético",
-      "cover_title": "Cada frase es un póster",
-      "cover_desc": "Las palabras entran con la voz y las más fuertes se destacan.",
-      "screenshot_1_kicker": "13 composiciones",
-      "screenshot_1_title": "Nunca la misma pantalla dos veces seguidas",
-      "screenshot_1_desc": "Tiras de color, una palabra gigante, una frase en curva, una palabra a la vez. Se alternan solas durante la canción.",
-      "screenshot_2_kicker": "Color vivo",
-      "screenshot_2_title": "Combina con tu fondo de pantalla",
-      "screenshot_2_desc": "La aplicación lee el color del fondo y ajusta el destacado y la sombra para que la letra siga siendo legible.",
-      "screenshot_3_kicker": "Ajustes",
-      "screenshot_3_title": "Míralo antes de decidir",
-      "screenshot_3_desc": "La vista previa muestra la letra real y cada cambio se aplica al momento, con opción de deshacer."
-    }
+    "btn_github": "Ver en GitHub"
   },
   "csv_converter": {
     "title": "STZ CSV Converter",

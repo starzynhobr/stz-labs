@@ -1,0 +1,320 @@
+{
+ "pt": {
+  "plugins": {
+   "visualizer": "Visualizador",
+   "playing": "Tocando agora",
+   "controls": "Controles"
+  },
+  "looks": {
+   "bars": "Barras",
+   "blocks": "Blocos",
+   "mirror": "Espelho",
+   "wave": "Onda",
+   "silk": "Seda",
+   "ridges": "Montanhas",
+   "sparks": "Faíscas",
+   "city": "Cidade",
+   "orbit": "Órbita"
+  },
+  "cards": {
+   "frame": "Moldura",
+   "poster": "Pôster",
+   "vinyl": "Vinil",
+   "ticket": "Ingresso",
+   "cassette": "Fita",
+   "strip": "Faixa"
+  },
+  "panels": {
+   "plain": "Só os ícones",
+   "pill": "Cápsula",
+   "tiles": "Blocos"
+  },
+  "buttons": {
+   "previous": "Faixa anterior",
+   "rewind": "Voltar 10 segundos",
+   "play": "Tocar",
+   "pause": "Pausar",
+   "forward": "Avançar 10 segundos",
+   "next": "Próxima faixa",
+   "quieter": "Diminuir volume",
+   "louder": "Aumentar volume",
+   "mute": "Silenciar",
+   "volume": "Volume"
+  },
+  "themes": {
+   "lyrics": "Só a letra",
+   "neon": "Neon",
+   "turntable": "Toca-discos",
+   "horizon": "Horizonte",
+   "mixtape": "Mixtape",
+   "party": "Festa",
+   "orbit": "Órbita",
+   "minimal": "Minimalista"
+  }
+ },
+ "en": {
+  "plugins": {
+   "visualizer": "Visualizer",
+   "playing": "Now playing",
+   "controls": "Controls"
+  },
+  "looks": {
+   "bars": "Bars",
+   "blocks": "Blocks",
+   "mirror": "Mirror",
+   "wave": "Wave",
+   "silk": "Silk",
+   "ridges": "Mountains",
+   "sparks": "Sparks",
+   "city": "City",
+   "orbit": "Orbit"
+  },
+  "cards": {
+   "frame": "Frame",
+   "poster": "Poster",
+   "vinyl": "Vinyl",
+   "ticket": "Ticket",
+   "cassette": "Cassette",
+   "strip": "Strip"
+  },
+  "panels": {
+   "plain": "Icons only",
+   "pill": "Capsule",
+   "tiles": "Tiles"
+  },
+  "buttons": {
+   "previous": "Previous track",
+   "rewind": "Back 10 seconds",
+   "play": "Play",
+   "pause": "Pause",
+   "forward": "Forward 10 seconds",
+   "next": "Next track",
+   "quieter": "Volume down",
+   "louder": "Volume up",
+   "mute": "Mute",
+   "volume": "Volume"
+  },
+  "themes": {
+   "lyrics": "Lyrics only",
+   "neon": "Neon",
+   "turntable": "Turntable",
+   "horizon": "Horizon",
+   "mixtape": "Mixtape",
+   "party": "Party",
+   "orbit": "Orbit",
+   "minimal": "Minimal"
+  }
+ },
+ "es": {
+  "plugins": {
+   "visualizer": "Visualizador",
+   "playing": "Sonando ahora",
+   "controls": "Controles"
+  },
+  "looks": {
+   "bars": "Barras",
+   "blocks": "Bloques",
+   "mirror": "Espejo",
+   "wave": "Onda",
+   "silk": "Seda",
+   "ridges": "Montañas",
+   "sparks": "Chispas",
+   "city": "Ciudad",
+   "orbit": "Órbita"
+  },
+  "cards": {
+   "frame": "Marco",
+   "poster": "Póster",
+   "vinyl": "Vinilo",
+   "ticket": "Entrada",
+   "cassette": "Casete",
+   "strip": "Franja"
+  },
+  "panels": {
+   "plain": "Solo iconos",
+   "pill": "Cápsula",
+   "tiles": "Bloques"
+  },
+  "buttons": {
+   "previous": "Pista anterior",
+   "rewind": "Retroceder 10 segundos",
+   "play": "Reproducir",
+   "pause": "Pausar",
+   "forward": "Avanzar 10 segundos",
+   "next": "Pista siguiente",
+   "quieter": "Bajar volumen",
+   "louder": "Subir volumen",
+   "mute": "Silenciar",
+   "volume": "Volumen"
+  },
+  "themes": {
+   "lyrics": "Solo la letra",
+   "neon": "Neón",
+   "turntable": "Tocadiscos",
+   "horizon": "Horizonte",
+   "mixtape": "Mixtape",
+   "party": "Fiesta",
+   "orbit": "Órbita",
+   "minimal": "Minimalista"
+  }
+ },
+ "fr": {
+  "plugins": {
+   "visualizer": "Visualiseur",
+   "playing": "En cours de lecture",
+   "controls": "Commandes"
+  },
+  "looks": {
+   "bars": "Barres",
+   "blocks": "Blocs",
+   "mirror": "Miroir",
+   "wave": "Onde",
+   "silk": "Soie",
+   "ridges": "Montagnes",
+   "sparks": "Étincelles",
+   "city": "Ville",
+   "orbit": "Orbite"
+  },
+  "cards": {
+   "frame": "Cadre",
+   "poster": "Affiche",
+   "vinyl": "Vinyle",
+   "ticket": "Billet",
+   "cassette": "Cassette",
+   "strip": "Bande"
+  },
+  "panels": {
+   "plain": "Icônes seules",
+   "pill": "Capsule",
+   "tiles": "Tuiles"
+  },
+  "buttons": {
+   "previous": "Morceau précédent",
+   "rewind": "Reculer de 10 secondes",
+   "play": "Lire",
+   "pause": "Pause",
+   "forward": "Avancer de 10 secondes",
+   "next": "Morceau suivant",
+   "quieter": "Baisser le volume",
+   "louder": "Monter le volume",
+   "mute": "Couper le son",
+   "volume": "Volume"
+  },
+  "themes": {
+   "lyrics": "Paroles seules",
+   "neon": "Néon",
+   "turntable": "Platine",
+   "horizon": "Horizon",
+   "mixtape": "Mixtape",
+   "party": "Fête",
+   "orbit": "Orbite",
+   "minimal": "Minimaliste"
+  }
+ },
+ "de": {
+  "plugins": {
+   "visualizer": "Visualizer",
+   "playing": "Läuft gerade",
+   "controls": "Steuerung"
+  },
+  "looks": {
+   "bars": "Balken",
+   "blocks": "Blöcke",
+   "mirror": "Spiegel",
+   "wave": "Welle",
+   "silk": "Seide",
+   "ridges": "Berge",
+   "sparks": "Funken",
+   "city": "Stadt",
+   "orbit": "Orbit"
+  },
+  "cards": {
+   "frame": "Rahmen",
+   "poster": "Poster",
+   "vinyl": "Vinyl",
+   "ticket": "Ticket",
+   "cassette": "Kassette",
+   "strip": "Streifen"
+  },
+  "panels": {
+   "plain": "Nur Symbole",
+   "pill": "Kapsel",
+   "tiles": "Kacheln"
+  },
+  "buttons": {
+   "previous": "Vorheriger Titel",
+   "rewind": "10 Sekunden zurück",
+   "play": "Wiedergeben",
+   "pause": "Pause",
+   "forward": "10 Sekunden vor",
+   "next": "Nächster Titel",
+   "quieter": "Leiser",
+   "louder": "Lauter",
+   "mute": "Stummschalten",
+   "volume": "Lautstärke"
+  },
+  "themes": {
+   "lyrics": "Nur der Text",
+   "neon": "Neon",
+   "turntable": "Plattenspieler",
+   "horizon": "Horizont",
+   "mixtape": "Mixtape",
+   "party": "Party",
+   "orbit": "Orbit",
+   "minimal": "Minimal"
+  }
+ },
+ "it": {
+  "plugins": {
+   "visualizer": "Visualizzatore",
+   "playing": "In riproduzione",
+   "controls": "Controlli"
+  },
+  "looks": {
+   "bars": "Barre",
+   "blocks": "Blocchi",
+   "mirror": "Specchio",
+   "wave": "Onda",
+   "silk": "Seta",
+   "ridges": "Montagne",
+   "sparks": "Scintille",
+   "city": "Città",
+   "orbit": "Orbita"
+  },
+  "cards": {
+   "frame": "Cornice",
+   "poster": "Poster",
+   "vinyl": "Vinile",
+   "ticket": "Biglietto",
+   "cassette": "Cassetta",
+   "strip": "Striscia"
+  },
+  "panels": {
+   "plain": "Solo icone",
+   "pill": "Capsula",
+   "tiles": "Riquadri"
+  },
+  "buttons": {
+   "previous": "Brano precedente",
+   "rewind": "Indietro di 10 secondi",
+   "play": "Riproduci",
+   "pause": "Pausa",
+   "forward": "Avanti di 10 secondi",
+   "next": "Brano successivo",
+   "quieter": "Abbassa il volume",
+   "louder": "Alza il volume",
+   "mute": "Disattiva audio",
+   "volume": "Volume"
+  },
+  "themes": {
+   "lyrics": "Solo il testo",
+   "neon": "Neon",
+   "turntable": "Giradischi",
+   "horizon": "Orizzonte",
+   "mixtape": "Mixtape",
+   "party": "Festa",
+   "orbit": "Orbita",
+   "minimal": "Minimalista"
+  }
+ }
+}

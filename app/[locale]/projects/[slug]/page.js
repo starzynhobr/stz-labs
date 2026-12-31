@@ -1,4 +1,5 @@
 import LyricsHero from '../../../../components/lyrics/LyricsHero';
+import LyricsPlugins from '../../../../components/lyrics/LyricsPlugins';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ProjectGalleryDetails from '../../../../components/ProjectGalleryDetails';
@@ -117,18 +118,29 @@ export default async function ProjectDetailPage({ params }) {
         );
     }
 
+    if (project.detail.customPage === 'lyrics') {
+        const downloadHref = resolveDownloadUrl(project, release) ? downloadPath(locale, project.slug) : null;
+        const shared = { locale, downloadHref, github: project.detail.hero.githubUrl };
+
+        return (
+            <main className="relative min-h-screen pt-32">
+                <JsonLd data={structuredData} />
+                <LyricsHero {...shared} />
+                <LyricsPlugins {...shared} version={release?.version} />
+            </main>
+        );
+    }
+
     const { hero, demoVideo, gallery, showcase, features, specs, videos, installGuide } = project.detail;
     // Passa pela página de agradecimento, que entrega o arquivo e só então pede apoio.
     const downloadUrl = project.discontinued ? null : resolveDownloadUrl(project, release);
     const downloadHref = downloadUrl ? downloadPath(locale, project.slug) : null;
-    const isLyrics = project.slug === 'stz-lyrics-overlay';
     const heroGalleryItem = gallery?.find((item) => item.variant === 'hero') || gallery?.[0] || null;
     const extraGalleryItems = heroGalleryItem ? gallery.filter((item) => item.src !== heroGalleryItem.src) : [];
 
     return (
         <main className="min-h-screen bg-transparent pt-32 pb-24 relative overflow-hidden">
             <JsonLd data={structuredData} />
-            {isLyrics ? <LyricsHero locale={locale} downloadHref={downloadHref} github={hero.githubUrl} /> : (
             <section className="relative w-full max-w-5xl mx-auto px-6 mb-20 text-center">
                 <div className="flex flex-wrap justify-center gap-2 mb-8">
                     {hero.tags.map((tag) => (
@@ -225,7 +237,6 @@ export default async function ProjectDetailPage({ params }) {
                 )}
             </section>
 
-            )}
             {heroGalleryItem && (
                 <section className="container max-w-5xl mx-auto px-6 mb-24 relative z-10">
                     <ProjectGalleryDetails
@@ -251,7 +262,7 @@ export default async function ProjectDetailPage({ params }) {
                 </section>
             )}
 
-            {!isLyrics && demoVideo && (
+            {demoVideo && (
                 <ProjectHeroVideo src={inLocale(demoVideo.src, locale)} poster={inLocale(demoVideo.poster, locale)} label={inLocale(demoVideo.label, locale)} />
             )}
 

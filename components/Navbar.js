@@ -76,7 +76,7 @@ export default function Navbar() {
     };
 
     return (
-        <nav className="fixed top-4 inset-x-4 lg:inset-x-auto lg:left-1/2 lg:-translate-x-1/2 lg:w-full lg:max-w-[1240px] z-[1000] bg-[var(--bg)]/40 [body:has(#suite-explorer)_&]:bg-[var(--bg)]/90 backdrop-blur-xl border border-[var(--border-strong)] shadow-[var(--shadow)] rounded-[var(--radius-card)] transition-all duration-300">
+        <nav className="fixed top-4 inset-x-4 lg:inset-x-auto lg:left-1/2 lg:-translate-x-1/2 lg:w-full lg:max-w-[1240px] z-[1000] bg-[var(--bg)]/40 [body:has(#suite-explorer,.lx-page)_&]:bg-[var(--bg)]/90 backdrop-blur-xl border border-[var(--border-strong)] shadow-[var(--shadow)] rounded-[var(--radius-card)] transition-all duration-300">
             <div className="relative grid grid-cols-[1fr_auto] lg:grid-cols-[auto_1fr_auto] items-center px-6 lg:px-7 h-[60px]">
                 {/* Logo */}
                 <Link 

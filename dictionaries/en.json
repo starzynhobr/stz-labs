@@ -363,43 +363,7 @@
   "lyrics_overlay": {
     "title": "STZ Lyrics Overlay",
     "description": "The lyrics of the song you are playing, animated on your desktop, word by word. Works with Spotify, browsers and other players that show up in the Windows media controls.",
-    "btn_github": "View on GitHub",
-    "features": {
-      "overlay_title": "Six modes",
-      "overlay_desc": "Kinetic, Karaoke, Terminal, Context, Detailed and Minimal. Each one remembers its own place on screen.",
-      "sync_title": "Word by word",
-      "sync_desc": "Uses the real timing of each word when LRCLIB has it, and rejects lyrics timed for another version of the song.",
-      "controls_title": "Colour that follows you",
-      "controls_desc": "The highlight follows the album cover, your wallpaper, even an animated one, or a fixed colour.",
-      "presets_title": "Goes where you want",
-      "presets_desc": "Drag it in the preview, pick the monitor and let clicks pass through to the windows behind.",
-      "smoothing_title": "Ready offline",
-      "smoothing_desc": "Lyrics you have already played are saved on your PC and open instantly.",
-      "cache_title": "Always up to date",
-      "cache_desc": "The app tells you about new versions and updates in one click. In seven languages."
-    },
-    "specs": {
-      "version": "Current Version",
-      "platform": "Platform",
-      "language": "Language",
-      "media": "Media Session",
-      "api": "API",
-      "license": "License"
-    },
-    "showcase": {
-      "cover_kicker": "Kinetic mode",
-      "cover_title": "Every line becomes a poster",
-      "cover_desc": "Words arrive with the voice, and the strongest ones get the highlight.",
-      "screenshot_1_kicker": "13 compositions",
-      "screenshot_1_title": "Never the same screen twice in a row",
-      "screenshot_1_desc": "Coloured strips, one giant word, a curved line, one word at a time. They take turns on their own as the song plays.",
-      "screenshot_2_kicker": "Living colour",
-      "screenshot_2_title": "Matches your wallpaper",
-      "screenshot_2_desc": "The app reads the colour behind the lyrics and adjusts the highlight and shadow so they stay readable.",
-      "screenshot_3_kicker": "Settings",
-      "screenshot_3_title": "See it before you decide",
-      "screenshot_3_desc": "The preview shows the real lyrics, and every change applies at once, with undo."
-    }
+    "btn_github": "View on GitHub"
   },
   "csv_converter": {
     "title": "STZ CSV Converter",

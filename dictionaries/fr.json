@@ -363,43 +363,7 @@
   "lyrics_overlay": {
     "title": "STZ Lyrics Overlay",
     "description": "Les paroles du morceau en cours, animées sur votre bureau, mot à mot. Compatible avec Spotify, les navigateurs et les autres lecteurs visibles dans les commandes multimédias de Windows.",
-    "btn_github": "Voir sur GitHub",
-    "features": {
-      "overlay_title": "Six modes",
-      "overlay_desc": "Cinétique, Karaoké, Terminal, Contexte, Détaillé et Minimal. Chacun garde sa place à l'écran.",
-      "sync_title": "Mot à mot",
-      "sync_desc": "Utilise le minutage réel de chaque mot quand LRCLIB le fournit et refuse les paroles d'une autre version du morceau.",
-      "controls_title": "Une couleur qui vous suit",
-      "controls_desc": "L'accent suit la pochette de l'album, votre fond d'écran, même animé, ou une couleur fixe.",
-      "presets_title": "Là où vous voulez",
-      "presets_desc": "Faites glisser les paroles dans l'aperçu, choisissez l'écran et laissez les clics passer vers les fenêtres derrière.",
-      "smoothing_title": "Prêtes hors ligne",
-      "smoothing_desc": "Les paroles déjà jouées restent sur votre PC et s'ouvrent aussitôt.",
-      "cache_title": "Toujours à jour",
-      "cache_desc": "L'application signale les nouvelles versions et se met à jour en un clic. En sept langues."
-    },
-    "specs": {
-      "version": "Version Actuelle",
-      "platform": "Plateforme",
-      "language": "Langage",
-      "media": "Session Média",
-      "api": "API",
-      "license": "Licence"
-    },
-    "showcase": {
-      "cover_kicker": "Mode Cinétique",
-      "cover_title": "Chaque phrase devient une affiche",
-      "cover_desc": "Les mots arrivent avec la voix et les plus forts sont mis en valeur.",
-      "screenshot_1_kicker": "13 compositions",
-      "screenshot_1_title": "Jamais deux fois le même écran à la suite",
-      "screenshot_1_desc": "Bandes de couleur, mot géant, phrase courbe, un mot à la fois. Elles alternent d'elles-mêmes pendant le morceau.",
-      "screenshot_2_kicker": "Couleur vivante",
-      "screenshot_2_title": "S'accorde à votre fond d'écran",
-      "screenshot_2_desc": "L'application lit la couleur du fond et adapte l'accent et l'ombre pour que les paroles restent lisibles.",
-      "screenshot_3_kicker": "Réglages",
-      "screenshot_3_title": "Voyez avant de choisir",
-      "screenshot_3_desc": "L'aperçu montre les vraies paroles et chaque changement s'applique aussitôt, avec annulation."
-    }
+    "btn_github": "Voir sur GitHub"
   },
   "csv_converter": {
     "title": "STZ CSV Converter",

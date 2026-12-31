@@ -273,32 +273,32 @@ export const projectMeta = {
     'stz-lyrics-overlay': {
         pt: {
             title: 'Letra Sincronizada na Área de Trabalho do Windows — STZ Lyrics Overlay | STZ Labs',
-            description: 'Letra animada na área de trabalho do Windows, palavra por palavra, para Spotify e outros players. Seis modos, cor que segue o papel de parede e atualização automática.',
+            description: 'Letra animada na área de trabalho do Windows, palavra por palavra, com visualizador de áudio, controles na barra de tarefas e temas prontos. Para Spotify e outros players.',
             ogDescription: 'Letra animada na área de trabalho do Windows, palavra por palavra.',
         },
         en: {
             title: 'Synced Lyrics on Your Windows Desktop — STZ Lyrics Overlay | STZ Labs',
-            description: 'Animated lyrics on your Windows desktop, word by word, for Spotify and other players. Six modes, colour that follows your wallpaper and automatic updates.',
+            description: 'Animated lyrics on your Windows desktop, word by word, with an audio visualizer, taskbar player controls and ready-made themes. For Spotify and other players.',
             ogDescription: 'Animated lyrics on your Windows desktop, word by word.',
         },
         es: {
             title: 'Letras Sincronizadas en el Escritorio de Windows — STZ Lyrics Overlay | STZ Labs',
-            description: 'Letras animadas en el escritorio de Windows, palabra por palabra, para Spotify y otros reproductores. Seis modos, color que sigue tu fondo y actualización automática.',
+            description: 'Letras animadas en el escritorio de Windows, palabra por palabra, con visualizador de audio, controles en la barra de tareas y temas listos. Para Spotify y otros.',
             ogDescription: 'Letras animadas en el escritorio de Windows, palabra por palabra.',
         },
         fr: {
             title: 'Paroles Synchronisées sur le Bureau Windows — STZ Lyrics Overlay | STZ Labs',
-            description: 'Paroles animées sur le bureau Windows, mot à mot, pour Spotify et d\'autres lecteurs. Six modes, couleur qui suit le fond d\'écran et mises à jour automatiques.',
+            description: 'Paroles animées sur le bureau Windows, mot à mot, avec visualiseur audio, commandes dans la barre des tâches et thèmes prêts. Pour Spotify et d\'autres lecteurs.',
             ogDescription: 'Paroles animées sur le bureau Windows, mot à mot.',
         },
         de: {
             title: 'Synchronisierte Songtexte auf dem Windows-Desktop — STZ Lyrics Overlay | STZ Labs',
-            description: 'Animierte Songtexte auf dem Windows-Desktop, Wort für Wort, für Spotify und andere Player. Sechs Modi, Farbe passend zum Hintergrundbild und automatische Updates.',
+            description: 'Animierte Songtexte auf dem Windows-Desktop, Wort für Wort, mit Audio-Visualizer, Player-Tasten in der Taskleiste und fertigen Themes. Für Spotify und andere Player.',
             ogDescription: 'Animierte Songtexte auf dem Windows-Desktop, Wort für Wort.',
         },
         it: {
             title: 'Testi Sincronizzati sul Desktop di Windows — STZ Lyrics Overlay | STZ Labs',
-            description: 'Testi animati sul desktop di Windows, parola per parola, per Spotify e altri lettori. Sei modalità, colore che segue lo sfondo e aggiornamenti automatici.',
+            description: 'Testi animati sul desktop di Windows, parola per parola, con visualizzatore audio, controlli nella barra delle applicazioni e temi pronti. Per Spotify e altri.',
             ogDescription: 'Testi animati sul desktop di Windows, parola per parola.',
         },
     },
