@@ -56,6 +56,10 @@ const nextConfig: NextConfig = {
     ];
   },
 
+  async rewrites() {
+    return [{ source: '/devcity', destination: '/devcity.html' }];
+  },
+
   async redirects() {
     return [
       {
