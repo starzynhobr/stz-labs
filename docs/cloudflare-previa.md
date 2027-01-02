@@ -81,6 +81,8 @@ Duas regras para caber no plano grátis:
 
 A Vercel não publica mais sozinha (`vercel.json`); a última versão dela fica parada, como volta.
 
+A pasta de trabalho é só `stz-labs`, na `main`. Ela tem `.env.local`, então `cf:publicar` se recusa a rodar ali: quem publica é o GitHub.
+
 Publicação: `.github/workflows/publicar.yml` publica a cada push na `main`. Precisa dos segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` no GitHub.
 
 Textos dos jogos: `content/games/<jogo>/<idioma>.js`, com as mesmas chaves nos seis idiomas.
