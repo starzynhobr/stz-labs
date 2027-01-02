@@ -39,7 +39,7 @@ const nextConfig: NextConfig = {
   turbopack: { root: process.cwd() },
   // Não anunciar a stack para quem varre a internet atrás de versões conhecidas.
   poweredByHeader: false,
-  ...(cloudflare && { env: { STZ_CLOUDFLARE: '1', STZ_SITE_URL: process.env.STZ_SITE_URL || 'https://tropa.stzlabs.com', WALLPAPER_ASSET_BASE: process.env.WALLPAPER_ASSET_BASE || 'https://github.com/starzynhobr/stz-labs/releases/download/wallpapers-v1/' } }),
+  ...(cloudflare && { env: { STZ_CLOUDFLARE: '1', STZ_SITE_URL: process.env.STZ_SITE_URL || 'https://stzlabs.com', WALLPAPER_ASSET_BASE: process.env.WALLPAPER_ASSET_BASE || 'https://github.com/starzynhobr/stz-labs/releases/download/wallpapers-v1/' } }),
 
   // Capas do catálogo de UIs: passam pelo otimizador, então o navegador só fala com este domínio.
   images: {

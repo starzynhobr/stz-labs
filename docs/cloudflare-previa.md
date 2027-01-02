@@ -1,6 +1,6 @@
 # Site na Cloudflare
 
-No ar desde 01/01/2027 em **https://stzlabs.com** (site inteiro) e **https://tropa.stzlabs.com** (só o jogo, o resto redireciona): Worker `stz-labs-previa`, cache no bucket `stz-labs-previa-cache`. A Vercel continua publicada, sem receber visitas do domínio.
+No ar desde 01/01/2027 em **https://stzlabs.com**. **https://tropa.stzlabs.com** é só um atalho para a página do jogo; nele responde apenas o `feed.json`, que o launcher 1.0.0 lê: Worker `stz-labs-previa`, cache no bucket `stz-labs-previa-cache`. A Vercel continua publicada, sem receber visitas do domínio.
 
 ## Comandos
 

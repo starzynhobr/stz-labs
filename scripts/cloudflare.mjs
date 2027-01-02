@@ -1,6 +1,6 @@
 // Build para a Cloudflare. Não lê .env e não toca na Vercel.
-//   node scripts/cloudflare.mjs                      só compila, com os endereços de tropa.stzlabs.com
-//   node scripts/cloudflare.mjs --principal          compila como stzlabs.com
+//   node scripts/cloudflare.mjs                      só compila
+//   node scripts/cloudflare.mjs --principal          compila para publicar em stzlabs.com
 //   ... --publicar                                   e publica; com --principal, liga as rotas de stzlabs.com e avisa o IndexNow
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -8,7 +8,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 const secrets = readdirSync('.').filter((name) => name.startsWith('.env') || name === '.vercel' || name === '.dev.vars');
 if (secrets.length) throw new Error(`Tire daqui antes: ${secrets.join(', ')}. A prévia não leva segredo.`);
 const principal = process.argv.includes('--principal');
-const env = { ...process.env, STZ_CLOUDFLARE: '1', STZ_SITE_URL: principal ? 'https://stzlabs.com' : 'https://tropa.stzlabs.com' };
+const env = { ...process.env, STZ_CLOUDFLARE: '1', STZ_SITE_URL: 'https://stzlabs.com' };
 const node = (...args) => { const { status } = spawnSync(process.execPath, args, { stdio: 'inherit', env }); if (status) process.exit(status); };
 const cli = 'node_modules/@opennextjs/cloudflare/dist/cli/index.js';
 // No GitHub Actions o token do próprio job lê as versões dos apps sem esbarrar no limite de consultas.
@@ -18,9 +18,7 @@ node(cli, 'build');
 if (!existsSync('.open-next/assets')) throw new Error('O OpenNext não gerou os arquivos.');
 // Arquivo estático sai sem passar pelo Worker, então os cabeçalhos do next.config vão aqui também.
 const common = JSON.parse(readFileSync('.next/routes-manifest.json', 'utf8')).headers.find(({ source }) => source === '/:path*').headers.map(({ key, value }) => `  ${key}: ${value}`).join('\n');
-writeFileSync('.open-next/assets/_headers', `https://tropa.stzlabs.com/*
-  X-Robots-Tag: noindex, nofollow
-/*
+writeFileSync('.open-next/assets/_headers', `/*
 ${common}
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable

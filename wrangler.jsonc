@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // Só atende tropa.stzlabs.com. O site principal, stzlabs.com, continua na Vercel.
+  // O atalho. As rotas de stzlabs.com entram na publicação, por scripts/cloudflare.mjs.
   "name": "stz-labs-previa",
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-12-15",

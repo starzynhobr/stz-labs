@@ -2,9 +2,9 @@
 // --mapa passa uma vez por todos os endereços do sitemap. O registro traz só parte dos pedidos; os códigos contam todos.
 import { spawn } from 'node:child_process';
 
-const base = process.env.ALVO || 'https://tropa.stzlabs.com';
+const base = process.env.ALVO || 'https://stzlabs.com';
 const rounds = Number(process.argv[2]) || 20;
-const headers = { 'x-stz-teste': '1', 'accept-language': 'pt-BR' };
+const headers = { 'accept-language': 'pt-BR' };
 const fixed = ['/', '/pt', '/en', '/gym', '/gym/u/maria_silva', '/gym/c/AB12', '/gym/p/AB12CD34', '/images/gym/links/u-pt.png', '/pt/download?app=stz-suite', '/api/feedback/stz-gym', '/api/games/tropa-rampage/status', '/pt/games/tropa-rampage', '/pt/changelog', '/pt/wallpapers', '/projects/stz-suite', '/sitemap.xml', '/pt/mouse'];
 const tail = spawn(process.execPath, ['node_modules/wrangler/bin/wrangler.js', 'tail', 'stz-labs-previa', '--format', 'json'], { stdio: ['ignore', 'pipe', 'ignore'] });
 let log = '';

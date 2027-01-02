@@ -43,8 +43,13 @@ async function status(game, env, ctx) {
     return response;
 }
 
-/** No endereço do jogo só existe o jogo. O resto do site é pesado demais para o plano grátis e já mora em stzlabs.com. */
-const OF_GAME = /^\/($|_next\/|games\/|[a-z]{2}\/games\/|api\/games\/|robots\.txt$)/;
+/** tropa.stzlabs.com é só um atalho para a página do jogo. O launcher 1.0.0 ainda busca as notícias ali, então o feed responde direto. */
+const SHORT = 'tropa.stzlabs.com';
+const FEED = /^\/games\/[a-z0-9-]+\/feed\.json$/;
+function shortcut(request, url) {
+    const path = url.pathname === '/' ? `/${pickLocale(request.headers.get('accept-language'))}/games/tropa-rampage` : url.pathname;
+    return new Response(null, { status: 302, headers: { Location: `https://stzlabs.com${path}${url.search}`, 'Cache-Control': 'no-store' } });
+}
 
 /** Curtidas, enquetes e sugestões: as mesmas funções das rotas em app/api, sem carregar o Next. */
 const FEEDBACK = /^\/api\/(?:feedback\/([a-z0-9-]+)|(gym|downloader)-feedback)$/;
@@ -85,12 +90,7 @@ const worker = {
         if (url.protocol === 'http:' && (main || hostname.endsWith('.stzlabs.com'))) { url.protocol = 'https:'; return Response.redirect(url.href, 301); }
         if (hostname === 'www.stzlabs.com') { url.hostname = 'stzlabs.com'; return Response.redirect(url.href, 308); }
         const read = ['GET', 'HEAD', 'OPTIONS'].includes(request.method);
-        // O cabeçalho libera o site inteiro para os testes; não abre nada que stzlabs.com já não mostre.
-        if (hostname === 'tropa.stzlabs.com' && !OF_GAME.test(pathname) && !request.headers.has('x-stz-teste')) {
-            // O Next adianta as páginas dos links; o navegador não o deixa seguir para outro endereço. No clique ele abre normalmente.
-            if (request.headers.has('rsc')) return new Response(null, { status: 404, headers: { 'Cache-Control': 'public, max-age=3600' } });
-            return Response.redirect(`https://stzlabs.com${pathname}${url.search}`, 302);
-        }
+        if (hostname === SHORT && !FEED.test(pathname)) return shortcut(request, url);
 
         const asked = /^\/api\/games\/([a-z0-9-]+)\/status$/.exec(pathname);
         const game = asked && getGame(asked[1]);
@@ -100,9 +100,7 @@ const worker = {
         const download = read && /^\/([a-z]{2})\/download\/?$/.exec(pathname);
         const app = download && url.searchParams.get('app');
         let response;
-        // O endereço curto é o do jogo.
-        if (pathname === '/' && hostname === 'tropa.stzlabs.com') response = new Response(null, { status: 302, headers: { Location: `/${pickLocale(request.headers.get('accept-language'))}/games/tropa-rampage`, 'Cache-Control': 'no-store', Vary: 'Accept-Language' } });
-        else if (!read && pathname.startsWith('/api/') && !main && !env.PREVIEW_WRITES) response = Response.json({ error: 'preview' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+        if (!read && pathname.startsWith('/api/') && !main && !env.PREVIEW_WRITES) response = Response.json({ error: 'preview' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
         else if (project && ['GET', 'POST'].includes(request.method)) response = await createFeedbackRoute(project)[request.method](request);
         else if (game && read) response = await status(game, env, ctx);
         else if (pathname.endsWith('.mp4') && read) response = await video(request, env);
