@@ -1,5 +1,6 @@
 import '../globals.css';
 import { Inter } from 'next/font/google';
+import CityVisit from '../../components/CityVisit';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import Spotlight from '../../components/Spotlight';
@@ -64,6 +65,7 @@ export default async function RootLayout({ children, params }) {
                         <KonamiListener />
                     </Providers>
                 </div>
+                {process.env.DEVCITY_VISITS === '1' && <CityVisit />}
                 {process.env.STZ_CLOUDFLARE ? null : <><Analytics /><SpeedInsights /></>}
             </body>
         </html>
