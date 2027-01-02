@@ -8,7 +8,7 @@ import fr from '../dictionaries/fr.json';
 import de from '../dictionaries/de.json';
 import it from '../dictionaries/it.json';
 import es from '../dictionaries/es.json';
-import { DEFAULT_LOCALE, isLocale, localeFromPathname } from '../lib/i18n';
+import { DEFAULT_LOCALE, LOCALES, isLocale, localeFromPathname } from '../lib/i18n';
 import { localizePath } from '../lib/localizePath';
 
 const dictionaries = { pt, en, fr, de, it, es };
@@ -16,6 +16,7 @@ const dictionaries = { pt, en, fr, de, it, es };
 const LanguageContext = createContext({
     lang: DEFAULT_LOCALE,
     setLang: () => {},
+    warmLangs: () => {},
     t: (key) => key,
 });
 
@@ -46,10 +47,13 @@ export function LanguageProvider({ children }) {
         router.push(localizePath(pathname, value));
     };
 
+    /** Busca a página nos outros idiomas quando o menu abre: no clique ela já chegou. */
+    const warmLangs = () => LOCALES.filter((value) => value !== lang).forEach((value) => router.prefetch(localizePath(pathname, value)));
+
     const dictionary = dictionaries[lang] || dictionaries[DEFAULT_LOCALE];
     const t = (key) => getNestedValue(dictionary, key) || key;
 
-    return <LanguageContext.Provider value={{ lang, setLang, t }}>{children}</LanguageContext.Provider>;
+    return <LanguageContext.Provider value={{ lang, setLang, warmLangs, t }}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage() {

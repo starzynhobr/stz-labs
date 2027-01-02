@@ -26,7 +26,7 @@ const resolveHref = (href, lang) => (
 export default function Navbar() {
     const pathname = usePathname();
     const {} = useTheme();
-    const { t, lang, setLang } = useLanguage();
+    const { t, lang, setLang, warmLangs } = useLanguage();
     const [menuOpen, setMenuOpen] = useState(false);
     const [langMenuOpen, setLangMenuOpen] = useState(false);
     const langRef = useRef(null);
@@ -69,6 +69,11 @@ export default function Navbar() {
         setMenuOpen((prev) => !prev);
         // Reset lang menu when opening mobile menu
         if (!menuOpen) setLangMenuOpen(false);
+    };
+
+    const toggleLangMenu = () => {
+        if (!langMenuOpen) warmLangs();
+        setLangMenuOpen((prev) => !prev);
     };
 
     const handleNavClick = () => {
@@ -164,7 +169,7 @@ export default function Navbar() {
                         {/* Accordion Idioma */}
                         <div className="flex flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] overflow-hidden">
                             <button 
-                                onClick={() => setLangMenuOpen((prev) => !prev)}
+                                onClick={toggleLangMenu}
                                 aria-expanded={langMenuOpen}
                                 className="flex items-center justify-between p-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] hover:bg-[var(--surface)] transition-colors"
                             >
@@ -228,7 +233,7 @@ export default function Navbar() {
                         {/* Custom Language Selector Desktop */}
                         <div className="relative" ref={langRef}>
                             <button
-                                onClick={() => setLangMenuOpen((prev) => !prev)}
+                                onClick={toggleLangMenu}
                                 className="bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] rounded-md text-[11px] font-bold w-[45px] h-8 flex items-center justify-center transition-all focus:outline-none focus:ring-2 focus:ring-[var(--accent)] uppercase"
                                 aria-label={t('nav.language')}
                                 aria-expanded={langMenuOpen}

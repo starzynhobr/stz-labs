@@ -86,7 +86,11 @@ const worker = {
         if (hostname === 'www.stzlabs.com') { url.hostname = 'stzlabs.com'; return Response.redirect(url.href, 308); }
         const read = ['GET', 'HEAD', 'OPTIONS'].includes(request.method);
         // O cabeçalho libera o site inteiro para os testes; não abre nada que stzlabs.com já não mostre.
-        if (hostname === 'tropa.stzlabs.com' && !OF_GAME.test(pathname) && !request.headers.has('x-stz-teste')) return Response.redirect(`https://stzlabs.com${pathname}${url.search}`, 302);
+        if (hostname === 'tropa.stzlabs.com' && !OF_GAME.test(pathname) && !request.headers.has('x-stz-teste')) {
+            // O Next adianta as páginas dos links; o navegador não o deixa seguir para outro endereço. No clique ele abre normalmente.
+            if (request.headers.has('rsc')) return new Response(null, { status: 404, headers: { 'Cache-Control': 'public, max-age=3600' } });
+            return Response.redirect(`https://stzlabs.com${pathname}${url.search}`, 302);
+        }
 
         const asked = /^\/api\/games\/([a-z0-9-]+)\/status$/.exec(pathname);
         const game = asked && getGame(asked[1]);
