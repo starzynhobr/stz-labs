@@ -43,9 +43,16 @@ async function status(game, env, ctx) {
     return response;
 }
 
-/** tropa.stzlabs.com é só um atalho para a página do jogo. O launcher 1.0.0 ainda busca as notícias ali, então o feed responde direto. */
+/** tropa.stzlabs.com é só um atalho para a página do jogo. O launcher 1.0.0 só aceita notícias deste endereço: o feed sai com ele, e as imagens respondem direto. */
 const SHORT = 'tropa.stzlabs.com';
 const FEED = /^\/games\/[a-z0-9-]+\/feed\.json$/;
+const PICTURE = /^\/games\/.+\.(?:jpg|png|webp)$/;
+async function shortFeed(request, env, ctx) {
+    const feed = await site.fetch(request, env, ctx);
+    const headers = new Headers(feed.headers);
+    for (const name of ['content-length', 'content-encoding', 'etag']) headers.delete(name);
+    return new Response((await feed.text()).replaceAll('https://stzlabs.com/', `https://${SHORT}/`), { status: feed.status, headers });
+}
 function shortcut(request, url) {
     const path = url.pathname === '/' ? `/${pickLocale(request.headers.get('accept-language'))}/games/tropa-rampage` : url.pathname;
     return new Response(null, { status: 302, headers: { Location: `https://stzlabs.com${path}${url.search}`, 'Cache-Control': 'no-store' } });
@@ -90,7 +97,10 @@ const worker = {
         if (url.protocol === 'http:' && (main || hostname.endsWith('.stzlabs.com'))) { url.protocol = 'https:'; return Response.redirect(url.href, 301); }
         if (hostname === 'www.stzlabs.com') { url.hostname = 'stzlabs.com'; return Response.redirect(url.href, 308); }
         const read = ['GET', 'HEAD', 'OPTIONS'].includes(request.method);
-        if (hostname === SHORT && !FEED.test(pathname)) return shortcut(request, url);
+        if (hostname === SHORT) {
+            if (read && FEED.test(pathname)) return shortFeed(request, env, ctx);
+            if (!PICTURE.test(pathname)) return shortcut(request, url);
+        }
 
         const asked = /^\/api\/games\/([a-z0-9-]+)\/status$/.exec(pathname);
         const game = asked && getGame(asked[1]);
