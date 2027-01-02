@@ -30,7 +30,7 @@ export const viewport = {
     themeColor: '#0A0C10',
 };
 
-export const revalidate = 3600;
+export const revalidate = 900;
 
 const discontinuedSlugs = new Set(projects.filter((project) => project.discontinued).map((project) => project.slug));
 

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { DEFAULT_LOCALE, isLocale } from './lib/i18n';
+import { DEFAULT_LOCALE, isLocale, pickLocale } from './lib/i18n';
 import { GYM_LINK_KINDS, parseGymLinkId } from './data/stzGymLinks';
 
 /** Caminhos que existiam antes do prefixo de idioma. */
@@ -23,18 +23,6 @@ const DISCORD_CALLBACK =
 const PROJECT_PATH = /^(?:\/([a-z]{2}))?\/projects\/([^/]+)\/?$/;
 /** Links que o app compartilha: /gym/<u|c|f|p|t>/<id>. */
 const GYM_SHARE_LINK = /^\/gym\/([a-z])\/([^/]+)\/?$/;
-
-const pickLocale = (header) => {
-    const accepted = (header || '')
-        .split(',')
-        .map((part) => {
-            const [tag, quality] = part.trim().split(';q=');
-            return { tag: tag.split('-')[0].toLowerCase(), q: Number(quality ?? 1) };
-        })
-        .sort((a, b) => b.q - a.q);
-
-    return accepted.find((item) => isLocale(item.tag))?.tag || DEFAULT_LOCALE;
-};
 
 export function proxy(request) {
     const { pathname } = request.nextUrl;
@@ -91,12 +79,20 @@ export function proxy(request) {
         );
     }
 
-    if (pathname === '/wallpapers' || pathname.startsWith('/wallpapers/')) {
+    // Endereços curtos, que se divulgam sem idioma: abrem no do navegador.
+    if (pathname === '/wallpapers' || /^\/(?:wallpapers|games)\//.test(pathname)) {
         const target = request.nextUrl.clone();
         target.pathname = '/' + pickLocale(request.headers.get('accept-language')) + pathname;
         const response = NextResponse.redirect(target, 307);
         response.headers.set('Vary', 'Accept-Language');
         return response;
+    }
+
+    // Os links de download trazem o app na busca (?app=); a página de cada um já fica pronta.
+    const download = /^\/([a-z]{2})\/download\/?$/.exec(pathname);
+    const app = request.nextUrl.searchParams.get('app');
+    if (download && /^[a-z0-9-]{1,60}$/.test(app || '')) {
+        return NextResponse.rewrite(new URL(`/${download[1]}/download/${app}`, request.url));
     }
 
     const exact = LEGACY_EXACT[pathname];

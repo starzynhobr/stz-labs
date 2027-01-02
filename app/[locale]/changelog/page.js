@@ -4,7 +4,7 @@ import { buildPageMetadata } from '../../../lib/pageMetadata';
 import { localeParams } from '../../../lib/i18n';
 
 export const dynamicParams = false;
-export const revalidate = 3600;
+export const revalidate = 900;
 
 export function generateStaticParams() {
     return localeParams();

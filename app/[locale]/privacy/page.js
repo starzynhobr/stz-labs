@@ -69,7 +69,7 @@ export default function PrivacyPage() {
                     <h3 className="text-lg font-bold text-[var(--text-heading)] mb-4 tracking-tight">
                         <TranslatedText as="span" i18nKey="privacy.analytics_title" />
                     </h3>
-                    <TranslatedText as="p" className="text-[var(--text-secondary)] leading-relaxed text-[15px]" i18nKey="privacy.analytics_desc" />
+                    <TranslatedText as="p" className="text-[var(--text-secondary)] leading-relaxed text-[15px]" i18nKey={process.env.STZ_CLOUDFLARE ? 'privacy.analytics_desc_cloudflare' : 'privacy.analytics_desc'} />
                 </article>
 
                 {/* Contact Card */}

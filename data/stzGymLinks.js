@@ -68,6 +68,15 @@ export function parseGymLinkId(segment, raw) {
     }
 }
 
+/**
+ * Ids de mentira das páginas-modelo, uma por tipo e idioma, geradas no build. Na Cloudflare o Worker pega o modelo
+ * pronto e troca este texto pelo id do link: montar a página a cada visita não cabe no plano grátis.
+ */
+export const GYM_LINK_TEMPLATES = { u: 'stz.modelo.link', c: 'STZMODELOLINK', f: 'ZqModL9x', p: 'ZqModL9x', t: 'stz.modelo.link' };
+
+/** Imagem da prévia no WhatsApp e afins: uma por tipo e idioma, feita por scripts/gym-capas.mjs. O nome vai no título. */
+export const gymLinkCover = (locale, segment) => ({ url: `/images/gym/links/${segment}-${locale}.png`, width: 1200, height: 630, alt: 'STZ Gym' });
+
 /** Como o id aparece na página: @ para pessoas, o código como está. */
 export const displayGymLinkId = (segment, id) => (segment === 'u' || segment === 't' ? `@${id}` : id);
 

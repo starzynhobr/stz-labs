@@ -1,0 +1,2590 @@
+@font-face {
+    font-family: 'TropaDisplay';
+    src: url('/games/tropa-rampage/fontes/RammettoOne.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'TropaLabel';
+    src: url('/games/tropa-rampage/fontes/LilitaOne.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'TropaBody';
+    src: url('/games/tropa-rampage/fontes/NunitoSemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'TropaBody';
+    src: url('/games/tropa-rampage/fontes/NunitoExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Tudo isolado sob .tropa para não vazar na navbar/rodapé nem sofrer com o tema global */
+.tropa {
+    /* Rammetto e Lilita só têm um peso: sem isto o navegador engrossa e borra as letras. */
+    font-synthesis: none;
+    --tr-ink: #26150a;
+    --tr-ink-soft: #53351f;
+    --tr-cream: #faf0d7;
+    --tr-cream-soft: #dfd0b2;
+    --tr-parchment: #f3e6c8;
+    --tr-parchment-deep: #e6d4ad;
+    --tr-parchment-card: #fbf3e1;
+    --tr-wood-dark: #28170d;
+    --tr-wood-mid: #3d2415;
+    --tr-wood-warm: #58351f;
+    --tr-wood-trim: #865633;
+    --tr-wood-outline: #241309;
+    --tr-stone-deep: #11151b;
+    --tr-stone: #181e26;
+    --tr-stone-panel: #222a34;
+    --tr-stone-trim: #3e4b59;
+    --tr-gold-hi: #ffe566;
+    --tr-gold: #f5b324;
+    --tr-gold-low: #d17c0a;
+    --tr-royal-hi: #2563d6;
+    --tr-royal: #1746a6;
+    --tr-royal-low: #0f2e70;
+    --tr-market-hi: #8a49bf;
+    --tr-market: #662e94;
+    --tr-fire: #e86320;
+    --tr-fire-soft: #ffb566;
+    --tr-spectral: #5ec4ff;
+    --tr-leaf: #4d8a3b;
+    --tr-danger: #c63b2b;
+    --tr-font-display: 'TropaDisplay', Georgia, serif;
+    --tr-font-label: 'TropaLabel', 'Trebuchet MS', sans-serif;
+    --tr-font-body: 'TropaBody', system-ui, -apple-system, sans-serif;
+
+    position: relative;
+    z-index: 2;
+    font-family: var(--tr-font-body);
+    font-weight: 600;
+    color: var(--tr-ink);
+    background-color: var(--tr-wood-dark);
+    overflow-x: clip;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.tropa *,
+.tropa *::before,
+.tropa *::after {
+    box-sizing: border-box;
+}
+
+.tropa-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.tropa :focus-visible {
+    outline: 3px solid var(--tr-gold-hi);
+    outline-offset: 3px;
+}
+
+.tropa .tropa-light :focus-visible,
+.tropa-light :focus-visible {
+    outline-color: var(--tr-royal);
+}
+
+.tropa-wrap {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(18px, 4vw, 44px);
+}
+
+.tropa-wrap-narrow {
+    width: 100%;
+    max-width: 860px;
+    margin-inline: auto;
+    padding-inline: clamp(18px, 4vw, 36px);
+}
+
+/* Tipografia */
+.tropa-h2 {
+    font-family: var(--tr-font-display);
+    font-weight: 400;
+    font-size: clamp(1.65rem, 3.2vw, 2.55rem);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    margin: 0;
+}
+
+.tropa-h3 {
+    font-family: var(--tr-font-label);
+    font-weight: 400;
+    font-size: clamp(1.18rem, 1.9vw, 1.48rem);
+    line-height: 1.25;
+    margin: 0;
+}
+
+.tropa-lead {
+    font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+    line-height: 1.65;
+    margin: 0;
+}
+
+.tropa-light .tropa-h2 {
+    color: var(--tr-ink);
+    text-shadow: 0 2px 0 rgba(255, 248, 226, 0.7);
+}
+
+.tropa-dark .tropa-h2 {
+    color: var(--tr-cream);
+    text-shadow: 0 3px 0 rgba(14, 9, 6, 0.75);
+}
+
+/* Botões estilo Tropa Rampage */
+.tropa-btn-gold {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 12px 28px;
+    font-family: var(--tr-font-label);
+    font-size: clamp(1.08rem, 1.5vw, 1.32rem);
+    letter-spacing: 0.02em;
+    color: #241205;
+    text-decoration: none;
+    background: linear-gradient(180deg, #ffe76e 0%, #f8b725 60%, #e08d0e 100%);
+    border: 3px solid var(--tr-wood-outline);
+    border-radius: 12px;
+    box-shadow:
+        inset 0 3px 0 rgba(255, 253, 222, 0.85),
+        inset 0 -4px 0 rgba(173, 92, 6, 0.55),
+        0 5px 0 var(--tr-wood-outline),
+        0 10px 22px rgba(0, 0, 0, 0.42);
+    cursor: pointer;
+    transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+}
+
+.tropa-btn-gold-crest {
+    padding-left: 56px;
+}
+
+.tropa-btn-crest-img {
+    position: absolute;
+    left: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+}
+
+.tropa-btn-gold:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    box-shadow:
+        inset 0 3px 0 rgba(255, 253, 222, 0.95),
+        inset 0 -4px 0 rgba(173, 92, 6, 0.55),
+        0 7px 0 var(--tr-wood-outline),
+        0 14px 26px rgba(0, 0, 0, 0.48);
+}
+
+.tropa-btn-gold:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 253, 222, 0.6),
+        inset 0 -2px 0 rgba(173, 92, 6, 0.55),
+        0 2px 0 var(--tr-wood-outline),
+        0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.tropa-btn-gold:disabled {
+    cursor: not-allowed;
+    color: #3f2f21;
+    background: linear-gradient(180deg, #d8ccb3 0%, #bfb093 100%);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.45),
+        0 4px 0 var(--tr-wood-outline);
+}
+
+.tropa-btn-royal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 10px 22px;
+    font-family: var(--tr-font-label);
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    color: #fff9e8;
+    text-decoration: none;
+    background: linear-gradient(180deg, var(--tr-royal-hi) 0%, var(--tr-royal) 65%, var(--tr-royal-low) 100%);
+    border: 3px solid var(--tr-wood-outline);
+    border-radius: 10px;
+    box-shadow:
+        inset 0 2px 0 rgba(140, 187, 255, 0.45),
+        0 4px 0 var(--tr-wood-outline);
+    cursor: pointer;
+    transition: transform 140ms ease, filter 140ms ease;
+}
+
+.tropa-btn-royal:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.tropa-btn-wood {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 9px 18px;
+    font-family: var(--tr-font-label);
+    font-size: 0.96rem;
+    color: var(--tr-cream);
+    text-decoration: none;
+    background: linear-gradient(180deg, #684026 0%, #4a2c19 100%);
+    border: 2.5px solid var(--tr-wood-outline);
+    border-radius: 9px;
+    box-shadow: inset 0 2px 0 rgba(255, 215, 165, 0.2), 0 3px 0 var(--tr-wood-outline);
+    cursor: pointer;
+    transition: transform 140ms ease, filter 140ms ease;
+}
+
+.tropa-btn-wood:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+}
+
+/* Selos e placas artesanais */
+.tropa-badge-alpha {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    font-family: var(--tr-font-label);
+    font-size: 0.92rem;
+    letter-spacing: 0.03em;
+    color: #fff8e6;
+    background: linear-gradient(180deg, var(--tr-royal-hi) 0%, var(--tr-royal) 100%);
+    border: 2.5px solid var(--tr-gold);
+    border-radius: 8px;
+    box-shadow: 0 3px 0 var(--tr-wood-outline);
+}
+
+.tropa-badge-draft {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    font-family: var(--tr-font-label);
+    font-size: 0.82rem;
+    color: #2c1607;
+    background: var(--tr-gold-hi);
+    border: 2px solid var(--tr-wood-outline);
+    border-radius: 6px;
+}
+
+.tropa-badge-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    font-family: var(--tr-font-label);
+    font-size: 0.84rem;
+    color: var(--tr-cream);
+    background: var(--tr-wood-warm);
+    border: 2px solid var(--tr-wood-outline);
+    border-radius: 6px;
+}
+
+/* Placas de moldura de madeira / pergaminho / pedra */
+.tropa-board-wood {
+    background: var(--tr-wood-mid);
+    border: 3px solid var(--tr-wood-outline);
+    border-radius: 16px;
+    box-shadow:
+        inset 0 0 0 4px var(--tr-wood-trim),
+        inset 0 0 0 6px var(--tr-wood-outline),
+        0 10px 26px rgba(0, 0, 0, 0.35);
+    color: var(--tr-cream);
+}
+
+.tropa-board-parchment {
+    background: var(--tr-parchment-card);
+    border: 3px solid var(--tr-wood-outline);
+    border-radius: 14px;
+    box-shadow:
+        inset 0 0 0 3px rgba(134, 86, 51, 0.28),
+        0 6px 0 rgba(36, 19, 9, 0.24);
+    color: var(--tr-ink);
+}
+
+.tropa-board-stone {
+    background: var(--tr-stone-panel);
+    border: 3px solid #0b0e12;
+    border-radius: 14px;
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.06),
+        0 8px 24px rgba(0, 0, 0, 0.45);
+    color: var(--tr-cream);
+}
+
+/* Divisores irregulares entre atmosferas */
+.tropa-divider {
+    display: block;
+    width: 100%;
+    height: clamp(32px, 4.5vw, 68px);
+    overflow: hidden;
+    line-height: 0;
+    margin-top: -1px;
+    margin-bottom: -1px;
+}
+
+.tropa-divider svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* ======================================================
+   HERO
+   ====================================================== */
+.tropa-hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    padding-top: 100px;
+    padding-bottom: clamp(44px, 5.5vw, 76px);
+    background-color: #20150d;
+    color: var(--tr-cream);
+    overflow: hidden;
+}
+
+.tropa-hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.tropa-hero-video,
+.tropa-hero-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    display: block;
+}
+
+/* Vinheta localizada: mantém a vila clara e viva no centro/topo-direito e protege o texto */
+.tropa-hero-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        linear-gradient(180deg, rgba(20, 12, 7, 0.48) 0%, rgba(20, 12, 7, 0.06) 24%, rgba(20, 12, 7, 0.14) 56%, rgba(22, 13, 7, 0.86) 100%),
+        radial-gradient(ellipse 75% 70% at 18% 76%, rgba(24, 14, 7, 0.78) 0%, rgba(24, 14, 7, 0.42) 52%, transparent 82%);
+    pointer-events: none;
+}
+
+.tropa-hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(18px, 4vw, 44px);
+    display: grid;
+    grid-template-columns: minmax(0, 620px) 1fr;
+    gap: 28px;
+    align-items: end;
+}
+
+.tropa-hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.tropa-hero-meta-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+}
+
+.tropa-hero-logo-wrap {
+    margin: 0;
+    max-width: min(500px, 86vw);
+}
+
+.tropa-hero-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 8px 18px rgba(15, 8, 3, 0.58));
+}
+
+.tropa-hero-tagline {
+    margin: 0;
+    font-family: var(--tr-font-label);
+    font-size: clamp(1.22rem, 2.3vw, 1.62rem);
+    line-height: 1.3;
+    color: #fff9ec;
+    text-shadow: 0 3px 0 rgba(25, 13, 5, 0.9), 0 5px 16px rgba(0, 0, 0, 0.65);
+    max-width: 34ch;
+}
+
+.tropa-hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-left: 12px;
+}
+
+.tropa-download-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+}
+
+.tropa-download-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    font-size: 0.92rem;
+    color: #f4e6ca;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+.tropa-download-meta-dot {
+    opacity: 0.65;
+}
+
+.tropa-download-alt {
+    font-size: 0.92rem;
+    color: #ffe39b;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 800;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.tropa-download-alt:hover {
+    color: #ffffff;
+}
+
+.tropa-soon-note {
+    margin: 0;
+    font-size: 0.94rem;
+    color: #fff3d6;
+    max-width: 40ch;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+.tropa-light .tropa-soon-note {
+    color: var(--tr-ink-soft);
+    text-shadow: none;
+}
+
+.tropa-hero-aside {
+    justify-self: end;
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.tropa-hero-quicklinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Estado do servidor */
+.tropa-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px;
+    border-radius: 9px;
+    border: 2px solid var(--tr-wood-outline);
+    background: rgba(32, 18, 10, 0.92);
+    color: #fff6e2;
+    font-size: 0.92rem;
+    line-height: 1.3;
+    box-shadow: 0 3px 0 var(--tr-wood-outline);
+}
+
+.tropa-status-light {
+    background: var(--tr-parchment-card);
+    color: var(--tr-ink);
+    border-color: var(--tr-wood-trim);
+    box-shadow: 0 2px 0 rgba(36, 19, 9, 0.2);
+}
+
+.tropa-status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1.5px solid rgba(0, 0, 0, 0.45);
+}
+
+.tropa-status-loading .tropa-status-dot {
+    background: #c8b698;
+}
+
+.tropa-status-online .tropa-status-dot {
+    background: #48d16f;
+    box-shadow: 0 0 0 3px rgba(72, 209, 111, 0.25);
+}
+
+.tropa-status-offline .tropa-status-dot {
+    background: #e8584a;
+}
+
+.tropa-status-maintenance .tropa-status-dot {
+    background: #f5b324;
+}
+
+.tropa-status-text {
+    font-weight: 800;
+}
+
+.tropa-status-msg {
+    font-weight: 600;
+    opacity: 0.92;
+}
+
+/* ======================================================
+   SEÇÃO 2: APRESENTAÇÃO (PERGAMINHO DA VILA)
+   ====================================================== */
+.tropa-intro {
+    position: relative;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(245, 179, 36, 0.14), transparent 46%),
+        linear-gradient(180deg, #f6ebd1 0%, var(--tr-parchment) 100%);
+    color: var(--tr-ink);
+    padding-block: clamp(54px, 7vw, 96px);
+}
+
+.tropa-intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 68px);
+    align-items: start;
+}
+
+.tropa-intro-title-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tropa-intro-crest-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.tropa-intro-crest {
+    flex-shrink: 0;
+}
+
+.tropa-intro-platform {
+    font-family: var(--tr-font-label);
+    font-size: 1rem;
+    color: var(--tr-royal);
+}
+
+.tropa-intro-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: clamp(22px, 3vw, 32px);
+    background: var(--tr-parchment-card);
+    border: 3px solid var(--tr-wood-outline);
+    border-radius: 16px;
+    box-shadow:
+        inset 0 0 0 3px rgba(134, 86, 51, 0.25),
+        8px 8px 0 rgba(74, 44, 25, 0.18);
+    color: var(--tr-ink);
+}
+
+.tropa-intro-prose p {
+    margin: 0;
+    font-size: clamp(1.04rem, 1.3vw, 1.16rem);
+    line-height: 1.68;
+}
+
+/* ======================================================
+   SEÇÃO 3: HERÓIS (SALÃO DO CASTELO - PERSONAGEM VAZANDO)
+   ====================================================== */
+.tropa-heroes {
+    position: relative;
+    background:
+        radial-gradient(circle at 22% 35%, rgba(245, 179, 36, 0.13), transparent 48%),
+        linear-gradient(180deg, #3a2315 0%, #2a180e 100%);
+    color: var(--tr-cream);
+    padding-block: clamp(54px, 6.5vw, 92px);
+}
+
+.tropa-heroes-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px 28px;
+    margin-bottom: clamp(24px, 3vw, 38px);
+}
+
+.tropa-heroes-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 390px) minmax(0, 1fr);
+    gap: clamp(28px, 4.5vw, 56px);
+    align-items: end;
+}
+
+.tropa-hero-stage {
+    position: relative;
+    padding-top: 72px; /* espaço real para a cabeça do herói vazar acima da moldura */
+}
+
+.tropa-hero-frame {
+    position: relative;
+    height: 310px;
+    border: 4px solid var(--tr-wood-outline);
+    border-radius: 18px;
+    box-shadow:
+        0 0 0 4px var(--tr-wood-trim),
+        0 0 0 7px var(--tr-wood-outline),
+        0 18px 40px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+    background: #1c120b;
+}
+
+.tropa-hero-scene-img {
+    object-fit: cover;
+    object-position: center 45%;
+    transition: opacity 260ms ease;
+}
+
+.tropa-hero-frame-tint {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(16, 10, 6, 0.08) 0%, rgba(16, 10, 6, 0.24) 60%, rgba(16, 10, 6, 0.82) 100%);
+    pointer-events: none;
+}
+
+.tropa-hero-portrait-breakout {
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    transform: translateX(-50%);
+    width: 300px;
+    z-index: 3;
+    pointer-events: none;
+    filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.68));
+    transition: transform 220ms ease;
+}
+
+.tropa-hero-portrait-img {
+    display: block;
+    width: 300px;
+    height: auto;
+    /* Os retratos do jogo são cortados nas laterais; some com o corte reto. */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 88%, transparent);
+}
+
+.tropa-hero-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.tropa-hero-card-info {
+    background: var(--tr-parchment-card);
+    color: var(--tr-ink);
+    border: 3px solid var(--tr-wood-outline);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.tropa-hero-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 22px;
+    background: linear-gradient(180deg, var(--tr-royal-hi) 0%, var(--tr-royal) 100%);
+    border-bottom: 3px solid var(--tr-wood-outline);
+    color: #fff9ec;
+}
+
+.tropa-hero-name {
+    font-family: var(--tr-font-display);
+    font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+    line-height: 1.1;
+    margin: 0;
+    text-shadow: 0 3px 0 rgba(12, 24, 58, 0.85);
+}
+
+.tropa-hero-role-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 8px;
+    border: 2.5px solid var(--tr-wood-outline);
+    background: var(--tr-parchment-card);
+    color: var(--tr-ink);
+    font-family: var(--tr-font-label);
+    font-size: 0.98rem;
+    box-shadow: 0 2px 0 var(--tr-wood-outline);
+}
+
+.tropa-hero-role-swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    border: 1.5px solid var(--tr-wood-outline);
+    flex-shrink: 0;
+}
+
+.tropa-hero-card-body {
+    padding: 20px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tropa-hero-quote {
+    margin: 0;
+    font-family: var(--tr-font-label);
+    font-size: clamp(1.18rem, 1.7vw, 1.4rem);
+    color: var(--tr-wood-warm);
+}
+
+.tropa-hero-desc {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--tr-ink);
+}
+
+.tropa-hero-roster {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.tropa-hero-pick {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 6px 8px;
+    min-height: 92px;
+    background: #472c1b;
+    border: 3px solid var(--tr-wood-outline);
+    border-radius: 12px;
+    color: var(--tr-cream);
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--tr-wood-outline);
+    transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.tropa-hero-pick:hover {
+    transform: translateY(-2px);
+    background: #5c3923;
+}
+
+.tropa-hero-pick[aria-pressed='true'] {
+    background: linear-gradient(180deg, var(--tr-royal-hi) 0%, var(--tr-royal) 100%);
+    border-color: var(--tr-gold-hi);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 0 var(--tr-wood-outline), 0 0 0 2px var(--tr-wood-outline);
+}
+
+.tropa-hero-pick-thumb {
+    width: 56px;
+    height: 62px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid var(--tr-wood-outline);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.tropa-hero-pick-thumb img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.tropa-hero-pick-name {
+    font-family: var(--tr-font-label);
+    font-size: 0.9rem;
+    line-height: 1.1;
+}
+
+/* ======================================================
+   SEÇÃO 4: COMBATE (MASMORRA ESCURA)
+   ====================================================== */
+.tropa-combat {
+    position: relative;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(232, 99, 32, 0.16), transparent 40%),
+        radial-gradient(circle at 86% 74%, rgba(232, 99, 32, 0.12), transparent 42%),
+        linear-gradient(180deg, var(--tr-stone) 0%, var(--tr-stone-deep) 100%);
+    color: var(--tr-cream);
+    padding-block: clamp(64px, 8vw, 112px);
+}
+
+.tropa-combat-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(24px, 4vw, 52px);
+    align-items: end;
+    margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.tropa-combat-top p {
+    margin: 0;
+    color: #d8d1c5;
+    font-size: clamp(1.02rem, 1.3vw, 1.14rem);
+}
+
+.tropa-combat-media {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 18px;
+    margin-bottom: clamp(32px, 4.5vw, 52px);
+}
+
+.tropa-combat-main {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border: 3px solid #090c10;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 0 2px rgba(242, 125, 36, 0.35), 0 16px 38px rgba(0, 0, 0, 0.55);
+}
+
+.tropa-combat-stack {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 18px;
+}
+
+.tropa-combat-sub {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border: 3px solid #090c10;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.tropa-combat-points {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 16px 24px;
+}
+
+.tropa-combat-point {
+    display: grid;
+    grid-template-columns: 6px 1fr;
+    gap: 16px;
+    padding: 18px 20px;
+    background: var(--tr-stone-panel);
+    border: 2.5px solid #0b0e12;
+    border-radius: 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.tropa-combat-point:nth-child(2),
+.tropa-combat-point:nth-child(3) {
+    background: #1b222b;
+}
+
+.tropa-combat-bar {
+    border-radius: 99px;
+    background: linear-gradient(180deg, var(--tr-gold) 0%, var(--tr-fire) 100%);
+}
+
+.tropa-combat-point:nth-child(2) .tropa-combat-bar {
+    background: linear-gradient(180deg, var(--tr-spectral) 0%, var(--tr-royal-hi) 100%);
+}
+
+.tropa-combat-point:nth-child(3) .tropa-combat-bar {
+    background: linear-gradient(180deg, #ff9947 0%, #c73c22 100%);
+}
+
+.tropa-combat-point:nth-child(4) .tropa-combat-bar {
+    background: linear-gradient(180deg, #ffe26a 0%, #b56817 100%);
+}
+
+.tropa-combat-point h3 {
+    color: var(--tr-cream);
+    margin-bottom: 4px;
+}
+
+.tropa-combat-point p {
+    margin: 0;
+    color: #cdc5b8;
+    font-size: 0.97rem;
+}
+
+/* ======================================================
+   SEÇÃO 5: INIMIGOS (PROFUNDEZAS DAS RUÍNAS)
+   ====================================================== */
+.tropa-enemies {
+    position: relative;
+    background:
+        radial-gradient(circle at 75% 28%, rgba(94, 196, 255, 0.11), transparent 44%),
+        linear-gradient(180deg, var(--tr-stone-deep) 0%, #161c24 100%);
+    color: var(--tr-cream);
+    padding-top: clamp(20px, 3vw, 40px);
+    padding-bottom: clamp(68px, 8vw, 114px);
+}
+
+.tropa-enemies-head {
+    max-width: 58ch;
+    margin-bottom: clamp(26px, 4vw, 42px);
+}
+
+.tropa-enemies-list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(24px, 3.5vw, 38px);
+}
+
+.tropa-enemy-lanceiro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: clamp(18px, 2.6vw, 28px);
+    background: var(--tr-stone-panel);
+    border: 3px solid #090c10;
+    border-radius: 16px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+.tropa-enemy-lanceiro-media {
+    position: relative;
+    aspect-ratio: 3 / 1;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #354150;
+    background: #1b222c;
+}
+
+.tropa-enemy-arqueiro {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+    gap: clamp(20px, 3.5vw, 36px);
+    align-items: center;
+    padding: clamp(18px, 2.6vw, 28px);
+    background: #1b212a;
+    border: 3px solid #090c10;
+    border-radius: 16px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+.tropa-enemy-arqueiro-media {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #354150;
+    background: #23201d;
+}
+
+.tropa-enemy-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tropa-enemy-copy h3 {
+    font-family: var(--tr-font-display);
+    font-size: clamp(1.32rem, 2vw, 1.7rem);
+    color: var(--tr-cream);
+}
+
+.tropa-enemy-copy p {
+    margin: 0;
+    color: #d4cdc1;
+    font-size: 1.06rem;
+}
+
+/* ======================================================
+   SEÇÃO 6: VILA (VOLTA À LUZ DO REFÚGIO)
+   ====================================================== */
+.tropa-village {
+    position: relative;
+    background:
+        radial-gradient(circle at 20% 15%, rgba(255, 224, 102, 0.2), transparent 46%),
+        linear-gradient(180deg, #f5e9cb 0%, var(--tr-parchment-deep) 100%);
+    color: var(--tr-ink);
+    padding-block: clamp(64px, 8vw, 112px);
+}
+
+.tropa-village-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(20px, 4vw, 48px);
+    align-items: end;
+    margin-bottom: clamp(24px, 3.5vw, 38px);
+}
+
+.tropa-village-head p {
+    margin: 0;
+    color: var(--tr-ink-soft);
+    font-size: clamp(1.02rem, 1.3vw, 1.12rem);
+}
+
+.tropa-village-stage-wrap {
+    margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.tropa-village-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+    margin-bottom: 14px;
+}
+
+.tropa-village-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tropa-village-tab {
+    min-height: 44px;
+    padding: 8px 18px;
+    font-family: var(--tr-font-label);
+    font-size: 0.98rem;
+    color: var(--tr-ink);
+    background: var(--tr-parchment-card);
+    border: 2.5px solid var(--tr-wood-outline);
+    border-radius: 10px;
+    box-shadow: 0 3px 0 var(--tr-wood-outline);
+    cursor: pointer;
+    transition: transform 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.tropa-village-tab:hover {
+    transform: translateY(-1px);
+    background: #fff9ea;
+}
+
+.tropa-village-tab[aria-pressed='true'] {
+    background: linear-gradient(180deg, var(--tr-royal-hi) 0%, var(--tr-royal) 100%);
+    color: #fff9ec;
+    border-color: var(--tr-wood-outline);
+    box-shadow: inset 0 2px 0 rgba(160, 200, 255, 0.4), 0 3px 0 var(--tr-wood-outline);
+}
+
+.tropa-village-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    max-height: 620px;
+    width: 100%;
+    border: 4px solid var(--tr-wood-outline);
+    border-radius: 18px;
+    overflow: hidden;
+    background: #231910;
+    box-shadow:
+        0 0 0 4px var(--tr-wood-trim),
+        0 0 0 7px var(--tr-wood-outline),
+        0 18px 36px rgba(42, 23, 10, 0.28);
+}
+
+.tropa-village-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    z-index: 1;
+}
+
+.tropa-village-layer {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 520ms ease;
+    pointer-events: none;
+}
+
+.tropa-village-layer-active {
+    opacity: 1;
+}
+
+.tropa-village-caption {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    z-index: 2;
+    padding: 6px 14px;
+    background: rgba(36, 19, 9, 0.88);
+    color: var(--tr-cream);
+    border: 2px solid var(--tr-wood-trim);
+    border-radius: 8px;
+    font-family: var(--tr-font-label);
+    font-size: 0.96rem;
+}
+
+.tropa-village-places {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.tropa-place {
+    grid-column: span 6;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 22px;
+    background: var(--tr-parchment-card);
+    border: 3px solid var(--tr-wood-outline);
+    border-left-width: 10px;
+    border-radius: 12px;
+    box-shadow: 0 4px 0 rgba(36, 19, 9, 0.22);
+}
+
+.tropa-place:nth-child(1) {
+    grid-column: span 7;
+    border-left-color: var(--tr-royal);
+}
+
+.tropa-place:nth-child(2) {
+    grid-column: span 5;
+    border-left-color: var(--tr-fire);
+}
+
+.tropa-place:nth-child(3) {
+    grid-column: span 5;
+    border-left-color: var(--tr-market);
+}
+
+.tropa-place:nth-child(4) {
+    grid-column: span 7;
+    border-left-color: #2f5b9c;
+}
+
+.tropa-place h3 {
+    color: var(--tr-ink);
+}
+
+.tropa-place p {
+    margin: 0;
+    color: var(--tr-ink-soft);
+}
+
+/* ======================================================
+   SEÇÃO 7: COMPANHEIROS (MERCADO + OFICINA)
+   ====================================================== */
+.tropa-pets {
+    position: relative;
+    background:
+        radial-gradient(circle at 82% 16%, rgba(138, 73, 191, 0.24), transparent 44%),
+        linear-gradient(180deg, #362015 0%, #27170e 100%);
+    color: var(--tr-cream);
+    padding-block: clamp(64px, 8vw, 108px);
+}
+
+.tropa-market-awning {
+    height: 18px;
+    width: 100%;
+    background: repeating-linear-gradient(
+        90deg,
+        #7f3eb8 0 44px,
+        #9d5be0 44px 88px
+    );
+    border-top: 3px solid var(--tr-wood-outline);
+    border-bottom: 3px solid var(--tr-wood-outline);
+    box-shadow: 0 5px 0 rgba(20, 10, 5, 0.45);
+}
+
+.tropa-pets-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(18px, 4vw, 48px);
+    align-items: end;
+    margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.tropa-pets-head p {
+    margin: 0;
+    color: var(--tr-cream-soft);
+}
+
+.tropa-pets-shelf {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 28px 18px;
+    margin-bottom: clamp(36px, 5vw, 56px);
+    padding-top: 26px;
+}
+
+.tropa-pet-item {
+    position: relative;
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px 16px 14px;
+    background: var(--tr-parchment-card);
+    color: var(--tr-ink);
+    border: 3px solid var(--tr-wood-outline);
+    border-radius: 14px;
+    box-shadow: 0 6px 0 var(--tr-wood-outline);
+}
+
+.tropa-pet-item:nth-child(1),
+.tropa-pet-item:nth-child(2) {
+    grid-column: span 3;
+}
+
+.tropa-pet-pedestal {
+    width: 112px;
+    height: 100px;
+    border-radius: 11px;
+    border: 2.5px solid var(--tr-wood-outline);
+    background: #3d2415;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+    box-shadow: inset 0 0 0 2px rgba(255, 224, 178, 0.14);
+}
+
+.tropa-pet-img {
+    width: 114px;
+    height: 114px;
+    object-fit: contain;
+    margin-bottom: 2px;
+    transform: translateY(-10px);
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
+}
+
+.tropa-pet-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tropa-pet-item h3 {
+    color: var(--tr-ink);
+    font-size: 1.16rem;
+}
+
+.tropa-pet-item p {
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--tr-ink-soft);
+    line-height: 1.45;
+}
+
+/* Bloco da oficina claramente marcado como prévia */
+.tropa-workshop {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+    gap: clamp(20px, 3.5vw, 38px);
+    align-items: center;
+    padding: clamp(20px, 3vw, 30px);
+    background: linear-gradient(135deg, #2d1b3d 0%, #3d2417 100%);
+    border: 3px dashed var(--tr-gold);
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.tropa-workshop-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.tropa-badge-preview {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 7px;
+    background: var(--tr-market);
+    color: #fff8ef;
+    border: 2px solid var(--tr-gold);
+    font-family: var(--tr-font-label);
+    font-size: 0.9rem;
+}
+
+.tropa-workshop-copy p {
+    margin: 0;
+    color: var(--tr-cream);
+    font-size: 1.04rem;
+}
+
+.tropa-workshop-frame {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 3px solid var(--tr-wood-outline);
+    background: #232326;
+}
+
+/* ======================================================
+   SEÇÃO 8: GALERIA + LIGHTBOX <dialog>
+   ====================================================== */
+.tropa-gallery {
+    position: relative;
+    background: linear-gradient(180deg, #1b1f27 0%, #151920 100%);
+    color: var(--tr-cream);
+    padding-block: clamp(64px, 8vw, 108px);
+}
+
+.tropa-gallery-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px;
+    margin-bottom: clamp(24px, 3.5vw, 40px);
+}
+
+.tropa-gallery-hint {
+    margin: 0;
+    color: #cfc7ba;
+    font-size: 0.95rem;
+}
+
+.tropa-gallery-mosaic {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.tropa-gallery-tile {
+    position: relative;
+    grid-column: span 4;
+    aspect-ratio: 16 / 10;
+    padding: 0;
+    border: 3px solid #090c10;
+    border-radius: 13px;
+    overflow: hidden;
+    background: #101318;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+    transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.tropa-gallery-tile:nth-child(1) {
+    grid-column: span 7;
+    aspect-ratio: auto;
+    min-height: 350px;
+}
+
+.tropa-gallery-tile:nth-child(2) {
+    grid-column: span 5;
+    aspect-ratio: auto;
+    min-height: 350px;
+}
+
+.tropa-gallery-tile:nth-child(3) {
+    grid-column: span 4;
+}
+
+.tropa-gallery-tile:nth-child(4) {
+    grid-column: span 4;
+}
+
+.tropa-gallery-tile:nth-child(5) {
+    grid-column: span 4;
+}
+
+.tropa-gallery-tile:nth-child(6) {
+    grid-column: span 12;
+    aspect-ratio: 21 / 8;
+}
+
+.tropa-gallery-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--tr-gold);
+}
+
+.tropa-gallery-tile-cap {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    padding: 26px 14px 10px;
+    background: linear-gradient(180deg, transparent 0%, rgba(11, 14, 18, 0.88) 100%);
+    color: #faf0d7;
+    font-size: 0.9rem;
+    text-align: left;
+    line-height: 1.3;
+}
+
+/* Dialog Lightbox */
+.tropa-dialog {
+    width: min(94vw, 1140px);
+    max-width: 1140px;
+    max-height: 92dvh;
+    padding: 0;
+    margin: auto;
+    border: 4px solid var(--tr-wood-trim);
+    border-radius: 16px;
+    background: #17120d;
+    color: var(--tr-cream);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.82);
+    overflow: hidden;
+}
+
+.tropa-dialog::backdrop {
+    background: rgba(8, 6, 4, 0.84);
+}
+
+.tropa-dialog-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #27180e;
+    border-bottom: 2px solid var(--tr-wood-trim);
+}
+
+.tropa-dialog-counter {
+    font-family: var(--tr-font-label);
+    font-size: 1rem;
+    color: var(--tr-gold-hi);
+}
+
+.tropa-dialog-close {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 16px;
+    font-family: var(--tr-font-label);
+    font-size: 0.95rem;
+    color: #fff8e8;
+    background: #a12c20;
+    border: 2.5px solid var(--tr-wood-outline);
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.tropa-dialog-stage {
+    position: relative;
+    background: #0d0a07;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tropa-dialog-img {
+    display: block;
+    width: 100%;
+    max-height: 68dvh;
+    object-fit: contain;
+    height: auto;
+}
+
+.tropa-dialog-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    background: #23150c;
+    border-top: 2px solid rgba(134, 86, 51, 0.45);
+}
+
+.tropa-dialog-caption {
+    margin: 0;
+    font-size: 0.98rem;
+    color: var(--tr-cream);
+}
+
+.tropa-dialog-nav {
+    display: flex;
+    gap: 10px;
+}
+
+/* ======================================================
+   SEÇÃO 9: DIÁRIO (PREVIEW) & SEÇÃO 10: ÚLTIMAS ATUALIZAÇÕES
+   ====================================================== */
+.tropa-journal {
+    position: relative;
+    background: linear-gradient(180deg, var(--tr-parchment) 0%, #ead8b2 100%);
+    color: var(--tr-ink);
+    padding-block: clamp(64px, 8vw, 108px);
+}
+
+.tropa-section-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: clamp(24px, 3.5vw, 38px);
+}
+
+.tropa-posts-featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.tropa-post-hero-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--tr-ink);
+    background: var(--tr-parchment-card);
+    border: 3px solid var(--tr-wood-outline);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 7px 0 rgba(36, 19, 9, 0.24);
+    transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.tropa-post-hero-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--tr-royal);
+}
+
+.tropa-post-cover {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #23180f;
+    border-bottom: 3px solid var(--tr-wood-outline);
+}
+
+.tropa-post-body {
+    padding: 20px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.tropa-post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    font-size: 0.88rem;
+    color: var(--tr-ink-soft);
+}
+
+.tropa-post-title {
+    font-family: var(--tr-font-display);
+    font-size: clamp(1.22rem, 1.8vw, 1.52rem);
+    line-height: 1.22;
+    margin: 0;
+    color: var(--tr-ink);
+}
+
+.tropa-post-summary {
+    margin: 0;
+    color: var(--tr-ink-soft);
+    font-size: 0.98rem;
+}
+
+.tropa-posts-side {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.tropa-post-side-card {
+    display: grid;
+    grid-template-columns: 152px minmax(0, 1fr);
+    text-decoration: none;
+    color: var(--tr-ink);
+    background: var(--tr-parchment-card);
+    border: 3px solid var(--tr-wood-outline);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 0 rgba(36, 19, 9, 0.2);
+    transition: transform 160ms ease, border-color 160ms ease;
+    flex: 1;
+}
+
+.tropa-post-side-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--tr-royal);
+}
+
+.tropa-post-side-thumb {
+    position: relative;
+    min-height: 132px;
+    background: #23180f;
+    border-right: 3px solid var(--tr-wood-outline);
+}
+
+.tropa-post-side-body {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+}
+
+.tropa-post-side-body .tropa-post-title {
+    font-size: 1.08rem;
+}
+
+.tropa-empty-box {
+    padding: clamp(24px, 3.5vw, 38px);
+    background: var(--tr-parchment-card);
+    border: 3px dashed var(--tr-wood-trim);
+    border-radius: 16px;
+    color: var(--tr-ink);
+    max-width: 62ch;
+}
+
+.tropa-empty-box h3 {
+    margin-bottom: 8px;
+    color: var(--tr-ink);
+}
+
+.tropa-empty-box p {
+    margin: 0;
+    color: var(--tr-ink-soft);
+}
+
+/* Bloco de últimas atualizações */
+.tropa-updates {
+    background: #3d2415;
+    color: var(--tr-cream);
+    padding-block: clamp(56px, 7vw, 90px);
+    border-top: 4px solid var(--tr-wood-outline);
+    border-bottom: 4px solid var(--tr-wood-outline);
+}
+
+.tropa-update-sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    gap: clamp(20px, 4vw, 44px);
+    padding: clamp(22px, 3.2vw, 34px);
+    background: var(--tr-parchment-card);
+    color: var(--tr-ink);
+    border: 3px solid var(--tr-wood-outline);
+    border-radius: 16px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.tropa-update-version {
+    font-family: var(--tr-font-display);
+    font-size: clamp(1.45rem, 2.5vw, 2rem);
+    color: var(--tr-royal);
+    margin: 8px 0 4px;
+}
+
+.tropa-update-list {
+    list-style: disc;
+    margin: 12px 0 0;
+    padding-left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--tr-ink);
+}
+
+/* ======================================================
+   SEÇÃO 11: ALPHA FECHADA
+   ====================================================== */
+.tropa-alpha {
+    background: linear-gradient(180deg, #efe1bf 0%, #e4d1a6 100%);
+    color: var(--tr-ink);
+    padding-block: clamp(60px, 7.5vw, 102px);
+}
+
+.tropa-alpha-panel {
+    border: 4px solid var(--tr-wood-outline);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--tr-parchment-card);
+    box-shadow: 0 10px 0 rgba(36, 19, 9, 0.22);
+}
+
+.tropa-alpha-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px clamp(20px, 3vw, 34px);
+    background: linear-gradient(180deg, var(--tr-royal-hi) 0%, var(--tr-royal) 100%);
+    border-bottom: 4px solid var(--tr-wood-outline);
+    color: #fff9ec;
+}
+
+.tropa-alpha-header .tropa-h2 {
+    color: #fff9ec;
+    text-shadow: 0 3px 0 rgba(12, 24, 58, 0.8);
+}
+
+.tropa-alpha-list {
+    list-style: none;
+    margin: 0;
+    padding: clamp(22px, 3.2vw, 36px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 30px;
+}
+
+.tropa-alpha-list li {
+    position: relative;
+    padding-left: 24px;
+    font-size: 1.03rem;
+    line-height: 1.6;
+    color: var(--tr-ink);
+}
+
+.tropa-alpha-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 11px;
+    height: 11px;
+    background: var(--tr-gold);
+    border: 2px solid var(--tr-wood-outline);
+    transform: rotate(45deg);
+}
+
+/* ======================================================
+   SEÇÃO 12: DOWNLOAD E INSTALAÇÃO
+   ====================================================== */
+.tropa-download-sec {
+    position: relative;
+    background:
+        radial-gradient(circle at 18% 24%, rgba(232, 99, 32, 0.22), transparent 44%),
+        linear-gradient(180deg, #2d1a0f 0%, #1f120a 100%);
+    color: var(--tr-cream);
+    padding-block: clamp(68px, 8vw, 114px);
+}
+
+.tropa-download-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(26px, 4.5vw, 54px);
+    align-items: start;
+}
+
+.tropa-download-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.tropa-install-col {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.tropa-install-card {
+    padding: 20px 24px;
+    background: var(--tr-wood-mid);
+    border: 3px solid var(--tr-wood-outline);
+    border-radius: 14px;
+    box-shadow: inset 0 2px 0 rgba(255, 224, 178, 0.12), 0 6px 0 var(--tr-wood-outline);
+}
+
+.tropa-install-card-alt {
+    background: #311d11;
+}
+
+.tropa-install-card h3 {
+    color: var(--tr-gold-hi);
+    margin-bottom: 12px;
+}
+
+.tropa-install-steps {
+    list-style: decimal;
+    margin: 0;
+    padding-left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--tr-cream);
+}
+
+.tropa-install-steps li::marker {
+    color: var(--tr-gold-hi);
+    font-family: var(--tr-font-label);
+}
+
+.tropa-windows-warning {
+    margin-top: clamp(24px, 3.5vw, 36px);
+    padding: 18px 22px;
+    background: #3f2812;
+    border: 3px solid var(--tr-gold);
+    border-radius: 14px;
+    color: #fff4d8;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    align-items: start;
+}
+
+.tropa-warning-label {
+    font-family: var(--tr-font-label);
+    font-size: 0.95rem;
+    padding: 4px 10px;
+    background: var(--tr-gold);
+    color: #241205;
+    border: 2px solid var(--tr-wood-outline);
+    border-radius: 7px;
+    white-space: nowrap;
+}
+
+.tropa-windows-warning p {
+    margin: 0;
+    font-size: 0.97rem;
+    line-height: 1.6;
+}
+
+/* ======================================================
+   SEÇÃO 13: PERGUNTAS FREQUENTES (<details>)
+   ====================================================== */
+.tropa-faq {
+    background: linear-gradient(180deg, #f3e6c8 0%, #ead8b0 100%);
+    color: var(--tr-ink);
+    padding-block: clamp(64px, 8vw, 108px);
+}
+
+.tropa-faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: clamp(24px, 4.5vw, 56px);
+    align-items: start;
+}
+
+.tropa-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tropa-faq-item {
+    background: var(--tr-parchment-card);
+    border: 3px solid var(--tr-wood-outline);
+    border-radius: 13px;
+    box-shadow: 0 4px 0 rgba(36, 19, 9, 0.2);
+    overflow: hidden;
+}
+
+.tropa-faq-item summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 54px;
+    padding: 14px 20px;
+    font-family: var(--tr-font-label);
+    font-size: 1.08rem;
+    color: var(--tr-ink);
+    cursor: pointer;
+}
+
+.tropa-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.tropa-faq-chevron {
+    width: 12px;
+    height: 12px;
+    border-right: 3px solid var(--tr-wood-warm);
+    border-bottom: 3px solid var(--tr-wood-warm);
+    transform: rotate(45deg);
+    transition: transform 180ms ease;
+    flex-shrink: 0;
+    margin-top: -3px;
+}
+
+.tropa-faq-item[open] .tropa-faq-chevron {
+    transform: rotate(225deg);
+    margin-top: 3px;
+}
+
+.tropa-faq-answer {
+    padding: 0 20px 18px;
+    color: var(--tr-ink-soft);
+    font-size: 1rem;
+    line-height: 1.65;
+    border-top: 2px dashed rgba(134, 86, 51, 0.35);
+    padding-top: 14px;
+}
+
+.tropa-faq-answer p {
+    margin: 0;
+}
+
+/* ======================================================
+   SUBPÁGINAS: NAV INTERNA, DEVLOG INDEX, DEVLOG POST, PATCH NOTES
+   ====================================================== */
+.tropa-sub-header {
+    padding-top: 102px;
+    padding-bottom: 24px;
+    background: linear-gradient(180deg, #2d1b10 0%, #3b2416 100%);
+    color: var(--tr-cream);
+    border-bottom: 4px solid var(--tr-wood-outline);
+}
+
+.tropa-sub-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+}
+
+.tropa-sub-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--tr-cream);
+    font-family: var(--tr-font-display);
+    font-size: 1.15rem;
+    min-height: 44px;
+}
+
+.tropa-sub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tropa-sub-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    font-family: var(--tr-font-label);
+    font-size: 0.96rem;
+    text-decoration: none;
+    color: var(--tr-cream);
+    background: #4e301d;
+    border: 2.5px solid var(--tr-wood-outline);
+    border-radius: 9px;
+    box-shadow: 0 3px 0 var(--tr-wood-outline);
+}
+
+.tropa-sub-link:hover {
+    background: #613c24;
+}
+
+.tropa-sub-link-active {
+    background: linear-gradient(180deg, var(--tr-royal-hi) 0%, var(--tr-royal) 100%);
+    border-color: var(--tr-gold);
+}
+
+.tropa-sub-hero {
+    background: linear-gradient(180deg, #3b2416 0%, #2a180e 100%);
+    color: var(--tr-cream);
+    padding-top: clamp(28px, 4vw, 48px);
+    padding-bottom: clamp(40px, 5.5vw, 64px);
+}
+
+.tropa-sub-hero h1 {
+    font-family: var(--tr-font-display);
+    font-size: clamp(1.85rem, 3.8vw, 3rem);
+    line-height: 1.15;
+    margin: 0 0 12px;
+    color: #fff8e6;
+    text-shadow: 0 4px 0 rgba(18, 9, 4, 0.8);
+}
+
+.tropa-sub-hero p {
+    margin: 0;
+    color: var(--tr-cream-soft);
+    max-width: 58ch;
+    font-size: clamp(1.02rem, 1.3vw, 1.14rem);
+}
+
+.tropa-sub-body {
+    background: linear-gradient(180deg, var(--tr-parchment) 0%, #ead8b2 100%);
+    color: var(--tr-ink);
+    padding-block: clamp(40px, 5.5vw, 76px);
+    min-height: 55vh;
+}
+
+/* Lista do Devlog Index */
+.tropa-devlog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.tropa-devlog-lead-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    text-decoration: none;
+    color: var(--tr-ink);
+    background: var(--tr-parchment-card);
+    border: 3px solid var(--tr-wood-outline);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 0 rgba(36, 19, 9, 0.24);
+    transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.tropa-devlog-lead-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--tr-royal);
+}
+
+.tropa-devlog-lead-media {
+    position: relative;
+    min-height: 260px;
+    background: #1f160e;
+    border-right: 3px solid var(--tr-wood-outline);
+}
+
+.tropa-devlog-row-card {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    text-decoration: none;
+    color: var(--tr-ink);
+    background: var(--tr-parchment-card);
+    border: 3px solid var(--tr-wood-outline);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 0 rgba(36, 19, 9, 0.2);
+    transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.tropa-devlog-row-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--tr-royal);
+}
+
+.tropa-devlog-row-media {
+    position: relative;
+    min-height: 158px;
+    background: #1f160e;
+    border-right: 3px solid var(--tr-wood-outline);
+}
+
+/* Artigo do Devlog */
+.tropa-article-cover {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border: 4px solid var(--tr-wood-outline);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: clamp(28px, 4vw, 44px);
+    box-shadow: 0 12px 30px rgba(36, 19, 9, 0.28);
+    background: #1f160e;
+}
+
+.tropa-article-sheet {
+    background: var(--tr-parchment-card);
+    border: 3px solid var(--tr-wood-outline);
+    border-radius: 18px;
+    padding: clamp(24px, 4vw, 48px);
+    box-shadow: 0 8px 0 rgba(36, 19, 9, 0.22);
+}
+
+.tropa-prose {
+    font-size: clamp(1.04rem, 1.25vw, 1.14rem);
+    line-height: 1.75;
+    color: var(--tr-ink);
+}
+
+.tropa-prose > *:first-child {
+    margin-top: 0;
+}
+
+.tropa-prose > *:last-child {
+    margin-bottom: 0;
+}
+
+.tropa-prose h2 {
+    font-family: var(--tr-font-display);
+    font-size: clamp(1.38rem, 2.2vw, 1.78rem);
+    line-height: 1.25;
+    margin: 2em 0 0.65em;
+    color: var(--tr-ink);
+}
+
+.tropa-prose h3 {
+    font-family: var(--tr-font-label);
+    font-size: 1.24rem;
+    margin: 1.6em 0 0.5em;
+    color: var(--tr-wood-warm);
+}
+
+.tropa-prose p {
+    margin: 0 0 1.15em;
+}
+
+.tropa-prose strong {
+    font-weight: 800;
+    color: #1c0f06;
+}
+
+.tropa-prose ul {
+    list-style: disc;
+    margin: 0 0 1.2em;
+    padding-left: 24px;
+}
+
+.tropa-prose ol {
+    list-style: decimal;
+    margin: 0 0 1.2em;
+    padding-left: 24px;
+}
+
+.tropa-prose li {
+    margin-bottom: 0.45em;
+}
+
+.tropa-prose blockquote {
+    margin: 1.4em 0;
+    padding: 12px 18px;
+    background: #f0e3c3;
+    border-left: 5px solid var(--tr-royal);
+    border-radius: 0 10px 10px 0;
+}
+
+.tropa-prose a {
+    color: var(--tr-royal);
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.tropa-figure {
+    margin: clamp(24px, 3.5vw, 36px) 0;
+}
+
+.tropa-figure-frame {
+    border: 3px solid var(--tr-wood-outline);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #1b140d;
+}
+
+.tropa-figure-frame img,
+.tropa-figure-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.tropa-figcaption {
+    margin-top: 10px;
+    font-size: 0.94rem;
+    color: var(--tr-ink-soft);
+}
+
+/* Comparador antes/depois */
+.tropa-compare {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    overflow: hidden;
+    background: #1b140d;
+    user-select: none;
+}
+
+.tropa-compare-img {
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+}
+
+.tropa-compare-before {
+    position: absolute;
+    inset: 0;
+}
+
+.tropa-compare-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    margin-left: -2px;
+    background: var(--tr-gold-hi);
+    box-shadow: 0 0 0 2px var(--tr-wood-outline);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.tropa-compare-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ffe76e 0%, #f5b324 100%);
+    border: 3px solid var(--tr-wood-outline);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #241205;
+    font-family: var(--tr-font-label);
+    font-size: 1rem;
+}
+
+.tropa-compare-tag {
+    position: absolute;
+    top: 12px;
+    z-index: 2;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: rgba(34, 19, 10, 0.86);
+    color: #fff6e0;
+    border: 2px solid var(--tr-wood-trim);
+    font-family: var(--tr-font-label);
+    font-size: 0.86rem;
+    pointer-events: none;
+}
+
+.tropa-compare-tag-before {
+    left: 12px;
+}
+
+.tropa-compare-tag-after {
+    right: 12px;
+}
+
+.tropa-compare-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 4;
+}
+
+.tropa-compare-range:focus-visible + .tropa-compare-focus-ring {
+    opacity: 1;
+}
+
+.tropa-compare-focus-ring {
+    position: absolute;
+    inset: 4px;
+    border: 3px solid var(--tr-gold-hi);
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.tropa-compare-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #2b1a0f;
+    color: var(--tr-cream);
+    font-size: 0.88rem;
+}
+
+/* Outros posts no rodapé do artigo */
+.tropa-others {
+    margin-top: clamp(36px, 5vw, 56px);
+}
+
+.tropa-others-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 16px;
+}
+
+/* Patch notes */
+.tropa-notes-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.tropa-note-card {
+    background: var(--tr-parchment-card);
+    border: 3px solid var(--tr-wood-outline);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 7px 0 rgba(36, 19, 9, 0.22);
+}
+
+.tropa-note-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 24px;
+    background: #ead7ae;
+    border-bottom: 3px solid var(--tr-wood-outline);
+}
+
+.tropa-note-card-current .tropa-note-head {
+    background: linear-gradient(180deg, var(--tr-royal-hi) 0%, var(--tr-royal) 100%);
+    color: #fff9ec;
+}
+
+.tropa-note-ver {
+    font-family: var(--tr-font-display);
+    font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+    margin: 0;
+}
+
+.tropa-note-body {
+    padding: clamp(20px, 3vw, 30px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.tropa-note-sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 28px;
+}
+
+.tropa-note-group h3 {
+    color: var(--tr-wood-warm);
+    margin-bottom: 8px;
+}
+
+.tropa-note-group ul {
+    list-style: disc;
+    margin: 0;
+    padding-left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* ======================================================
+   RESPONSIVIDADE (390 / 1366 / 1920 / 2560)
+   ====================================================== */
+@media (max-width: 1024px) {
+    .tropa-hero-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .tropa-hero-aside {
+        justify-self: start;
+        align-items: flex-start;
+    }
+
+    .tropa-heroes-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .tropa-hero-stage {
+        max-width: 390px;
+        width: 100%;
+        margin-inline: auto;
+    }
+
+    .tropa-combat-media,
+    .tropa-combat-top,
+    .tropa-village-head,
+    .tropa-pets-head,
+    .tropa-workshop,
+    .tropa-posts-featured,
+    .tropa-update-sheet,
+    .tropa-download-grid,
+    .tropa-faq-layout,
+    .tropa-devlog-lead-card {
+        grid-template-columns: 1fr;
+    }
+
+    .tropa-combat-stack {
+        grid-template-rows: auto;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tropa-pets-shelf {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tropa-pet-item,
+    .tropa-pet-item:nth-child(1),
+    .tropa-pet-item:nth-child(2) {
+        grid-column: span 1;
+    }
+
+    .tropa-enemy-arqueiro {
+        grid-template-columns: 1fr;
+    }
+
+    .tropa-devlog-lead-media {
+        border-right: 0;
+        border-bottom: 3px solid var(--tr-wood-outline);
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+    }
+}
+
+@media (max-width: 760px) {
+    .tropa-hero {
+        min-height: 88svh;
+        padding-top: 96px;
+    }
+
+    .tropa-intro-grid,
+    .tropa-combat-points,
+    .tropa-alpha-list,
+    .tropa-others-grid,
+    .tropa-note-sections {
+        grid-template-columns: 1fr;
+    }
+
+    .tropa-hero-roster {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .tropa-combat-stack {
+        grid-template-columns: 1fr;
+    }
+
+    .tropa-place,
+    .tropa-place:nth-child(1),
+    .tropa-place:nth-child(2),
+    .tropa-place:nth-child(3),
+    .tropa-place:nth-child(4) {
+        grid-column: span 12;
+    }
+
+    .tropa-pets-shelf {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .tropa-pet-item,
+    .tropa-pet-item:nth-child(1),
+    .tropa-pet-item:nth-child(2) {
+        grid-column: span 1;
+        grid-template-columns: 96px minmax(0, 1fr);
+    }
+
+    .tropa-pet-pedestal {
+        width: 96px;
+        height: 88px;
+    }
+
+    .tropa-pet-img {
+        width: 96px;
+        height: 96px;
+    }
+
+    .tropa-hero-frame {
+        height: 270px;
+    }
+
+    .tropa-hero-portrait-breakout,
+    .tropa-hero-portrait-img {
+        width: 260px;
+    }
+
+    .tropa-gallery-tile,
+    .tropa-gallery-tile:nth-child(1),
+    .tropa-gallery-tile:nth-child(2),
+    .tropa-gallery-tile:nth-child(3),
+    .tropa-gallery-tile:nth-child(4),
+    .tropa-gallery-tile:nth-child(5),
+    .tropa-gallery-tile:nth-child(6) {
+        grid-column: span 12;
+        aspect-ratio: 16 / 10;
+        min-height: 0;
+    }
+
+    .tropa-post-side-card,
+    .tropa-devlog-row-card {
+        grid-template-columns: 1fr;
+    }
+
+    .tropa-post-side-thumb,
+    .tropa-devlog-row-media {
+        border-right: 0;
+        border-bottom: 3px solid var(--tr-wood-outline);
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+    }
+
+    .tropa-windows-warning {
+        grid-template-columns: 1fr;
+    }
+
+    .tropa-btn-gold {
+        width: 100%;
+    }
+
+    .tropa-hero-actions {
+        width: 100%;
+        padding-left: 10px;
+    }
+
+    .tropa-download-row {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tropa *,
+    .tropa *::before,
+    .tropa *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+.tropa ol > li {
+    padding-left: 6px;
+}

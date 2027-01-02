@@ -8,6 +8,7 @@ import Providers from '../providers';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { notFound } from 'next/navigation';
+import { SITE_URL } from '../../lib/site';
 import { HTML_LANG, isLocale, localeParams } from '../../lib/i18n';
 
 const inter = Inter({
@@ -16,7 +17,7 @@ const inter = Inter({
 });
 
 export const metadata = {
-    metadataBase: new URL('https://stzlabs.com'),
+    metadataBase: new URL(SITE_URL),
     title: 'STZ LABS',
     description:
         'STZ LABS desenvolve ferramentas de alta performance como STZ CSV Converter, Game XML Translator e STZ Lyrics.',
@@ -63,8 +64,7 @@ export default async function RootLayout({ children, params }) {
                         <KonamiListener />
                     </Providers>
                 </div>
-                <Analytics />
-                <SpeedInsights />
+                {process.env.STZ_CLOUDFLARE ? null : <><Analytics /><SpeedInsights /></>}
             </body>
         </html>
     );

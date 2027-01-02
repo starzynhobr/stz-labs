@@ -5,6 +5,8 @@ import { MOUSE_LOCALES, MOUSE_TOOLS, hubPath, toolPath } from '../lib/mouseTools
 import { loadChangelog } from '../lib/changelog';
 import { GYM_TOOLS, gymToolLanguages, gymToolPath } from '../lib/gymTools';
 import { CATALOG_PATH, loadUis } from '../lib/uiCatalog';
+import { games, gamePath } from '../data/games';
+import { loadDevlog } from '../lib/games/devlog';
 import { DEFAULT_LOCALE, HTML_LANG, LOCALES } from '../lib/i18n';
 
 export const baseUrl = 'https://stzlabs.com';
@@ -98,6 +100,13 @@ export default async function sitemap() {
         alternates: { languages: siteLanguages(path) },
     })));
 
+    const gameRoutes = Object.values(games).flatMap((game) => [
+        ...[['', 0.9], ['/devlog', 0.6], ['/patch-notes', 0.6]].flatMap(([rest, priority]) => LOCALES.map((locale) => ({
+            url: baseUrl + gamePath(game.id, rest, locale), changeFrequency: 'weekly', priority, alternates: { languages: siteLanguages(`/games/${game.id}${rest}`) },
+        }))),
+        ...loadDevlog(game).filter((post) => !post.draft).map((post) => ({ url: baseUrl + gamePath(game.id, `/devlog/${post.slug}`), lastModified: post.date, changeFrequency: 'yearly', priority: 0.5 })),
+    ]);
+
     return [
         ...LOCALES.flatMap((locale) => (
             staticRoutes.map(({ path, priority, changeFrequency }) => ({
@@ -112,5 +121,6 @@ export default async function sitemap() {
         ...gymToolRoutes,
         ...projectRoutes,
         ...catalogRoutes,
+        ...gameRoutes,
     ];
 }

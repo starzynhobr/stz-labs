@@ -47,7 +47,7 @@ export async function generateMetadata({ params }) {
     return getProjectBySlug(slug)?.discontinued ? { ...metadata, robots: { index: false, follow: true } } : metadata;
 }
 
-export const revalidate = 3600;
+export const revalidate = 900;
 
 export default async function ProjectDetailPage({ params }) {
     const { locale, slug } = await params;

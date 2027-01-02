@@ -9,14 +9,16 @@ import type { NextConfig } from "next";
  * call stacks no modo dev e nunca em produção.
  */
 const isDev = process.env.NODE_ENV !== 'production';
+const cloudflare = process.env.STZ_CLOUDFLARE === '1';
 
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline'${cloudflare ? ' https://static.cloudflareinsights.com' : ''}${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  // Na Cloudflare as imagens vão sem otimizador, e as capas do catálogo saem direto da origem delas.
+  `img-src 'self' data: blob:${cloudflare ? ' https://catalog.stzlabs.com' : ''}`,
   "font-src 'self' data:",
-  "connect-src 'self'",
+  `connect-src 'self'${cloudflare ? ' https://cloudflareinsights.com' : ''}`,
   "form-action 'self'",
   "base-uri 'self'",
   "object-src 'none'",
@@ -37,9 +39,11 @@ const nextConfig: NextConfig = {
   turbopack: { root: process.cwd() },
   // Não anunciar a stack para quem varre a internet atrás de versões conhecidas.
   poweredByHeader: false,
+  ...(cloudflare && { env: { STZ_CLOUDFLARE: '1', STZ_SITE_URL: process.env.STZ_SITE_URL || 'https://tropa.stzlabs.com', WALLPAPER_ASSET_BASE: process.env.WALLPAPER_ASSET_BASE || 'https://github.com/starzynhobr/stz-labs/releases/download/wallpapers-v1/' } }),
 
   // Capas do catálogo de UIs: passam pelo otimizador, então o navegador só fala com este domínio.
   images: {
+    unoptimized: cloudflare,
     remotePatterns: [{ protocol: 'https', hostname: 'catalog.stzlabs.com', pathname: '/v1/files/**' }],
   },
 

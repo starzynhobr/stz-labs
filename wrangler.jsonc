@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Só atende tropa.stzlabs.com. O site principal, stzlabs.com, continua na Vercel.
+  "name": "stz-labs-previa",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public", "fetch_redirect_error"],
+  "workers_dev": false,
+  "routes": [{ "pattern": "tropa.stzlabs.com", "custom_domain": true }],
+  "preview_urls": false,
+  // Só os vídeos passam pelo Worker antes: os arquivos estáticos não respondem a Range, e o Safari exige.
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS", "html_handling": "none", "run_worker_first": ["/videos/*.mp4", "/games/*.mp4"] },
+  "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "stz-labs-previa-cache" }],
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "stz-labs-previa" }],
+  "vars": { "STZ_CLOUDFLARE": "1" },
+  "observability": { "enabled": true }
+}

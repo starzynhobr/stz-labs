@@ -1,23 +1,27 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import AutoDownload from '../../../components/AutoDownload';
-import SupportOptionsModal from '../../../components/SupportOptionsModal';
-import TranslatedText from '../../../components/TranslatedText';
-import { Button } from '../../../components/ui/Button';
-import { projects } from '../../../data/projects';
-import { findRelease } from '../../../lib/github';
-import { resolveDownloadUrl } from '../../../lib/downloadPath';
-import { isLocale } from '../../../lib/i18n';
-import { KOFI_URL, MERCADO_PAGO_LINKS } from '../../../lib/support';
+import AutoDownload from '../../../../components/AutoDownload';
+import SupportOptionsModal from '../../../../components/SupportOptionsModal';
+import TranslatedText from '../../../../components/TranslatedText';
+import { Button } from '../../../../components/ui/Button';
+import { projects } from '../../../../data/projects';
+import { findRelease } from '../../../../lib/github';
+import { resolveDownloadUrl } from '../../../../lib/downloadPath';
+import { isLocale } from '../../../../lib/i18n';
+import { KOFI_URL, MERCADO_PAGO_LINKS } from '../../../../lib/support';
 
 /** Página de passagem: não é conteúdo de busca e não deve ser indexada. */
 export const metadata = {
     robots: { index: false, follow: true },
 };
 
-export default async function DownloadPage({ params, searchParams }) {
-    const { locale } = await params;
-    const { app } = await searchParams;
+export const dynamicParams = false;
+export const revalidate = 900;
+export const generateStaticParams = () => projects.filter((item) => !item.discontinued).map(({ slug }) => ({ app: slug }));
+
+/** O endereço público é /<idioma>/download?app=<projeto>; quem traz até aqui é o proxy. */
+export default async function DownloadPage({ params }) {
+    const { locale, app } = await params;
 
     if (!isLocale(locale)) notFound();
 

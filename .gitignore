@@ -42,3 +42,9 @@ next-env.d.ts
 
 # MP4 originais para testar o catálogo localmente
 /public/downloads/wallpapers/
+
+# Cloudflare
+/.open-next/
+/.wrangler/
+/wrangler.principal.jsonc
+.dev.vars*

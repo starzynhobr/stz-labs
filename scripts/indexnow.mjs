@@ -1,6 +1,6 @@
 /**
  * Avisa os buscadores do IndexNow (Bing, Yandex, Seznam, Naver) sobre as URLs
- * do sitemap. Roda depois do deploy de produção — ver .github/workflows/indexnow.yml.
+ * do sitemap. Roda no fim de `npm run cf:publicar`.
  *
  * Uso: node scripts/indexnow.mjs [--dry-run]
  */

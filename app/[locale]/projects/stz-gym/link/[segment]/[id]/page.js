@@ -2,13 +2,17 @@ import { notFound } from 'next/navigation';
 import GymLinkPage from '../../../../../../../components/gym/GymLinkPage';
 import {
     GYM_LINK_KINDS,
+    GYM_LINK_TEMPLATES,
     displayGymLinkId,
     fillGymLinkText,
     getGymLinkCopy,
+    gymLinkCover,
     gymLinkUrl,
     parseGymLinkId,
 } from '../../../../../../../data/stzGymLinks';
 import { isLocale, OG_LOCALE } from '../../../../../../../lib/i18n';
+
+export const generateStaticParams = () => Object.entries(GYM_LINK_TEMPLATES).map(([segment, id]) => ({ segment, id }));
 
 /**
  * Destino do rewrite de stzlabs.com/gym/<u|c|f|p|t>/<id> (ver proxy.js): a URL
@@ -44,8 +48,9 @@ export async function generateMetadata({ params }) {
             type: 'website',
             siteName: 'STZ Gym',
             locale: OG_LOCALE[locale],
+            images: [gymLinkCover(locale, segment)],
         },
-        twitter: { card: 'summary_large_image', title, description },
+        twitter: { card: 'summary_large_image', title, description, images: [gymLinkCover(locale, segment)] },
     };
 }
 
