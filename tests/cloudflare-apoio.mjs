@@ -17,8 +17,9 @@ const counts = new Map();
 const index = () => {
     const note = { version, build: 1, date: '2027-01-01T12:00:00Z', title: 'Versão de teste', summary: 'Só para conferir a página.', totalSize: 592445440, updateSize: 943718, sections: [{ kind: 'novidades', items: ['Item de teste'] }] };
     const payload = Buffer.from(JSON.stringify({
-        format: 1, kind: 'launcher', product: 'tropa-rampage', sequence: 1, version, publishedAt: note.date, notes: [note],
-        file: { path: `tropa-rampage/launcher/${version}/TropaRampageLauncher.exe`, size: 3879731, sha256: 'b'.repeat(64) },
+        format: 1, kind: 'channel', product: 'tropa-rampage', channel: 'alpha', sequence: 1, version, publishedAt: note.date, history: [note],
+        package: { path: `tropa-rampage/alpha/releases/${version}/Teste.zip`, size: 246415360, sha256: 'a'.repeat(64) },
+        launcher: { version: '1.0.0', file: { path: 'tropa-rampage/launcher/1.0.0/TropaRampageLauncher.exe', size: 3879731, sha256: 'b'.repeat(64) } },
     }));
     const signature = sign('sha256', payload, { key: jwk, format: 'jwk', dsaEncoding: 'ieee-p1363' });
     const sent = mode === 'adulterado' ? Buffer.from(payload.toString().replaceAll(version, '6.6.6')) : payload;

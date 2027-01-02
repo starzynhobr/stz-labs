@@ -86,9 +86,10 @@ const copy = {
     install: {
         launcher: [
             'Descarga el launcher y abre el archivo.',
-            'Crea la cuenta con tu invitación, o entra en la que ya tienes.',
-            'Elige la carpeta, o deja la sugerida, haz clic en Instalar y después en Jogar (Jugar).',
+            'Elige la carpeta, o deja la sugerida, y haz clic en Instalar.',
+            'Haz clic en Jogar (Jugar) y crea la cuenta con tu invitación.',
         ],
+        zip: ['Descarga el .zip y extrae la carpeta completa.', 'Abre TropaRampage.exe.', 'Crea la cuenta con tu invitación.'],
         warning: 'Windows puede mostrar "Windows protegió su PC" porque el programa todavía no tiene certificado de firma. Comprueba que el archivo viene de stzlabs.com; después, Más información muestra la opción de ejecutarlo. No desactives el antivirus.',
     },
     faq: [
@@ -105,8 +106,8 @@ const copy = {
         nav: 'Navegación de {name}', home: 'Página del juego', journal: 'Diario', patchNotes: 'Notas de la versión', heroSection: 'Presentación principal',
         status: { loading: 'Consultando el servidor', online: 'Servidor encendido', offline: 'Servidor apagado', maintenance: 'En mantenimiento' },
         soon: 'Próximamente', noVersion: 'No hay ninguna versión disponible ahora. Inténtalo más tarde.',
-        getLauncher: 'Descargar launcher para Windows',
-        launcherNote: 'El launcher se encarga de la cuenta, instala el juego y descarga las actualizaciones.', inviteNote: 'Para crear la cuenta hace falta una invitación.',
+        getLauncher: 'Descargar launcher para Windows', getZip: 'Descargar juego para Windows (.zip)', orZip: 'O descarga el .zip ({size})', version: 'Versión {version}',
+        launcherNote: 'El launcher instala el juego (unos {size}) y se encarga de las actualizaciones.', inviteNote: 'Para crear la cuenta hace falta una invitación.',
         heroes: 'La tropa', pickHero: 'Seleccionar héroe', moments: 'Momentos del día en la Aldea del Refugio',
         galleryTitle: 'De la aldea al fondo de la mazmorra', galleryHint: 'Haz clic en cualquier escena para ampliarla.', enlarge: 'Ampliar imagen: {alt}', viewer: 'Visor de imágenes de la galería', counter: '{n} de {total}', close: 'Cerrar', previous: 'Anterior', next: 'Siguiente',
         journalTitle: 'Diario de desarrollo', allPosts: 'Ver todas las entradas', noPostsHome: 'Aún no hay entradas publicadas', noPostsHomeText: 'En cuanto salga la primera nota entre bastidores, aparecerá aquí.',
@@ -114,11 +115,11 @@ const copy = {
         journalLead: 'Entre bastidores, arte y decisiones de {name}.', journalMeta: 'Entre bastidores de Tropa Rampage: arte, decisiones y lo que salió mal por el camino.', noPosts: 'Aún no hay entradas publicadas', noPostsText: 'El diario está en preparación. Vuelve más tarde para ver qué hay detrás del Refugio y las ruinas.',
         backToJournal: 'Volver al diario', gamePage: 'Página de {name}', otherPosts: 'Otras entradas',
         before: 'Antes', after: 'Después', beforeAlt: 'Imagen antes del cambio', afterAlt: 'Imagen después del cambio', compareHint: 'Arrastra o usa las flechas del teclado para comparar', compareLabel: 'Comparar antes y después',
-        updates: 'Últimas actualizaciones', fullHistory: 'Historial completo', current: 'Versión actual', noUpdates: 'El resumen de cada versión abierta a todos aparece aquí. En esta Alpha, las novedades llegan por el launcher.',
-        notesLead: 'Qué cambió en cada versión publicada de {name}.', notesMeta: 'Qué cambió en cada versión distribuida de Tropa Rampage.', noNotes: 'El resumen de cada versión abierta a todos aparece aquí. En esta Alpha, las novedades llegan por el launcher.',
+        updates: 'Últimas actualizaciones', fullHistory: 'Historial completo', current: 'Versión actual', noUpdates: 'Aún no hay versiones publicadas. En cuanto salga una build, el resumen de los cambios aparecerá aquí.',
+        notesLead: 'Qué cambió en cada versión publicada de {name}.', notesMeta: 'Qué cambió en cada versión distribuida de Tropa Rampage.', noNotes: 'Aún no hay versiones publicadas en este canal. En cuanto salga la primera build, el historial completo aparecerá aquí.',
         sections: { novidades: 'Novedades', melhorias: 'Mejoras', balanceamento: 'Equilibrio', correcoes: 'Correcciones', conhecidos: 'Problemas conocidos' },
         onlyPortuguese: 'Notas escritas en portugués.',
-        download: 'Descargar e instalar', withLauncher: 'Con el launcher', windowsWarning: 'Aviso de Windows', faq: 'Preguntas frecuentes',
+        download: 'Descargar e instalar', withLauncher: 'Con el launcher', zipPackage: 'Paquete .zip', windowsWarning: 'Aviso de Windows', faq: 'Preguntas frecuentes',
     },
 };
 

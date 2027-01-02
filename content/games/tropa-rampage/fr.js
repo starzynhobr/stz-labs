@@ -86,9 +86,10 @@ const copy = {
     install: {
         launcher: [
             'Téléchargez le launcher et ouvrez le fichier.',
-            'Créez votre compte avec votre invitation, ou connectez-vous à celui que vous avez déjà.',
-            'Choisissez le dossier, ou gardez celui proposé, cliquez sur Instalar (Installer) puis sur Jogar (Jouer).',
+            'Choisissez le dossier, ou gardez celui proposé, et cliquez sur Instalar (Installer).',
+            'Cliquez sur Jogar (Jouer) et créez votre compte avec votre invitation.',
         ],
+        zip: ['Téléchargez le .zip et extrayez tout le dossier.', 'Ouvrez TropaRampage.exe.', 'Créez votre compte avec votre invitation.'],
         warning: 'Windows peut afficher « Windows a protégé votre ordinateur », car le programme n’a pas encore de certificat de signature. Vérifiez que le fichier vient de stzlabs.com ; ensuite, Informations complémentaires affiche l’option pour l’exécuter. Ne désactivez pas votre antivirus.',
     },
     faq: [
@@ -105,8 +106,8 @@ const copy = {
         nav: 'Navigation de {name}', home: 'Page du jeu', journal: 'Journal', patchNotes: 'Notes de mise à jour', heroSection: 'Présentation principale',
         status: { loading: 'Vérification du serveur', online: 'Serveur en ligne', offline: 'Serveur éteint', maintenance: 'En maintenance' },
         soon: 'Bientôt', noVersion: 'Aucune version disponible pour le moment. Réessayez plus tard.',
-        getLauncher: 'Télécharger le launcher pour Windows',
-        launcherNote: 'Le launcher gère le compte, installe le jeu et télécharge les mises à jour.', inviteNote: 'Il faut une invitation pour créer un compte.',
+        getLauncher: 'Télécharger le launcher pour Windows', getZip: 'Télécharger le jeu pour Windows (.zip)', orZip: 'Ou téléchargez le .zip ({size})', version: 'Version {version}',
+        launcherNote: 'Le launcher installe le jeu (environ {size}) et gère les mises à jour.', inviteNote: 'Il faut une invitation pour créer un compte.',
         heroes: 'La troupe', pickHero: 'Choisir un héros', moments: 'Moments de la journée au Village du Refuge',
         galleryTitle: 'Du village au fond du donjon', galleryHint: 'Cliquez sur une scène pour l’agrandir.', enlarge: 'Agrandir l’image : {alt}', viewer: 'Visionneuse d’images de la galerie', counter: '{n} sur {total}', close: 'Fermer', previous: 'Précédente', next: 'Suivante',
         journalTitle: 'Journal de développement', allPosts: 'Voir toutes les entrées', noPostsHome: 'Aucune entrée publiée pour l’instant', noPostsHomeText: 'Dès que la première note en coulisses sortira, elle apparaîtra ici.',
@@ -114,11 +115,11 @@ const copy = {
         journalLead: 'Coulisses, art et décisions de {name}.', journalMeta: 'Les coulisses de Tropa Rampage : l’art, les décisions et ce qui a mal tourné en chemin.', noPosts: 'Aucune entrée publiée pour l’instant', noPostsText: 'Le journal est en préparation. Revenez plus tard pour découvrir les coulisses du Refuge et des ruines.',
         backToJournal: 'Retour au journal', gamePage: 'Page de {name}', otherPosts: 'Autres entrées',
         before: 'Avant', after: 'Après', beforeAlt: 'Image avant le changement', afterAlt: 'Image après le changement', compareHint: 'Faites glisser ou utilisez les flèches du clavier pour comparer', compareLabel: 'Comparer avant et après',
-        updates: 'Dernières mises à jour', fullHistory: 'Historique complet', current: 'Version actuelle', noUpdates: 'Le résumé de chaque version ouverte à tous apparaît ici. Pendant cette Alpha, les nouveautés arrivent par le launcher.',
-        notesLead: 'Ce qui a changé dans chaque version publiée de {name}.', notesMeta: 'Ce qui a changé dans chaque version distribuée de Tropa Rampage.', noNotes: 'Le résumé de chaque version ouverte à tous apparaît ici. Pendant cette Alpha, les nouveautés arrivent par le launcher.',
+        updates: 'Dernières mises à jour', fullHistory: 'Historique complet', current: 'Version actuelle', noUpdates: 'Aucune version publiée pour l’instant. Dès qu’une build sortira, le résumé des changements apparaîtra ici.',
+        notesLead: 'Ce qui a changé dans chaque version publiée de {name}.', notesMeta: 'Ce qui a changé dans chaque version distribuée de Tropa Rampage.', noNotes: 'Il n’y a pas encore de version publiée sur ce canal. Dès que la première build sortira, l’historique complet apparaîtra ici.',
         sections: { novidades: 'Nouveautés', melhorias: 'Améliorations', balanceamento: 'Équilibrage', correcoes: 'Corrections', conhecidos: 'Problèmes connus' },
         onlyPortuguese: 'Notes rédigées en portugais.',
-        download: 'Télécharger et installer', withLauncher: 'Avec le launcher', windowsWarning: 'Avertissement de Windows', faq: 'Questions fréquentes',
+        download: 'Télécharger et installer', withLauncher: 'Avec le launcher', zipPackage: 'Archive .zip', windowsWarning: 'Avertissement de Windows', faq: 'Questions fréquentes',
     },
 };
 

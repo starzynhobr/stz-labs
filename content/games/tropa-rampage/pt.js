@@ -87,9 +87,10 @@ const copy = {
     install: {
         launcher: [
             'Baixe o launcher e abra o arquivo.',
-            'Crie a conta com o seu convite, ou entre na que você já tem.',
-            'Escolha a pasta, ou deixe a sugerida, clique em Instalar e depois em Jogar.',
+            'Escolha a pasta, ou deixe a sugerida, e clique em Instalar.',
+            'Clique em Jogar e crie a conta com o seu convite.',
         ],
+        zip: ['Baixe o .zip e extraia a pasta inteira.', 'Abra TropaRampage.exe.', 'Crie a conta com o seu convite.'],
         warning: 'O Windows pode mostrar "O Windows protegeu o computador", porque o programa ainda não tem certificado de assinatura. Confira que o arquivo veio de stzlabs.com; depois, Mais informações mostra a opção de executar. Não desative o antivírus.',
     },
     faq: [
@@ -105,8 +106,8 @@ const copy = {
         nav: 'Navegação de {name}', home: 'Página do jogo', journal: 'Diário', patchNotes: 'Notas de atualização', heroSection: 'Apresentação principal',
         status: { loading: 'Consultando servidor', online: 'Servidor ligado', offline: 'Servidor desligado', maintenance: 'Em manutenção' },
         soon: 'Em breve', noVersion: 'Nenhuma versão disponível agora. Tente de novo mais tarde.',
-        getLauncher: 'Baixar launcher para Windows',
-        launcherNote: 'O launcher cuida da conta, instala o jogo e baixa as atualizações.', inviteNote: 'Para criar a conta é preciso um convite.',
+        getLauncher: 'Baixar launcher para Windows', getZip: 'Baixar jogo para Windows (.zip)', orZip: 'Ou baixe o .zip ({size})', version: 'Versão {version}',
+        launcherNote: 'O launcher instala o jogo (cerca de {size}) e cuida das atualizações.', inviteNote: 'Para criar a conta é preciso um convite.',
         heroes: 'A tropa', pickHero: 'Selecionar herói', moments: 'Momentos do dia na Vila do Refúgio',
         galleryTitle: 'Da vila ao fundo da masmorra', galleryHint: 'Clique em qualquer cena para ampliar.', enlarge: 'Ampliar imagem: {alt}', viewer: 'Visualizador de imagem da galeria', counter: '{n} de {total}', close: 'Fechar', previous: 'Anterior', next: 'Próxima',
         journalTitle: 'Diário de desenvolvimento', allPosts: 'Ver todas as entradas', noPostsHome: 'Ainda sem entradas publicadas', noPostsHomeText: 'Assim que sair a primeira nota de bastidores, ela aparece por aqui.',
@@ -114,12 +115,12 @@ const copy = {
         journalLead: 'Bastidores, arte e decisões de {name}.', journalMeta: 'Bastidores do Tropa Rampage: arte, decisões e o que deu errado no caminho.', noPosts: 'Nenhuma entrada publicada ainda', noPostsText: 'O diário está em preparo. Volte mais tarde para acompanhar os bastidores do Refúgio e das ruínas.',
         backToJournal: 'Voltar ao diário', gamePage: 'Página de {name}', otherPosts: 'Outras entradas',
         before: 'Antes', after: 'Depois', beforeAlt: 'Imagem antes da mudança', afterAlt: 'Imagem depois da mudança', compareHint: 'Arraste ou use as setas do teclado para comparar', compareLabel: 'Comparar antes e depois',
-        updates: 'Últimas atualizações', fullHistory: 'Histórico completo', current: 'Versão atual', noUpdates: 'O resumo de cada versão aberta a todos aparece aqui. Nesta Alpha, as novidades chegam pelo launcher.',
-        notesLead: 'O que mudou em cada versão publicada de {name}.', notesMeta: 'O que mudou em cada versão distribuída do Tropa Rampage.', noNotes: 'O resumo de cada versão aberta a todos aparece aqui. Nesta Alpha, as novidades chegam pelo launcher.',
+        updates: 'Últimas atualizações', fullHistory: 'Histórico completo', current: 'Versão atual', noUpdates: 'Nenhuma versão publicada ainda. Assim que sair uma build, o resumo das mudanças aparece aqui.',
+        notesLead: 'O que mudou em cada versão publicada de {name}.', notesMeta: 'O que mudou em cada versão distribuída do Tropa Rampage.', noNotes: 'Ainda não há versões publicadas neste canal. Assim que a primeira build sair, o histórico completo aparece aqui.',
         sections: { novidades: 'Novidades', melhorias: 'Melhorias', balanceamento: 'Balanceamento', correcoes: 'Correções', conhecidos: 'Problemas conhecidos' },
         // As notas vêm do painel, em português; os outros idiomas avisam.
         onlyPortuguese: '',
-        download: 'Baixar e instalar', withLauncher: 'Com o launcher', windowsWarning: 'Aviso do Windows', faq: 'Perguntas frequentes',
+        download: 'Baixar e instalar', withLauncher: 'Com o launcher', zipPackage: 'Pacote .zip', windowsWarning: 'Aviso do Windows', faq: 'Perguntas frequentes',
     },
 };
 
