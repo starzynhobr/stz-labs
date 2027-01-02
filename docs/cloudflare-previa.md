@@ -57,7 +57,7 @@ O limite oficial é 10 ms, e a Cloudflare tolera picos ocasionais. Tráfego muit
 
 **Feita em 01/01/2027.** stzlabs.com e www respondem pela Cloudflare. Conferido no domínio real: 297 de 297 páginas do sitemap, 40 de 40 links do Gym, nenhum erro no registro do Worker, curtidas lendo o mesmo banco, MX igual.
 
-Falta: os oito segredos que podiam vir depois, ligar o Web Analytics, publicar automático a partir da `main`. A Vercel fica ligada como volta. Os passos abaixo são os que foram seguidos.
+Os posts de versão no Discord foram religados em 01/01/2027, com segredo novo nos cinco webhooks do GitHub. Só os dois `TELEGRAM_*` ficaram de fora: são opcionais. A Vercel fica ligada como volta. Os passos abaixo são os que foram seguidos.
 
 1. Segredos no Worker, com `npx wrangler secret put <NOME> --name stz-labs-previa`. Na Vercel eles são só de escrita: o valor sai do serviço de origem, não de lá.
    - Já no Worker: os quatro `DISCORD_FEEDBACK_*`, vindos de `stz-labs/.env.local`.
