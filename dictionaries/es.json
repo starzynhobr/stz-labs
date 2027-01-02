@@ -235,6 +235,19 @@
     "law_title": "Ley Aplicable",
     "law_desc": "Estos Términos se interpretan conforme a la legislación aplicable al operador del sitio y a las transacciones realizadas, sin perjuicio de los derechos obligatorios del consumidor previstos por la ley."
   },
+  "contact": {
+    "title": "Contacto y Soporte",
+    "subtitle": "Dudas, problemas o propuestas sobre las apps, assets y herramientas de STZ Labs.",
+    "email_title": "Correo electrónico",
+    "email_desc": "Toda la atención se realiza por correo. Puedes escribir en inglés o portugués.",
+    "email_cta": "Enviar correo",
+    "include_title": "Al pedir soporte, incluye",
+    "include_1": "Nombre y versión de la app o del asset",
+    "include_2": "Versión de Unity (para assets) o del sistema operativo",
+    "include_3": "Qué hiciste, qué esperabas y qué ocurrió",
+    "include_4": "Captura, vídeo o registro del error, si lo tienes",
+    "response": "Respondemos en hasta 2 días hábiles."
+  },
   "support": {
     "title": "Apoyar a STZ Labs",
     "subtitle": "Si alguna herramienta te facilitó el trabajo o te ahorró tiempo, puedes apoyar el desarrollo de STZ Labs.",

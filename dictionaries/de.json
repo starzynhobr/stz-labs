@@ -233,6 +233,19 @@
     "law_title": "Anwendbares Recht",
     "law_desc": "Diese Bedingungen werden nach dem für den Website-Betreiber und die durchgeführten Transaktionen geltenden Recht ausgelegt, unbeschadet zwingender Verbraucherrechte."
   },
+  "contact": {
+    "title": "Kontakt und Support",
+    "subtitle": "Fragen, Probleme oder Anfragen zu den Apps, Assets und Werkzeugen von STZ Labs.",
+    "email_title": "E-Mail",
+    "email_desc": "Der Support erfolgt per E-Mail. Du kannst auf Englisch oder Portugiesisch schreiben.",
+    "email_cta": "E-Mail senden",
+    "include_title": "Bitte gib bei Supportanfragen an",
+    "include_1": "Name und Version der App oder des Assets",
+    "include_2": "Unity-Version (bei Assets) oder Betriebssystem",
+    "include_3": "Was du getan hast, was du erwartet hast und was passiert ist",
+    "include_4": "Screenshot, Video oder Fehlerprotokoll, falls vorhanden",
+    "response": "Wir antworten innerhalb von bis zu 2 Werktagen."
+  },
   "support": {
     "title": "STZ Labs unterstützen",
     "subtitle": "Wenn dir eines der Werkzeuge die Arbeit erleichtert oder Zeit gespart hat, kannst du die Entwicklung von STZ Labs unterstützen.",

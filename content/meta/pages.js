@@ -136,6 +136,32 @@ export const pageMeta = {
             description: 'Tutto ciò che è uscito dal laboratorio: ogni versione degli strumenti STZ Labs, con i punti salienti delle note e i link per scaricare.',
         },
     },
+    contact: {
+        pt: {
+            title: 'Contato e Suporte | STZ Labs',
+            description: 'Fale com a STZ Labs: suporte para apps, assets da Unity e ferramentas, além de propostas e dúvidas, pelo e-mail contato@stzlabs.com.',
+        },
+        en: {
+            title: 'Contact and Support | STZ Labs',
+            description: 'Contact STZ Labs: support for apps, Unity assets and tools, plus questions and business inquiries, by email at contato@stzlabs.com.',
+        },
+        es: {
+            title: 'Contacto y Soporte | STZ Labs',
+            description: 'Contacta con STZ Labs: soporte para apps, assets de Unity y herramientas, además de dudas y propuestas, en contato@stzlabs.com.',
+        },
+        fr: {
+            title: 'Contact et Assistance | STZ Labs',
+            description: 'Contactez STZ Labs : assistance pour les applications, assets Unity et outils, questions et propositions, à contato@stzlabs.com.',
+        },
+        de: {
+            title: 'Kontakt und Support | STZ Labs',
+            description: 'Kontakt zu STZ Labs: Support für Apps, Unity-Assets und Werkzeuge sowie Fragen und Anfragen per E-Mail an contato@stzlabs.com.',
+        },
+        it: {
+            title: 'Contatti e Supporto | STZ Labs',
+            description: 'Contatta STZ Labs: supporto per app, asset Unity e strumenti, oltre a domande e proposte, all’indirizzo contato@stzlabs.com.',
+        },
+    },
     support: {
         pt: {
             title: 'Apoiar o Projeto — Contribuição Voluntária e Única | STZ Labs',

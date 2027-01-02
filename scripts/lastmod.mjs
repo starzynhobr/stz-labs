@@ -95,7 +95,7 @@ pages.home = perLocale(() => [
     block('content/meta/pages.js', /^ {4}home: \{/),
 ]);
 
-for (const page of ['support', 'privacy', 'terms', 'changelog']) {
+for (const page of ['contact', 'support', 'privacy', 'terms', 'changelog']) {
     pages[page] = perLocale((locale) => {
         const dictionary = `dictionaries/${locale}.json`;
         const hasSection = page in JSON.parse(readFileSync(dictionary, 'utf8'));

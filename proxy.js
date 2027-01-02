@@ -3,7 +3,7 @@ import { DEFAULT_LOCALE, isLocale, pickLocale } from './lib/i18n';
 import { GYM_LINK_KINDS, parseGymLinkId } from './data/stzGymLinks';
 
 /** Caminhos que existiam antes do prefixo de idioma. */
-const LEGACY_PREFIXES = ['/privacy', '/terms', '/support', '/projects', '/changelog'];
+const LEGACY_PREFIXES = ['/privacy', '/terms', '/support', '/contact', '/projects', '/changelog'];
 const LEGACY_EXACT = { '/mouse-tester': '/pt/mouse/teste-de-clique' };
 
 /** Projetos renomeados: o endereço antigo continua indexado e precisa apontar para o novo. */

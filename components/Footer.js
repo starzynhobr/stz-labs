@@ -34,12 +34,11 @@ export default function Footer() {
                         <div className="space-y-4 col-span-2 md:col-span-1">
                             <TranslatedText as="h5" className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-[0.2em] mb-4" i18nKey="footer.connect" />
                             <SocialLinks placement="footer" />
-                            <a 
-                                href="mailto:contato@stzlabs.com"
+                            <LocaleLink href="/contact"
                                 className="block text-[11px] font-bold text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors uppercase tracking-wider"
                             >
                                 <TranslatedText i18nKey="footer.contact" />
-                            </a>
+                            </LocaleLink>
                         </div>
  
                         <div className="space-y-4">

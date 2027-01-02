@@ -233,6 +233,19 @@
     "law_title": "Loi Applicable",
     "law_desc": "Ces Conditions sont interprétées conformément au droit applicable à l'exploitant du site et aux transactions réalisées, sans préjudice des droits impératifs du consommateur prévus par la loi."
   },
+  "contact": {
+    "title": "Contact et Assistance",
+    "subtitle": "Questions, problèmes ou propositions sur les applications, assets et outils de STZ Labs.",
+    "email_title": "E-mail",
+    "email_desc": "L’assistance se fait par e-mail. Vous pouvez écrire en anglais ou en portugais.",
+    "email_cta": "Envoyer un e-mail",
+    "include_title": "Pour une demande d’assistance, indiquez",
+    "include_1": "Le nom et la version de l’application ou de l’asset",
+    "include_2": "La version d’Unity (pour les assets) ou du système d’exploitation",
+    "include_3": "Ce que vous avez fait, ce que vous attendiez et ce qui s’est passé",
+    "include_4": "Une capture, une vidéo ou le journal d’erreur, si possible",
+    "response": "Nous répondons sous 2 jours ouvrés."
+  },
   "support": {
     "title": "Soutenir STZ Labs",
     "subtitle": "Si un des outils vous a facilité le travail ou fait gagner du temps, vous pouvez soutenir le développement de STZ Labs.",
