@@ -86,10 +86,9 @@ const copy = {
     install: {
         launcher: [
             'Download the launcher and open the file.',
-            'Choose a folder, or keep the suggested one, and click Instalar (Install).',
-            'Click Jogar (Play) and create your account with your invite.',
+            'Create your account with your invite, or sign in to the one you have.',
+            'Choose a folder, or keep the suggested one, click Instalar (Install) and then Jogar (Play).',
         ],
-        zip: ['Download the .zip and extract the whole folder.', 'Open TropaRampage.exe.', 'Create your account with your invite.'],
         warning: 'Windows may show "Windows protected your PC" because the program does not have a signing certificate yet. Check that the file came from stzlabs.com; then More info reveals the option to run it. Do not turn off your antivirus.',
     },
     faq: [
@@ -106,8 +105,8 @@ const copy = {
         nav: '{name} navigation', home: 'Game page', journal: 'Devlog', patchNotes: 'Patch notes', heroSection: 'Main introduction',
         status: { loading: 'Checking server', online: 'Server online', offline: 'Server offline', maintenance: 'Under maintenance' },
         soon: 'Coming soon', noVersion: 'No version available right now. Try again later.',
-        getLauncher: 'Download launcher for Windows', getZip: 'Download game for Windows (.zip)', orZip: 'Or download the .zip ({size})', version: 'Version {version}',
-        launcherNote: 'The launcher installs the game (about {size}) and handles updates.', inviteNote: 'You need an invite to create an account.',
+        getLauncher: 'Download launcher for Windows',
+        launcherNote: 'The launcher handles your account, installs the game and downloads updates.', inviteNote: 'You need an invite to create an account.',
         heroes: 'The squad', pickHero: 'Select a hero', moments: 'Times of day in Refuge Village',
         galleryTitle: 'From the village to the depths of the dungeon', galleryHint: 'Click any scene to enlarge it.', enlarge: 'Enlarge image: {alt}', viewer: 'Gallery image viewer', counter: '{n} of {total}', close: 'Close', previous: 'Previous', next: 'Next',
         journalTitle: 'Development log', allPosts: 'See all entries', noPostsHome: 'No entries published yet', noPostsHomeText: 'As soon as the first behind-the-scenes entry is out, it will show up here.',
@@ -115,11 +114,11 @@ const copy = {
         journalLead: 'Behind the scenes, art and decisions of {name}.', journalMeta: 'Behind the scenes of Tropa Rampage: art, decisions and what went wrong along the way.', noPosts: 'No entries published yet', noPostsText: 'The devlog is in the works. Come back later for a look behind the Refuge and the ruins.',
         backToJournal: 'Back to the devlog', gamePage: '{name} page', otherPosts: 'Other entries',
         before: 'Before', after: 'After', beforeAlt: 'Image before the change', afterAlt: 'Image after the change', compareHint: 'Drag or use the arrow keys to compare', compareLabel: 'Compare before and after',
-        updates: 'Latest updates', fullHistory: 'Full history', current: 'Current version', noUpdates: 'No version published yet. As soon as a build is out, a summary of the changes will show up here.',
-        notesLead: 'What changed in each published version of {name}.', notesMeta: 'What changed in each released version of Tropa Rampage.', noNotes: 'There are no published versions in this channel yet. As soon as the first build is out, the full history will show up here.',
+        updates: 'Latest updates', fullHistory: 'Full history', current: 'Current version', noUpdates: 'A summary of every version open to everyone shows up here. During this Alpha, news arrives through the launcher.',
+        notesLead: 'What changed in each published version of {name}.', notesMeta: 'What changed in each released version of Tropa Rampage.', noNotes: 'A summary of every version open to everyone shows up here. During this Alpha, news arrives through the launcher.',
         sections: { novidades: 'New', melhorias: 'Improvements', balanceamento: 'Balance', correcoes: 'Fixes', conhecidos: 'Known issues' },
         onlyPortuguese: 'Notes written in Portuguese.',
-        download: 'Download and install', withLauncher: 'With the launcher', zipPackage: '.zip package', windowsWarning: 'Windows warning', faq: 'Frequently asked questions',
+        download: 'Download and install', withLauncher: 'With the launcher', windowsWarning: 'Windows warning', faq: 'Frequently asked questions',
     },
 };
 

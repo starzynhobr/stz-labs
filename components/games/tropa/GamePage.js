@@ -457,15 +457,6 @@ export default function GamePage({ game, release, posts = [] }) {
                                     ))}
                                 </ol>
                             </div>
-
-                            <div className="tropa-install-card tropa-install-card-alt">
-                                <h3 className="tropa-h3">{game.ui.zipPackage}</h3>
-                                <ol className="tropa-install-steps">
-                                    {game.install.zip.map((step) => (
-                                        <li key={step}>{step}</li>
-                                    ))}
-                                </ol>
-                            </div>
                         </div>
                     </div>
 

@@ -1,12 +1,9 @@
 import Image from 'next/image';
-import { fill } from '@/lib/games/text';
 
 export default function DownloadAction({ game, release, showCrest = true, compact = false }) {
-    const primary = release?.launcher || release?.zip || null;
-    const hasLauncher = Boolean(release?.launcher);
-    const secondaryZip = hasLauncher && release?.zip ? release.zip : null;
+    const launcher = release?.launcher;
 
-    if (!release || !primary) {
+    if (!launcher) {
         return (
             <div className="tropa-hero-actions">
                 <div className="tropa-download-row">
@@ -41,13 +38,11 @@ export default function DownloadAction({ game, release, showCrest = true, compac
         );
     }
 
-    const primaryLabel = hasLauncher ? game.ui.getLauncher : game.ui.getZip;
-
     return (
         <div className="tropa-hero-actions">
             <div className="tropa-download-row">
                 <a
-                    href={primary.url}
+                    href={launcher.url}
                     download
                     className={`tropa-btn-gold${showCrest ? ' tropa-btn-gold-crest' : ''}`}
                 >
@@ -62,18 +57,13 @@ export default function DownloadAction({ game, release, showCrest = true, compac
                             style={{ width: 50, height: 'auto' }}
                         />
                     ) : null}
-                    <span>{primaryLabel}</span>
+                    <span>{game.ui.getLauncher}</span>
                 </a>
-                {secondaryZip ? (
-                    <a href={secondaryZip.url} download className="tropa-download-alt">
-                        {fill(game.ui.orZip, { size: secondaryZip.label })}
-                    </a>
-                ) : null}
             </div>
             <div className="tropa-download-meta">
-                <span>{fill(game.ui.version, { version: release.version })}</span>
+                <span>Launcher {launcher.version}</span>
                 <span className="tropa-download-meta-dot" aria-hidden="true">·</span>
-                <span>{primary.label}</span>
+                <span>{launcher.label}</span>
                 {!compact ? (
                     <>
                         <span className="tropa-download-meta-dot" aria-hidden="true">·</span>
@@ -81,7 +71,7 @@ export default function DownloadAction({ game, release, showCrest = true, compac
                     </>
                 ) : null}
             </div>
-            {!compact ? <p className="tropa-soon-note">{secondaryZip ? `${fill(game.ui.launcherNote, { size: secondaryZip.label })} ` : ''}{game.ui.inviteNote}</p> : null}
+            {!compact ? <p className="tropa-soon-note">{game.ui.launcherNote} {game.ui.inviteNote}</p> : null}
         </div>
     );
 }

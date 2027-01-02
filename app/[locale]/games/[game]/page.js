@@ -19,7 +19,7 @@ export default async function Page({ params }) {
     const release = await loadRelease(game);
     const structured = {
         '@context': 'https://schema.org', '@type': 'VideoGame', name: game.name, description: game.description, url: SITE_URL + gamePath(game.id, '', locale), image: SITE_URL + game.share, inLanguage: HTML_LANG[locale],
-        genre: [game.genre], gamePlatform: 'PC', operatingSystem: 'Windows', applicationCategory: 'Game', author: { '@type': 'Organization', name: 'STZ Labs', url: SITE_URL }, ...(release && { softwareVersion: release.version }),
+        genre: [game.genre], gamePlatform: 'PC', operatingSystem: 'Windows', applicationCategory: 'Game', author: { '@type': 'Organization', name: 'STZ Labs', url: SITE_URL },
     };
     return (
         <>

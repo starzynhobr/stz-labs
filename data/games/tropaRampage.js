@@ -7,7 +7,6 @@ const art = (path) => `/games/tropa-rampage/${path}`;
 const game = {
     id: 'tropa-rampage',
     name: 'Tropa Rampage',
-    channel: 'alpha',
     downloads: 'https://downloads.stzlabs.com/',
     status: 'https://alpha-api.stzlabs.com/status',
     keys: [{ id: 'tropa-rampage-202701', x: 'hY9JMy60ZdxmyGTGXUsh5GW+NP6Z/EWTUX4VgtA2qbk=', y: '63thgJcAj12VbHwwKqqPO4zxZ98k/9J2+q+a+XaUGD8=' }],
