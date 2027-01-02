@@ -47,6 +47,8 @@ export default function ProjectFeedback({ id, endpoint, pollOptions, suggestionL
     const [honeypot, setHoneypot] = useState('');
 
     useEffect(() => {
+        // O navegador só pode ser lido depois da hidratação.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setLocal(readLocal(storageKey));
         fetch(endpoint)
             .then((response) => (response.ok ? response.json() : Promise.reject()))

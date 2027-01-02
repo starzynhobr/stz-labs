@@ -1,0 +1,28 @@
+# Falhas de segurança viram PR na hora (ligado nas configurações do repositório).
+# Aqui ficam as atualizações de rotina: uma vez por mês, agrupadas.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    # Espera a versão "esfriar": pacote malicioso costuma ser descoberto nos primeiros dias.
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    groups:
+      rotina:
+        update-types: [minor, patch]
+    ignore:
+      # As regras de lint do Next ainda não aceitam ESLint 10 nem TypeScript 7.
+      - dependency-name: eslint
+        update-types: [version-update:semver-major]
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+      # Acompanha o Node 22 usado na publicação.
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

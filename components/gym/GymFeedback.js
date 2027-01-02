@@ -46,6 +46,8 @@ export default function GymFeedback({ text, locale }) {
     const [honeypot, setHoneypot] = useState('');
 
     useEffect(() => {
+        // O navegador só pode ser lido depois da hidratação.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setLocal(readLocal());
         fetch(ENDPOINT)
             .then((response) => (response.ok ? response.json() : Promise.reject()))
